@@ -6,18 +6,30 @@
   <meta name="theme-color" content="#123c51">
   <meta name="description" content="Vremenski in navtični portal za Slovenijo, Hrvaško in Jadran. Napoved, radar, veter, valovi in primerjava modelov.">
   <title>Adria Vreme – Slovenija · Hrvaška · Jadran</title>
+  <link rel="canonical" href="https://matejslo1.github.io/pag-vreme/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adria Vreme">
+  <meta property="og:locale" content="sl_SI">
+  <meta property="og:title" content="Adria Vreme – Slovenija · Hrvaška · Jadran">
+  <meta property="og:description" content="Vreme, veter in morje za Jadran in Slovenijo: 14-dnevna napoved, radar, jugo in bura, valovi in primerjava modelov.">
+  <meta property="og:url" content="https://matejslo1.github.io/pag-vreme/">
+  <meta property="og:image" content="https://matejslo1.github.io/pag-vreme/icons/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Adria Vreme – vreme, veter in morje za Jadran in Slovenijo">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=3.2">
-  <link rel="stylesheet" href="upgrade.css?v=3.2">
+  <link rel="stylesheet" href="style.css?v=3.3">
+  <link rel="stylesheet" href="upgrade.css?v=3.3">
   <script defer src="vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="adria.css?v=3.2">
-  <script defer src="places.js?v=3.2"></script>
-  <script defer src="app.js?v=3.2"></script>
-  <script defer src="upgrade.js?v=3.2"></script>
-  <script defer src="adria.js?v=3.2"></script>
+  <link rel="stylesheet" href="adria.css?v=3.3">
+  <script defer src="places.js?v=3.3"></script>
+  <script defer src="app.js?v=3.3"></script>
+  <script defer src="upgrade.js?v=3.3"></script>
+  <script defer src="adria.js?v=3.3"></script>
 </head>
 <body>
   <header class="topbar">
@@ -143,6 +155,9 @@
           <p class="caption">Označena smer pove, od kod veter prihaja. Tradicionalno ime je približek po smeri, ne meteorološka identifikacija.</p>
           <details class="wind-details"><summary>O jadranskih vetrovih</summary><dl><dt>Tramontana</dt><dd>Severni veter.</dd><dt>Burja (bura)</dt><dd>Severovzhodni, pogosto sunkovit veter.</dd><dt>Levant</dt><dd>Vzhodni veter (levanat).</dd><dt>Jugo</dt><dd>Jugovzhodni, pogosto vlažen veter.</dd><dt>Oštro</dt><dd>Južni veter.</dd><dt>Lebič (garbin)</dt><dd>Jugozahodni veter.</dd><dt>Pulenat (ponent)</dt><dd>Zahodni veter.</dd><dt>Maestral</dt><dd>Severozahodni, pogosto poletni termični veter.</dd></dl></details>
         </section>
+      </aside>
+    </div>
+    <div class="extras-grid">
         <section class="panel" id="promet">
           <div class="panel-head"><div><h2>Opozorila in promet</h2><p>Modelni kazalniki za prihodnje 3 dni</p></div></div>
           <div id="risk-list" class="risk-list"><p class="caption">Pridobivam napoved …</p></div>
@@ -153,7 +168,6 @@
         <section class="panel camera-panel"><div class="panel-head"><div><h2>Spletne kamere</h2><p>Odpri kamere pri ponudniku.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 Kamere ARSO<small>Alpe, obala, mesta</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 Kamere HAK<small>Hrvaška, ceste in mostovi</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Pristanišče, plaža in mestno jedro</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Blejsko jezero in Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož in Piran<small>Slovenska obala</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Mesto in pristanišče Gruž</small></span><span>↗</span></a></div></section>
         <section class="panel install-panel"><h2>Adria Vreme na telefonu</h2><p class="caption">Dodaj portal na začetni zaslon.</p><button id="install-btn" type="button" class="primary-btn">Namesti aplikacijo</button><p class="caption" id="install-info">Na iPhonu: Safari → Deli → Na začetni zaslon.</p></section>
         <section class="source-panel"><h3>Viri podatkov</h3><p>Napovedi zagotavlja <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), na podlagi meteoroloških modelov. Aktualne razmere so modelne ocene, ne meritve postaje.</p><p>Zemljevid: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satelit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Kakovost zraka: CAMS prek Open-Meteo. Radarske slike: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Portal je brez oglasov in namenjen nekomercialni uporabi. Za plovbo veljajo uradne napovedi in opozorila.</p></section>
-      </aside>
     </div>
     <footer><span>Adria Vreme</span><span>Časovni pas Europe/Zagreb · <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Pogoji vremenskih podatkov</a></span></footer>
   </main>

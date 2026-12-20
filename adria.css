@@ -125,3 +125,7 @@ html[data-theme=dark] .primary-btn{color:#102c38}
 .wind-alert a{color:inherit;text-decoration:underline;font-weight:600}
 html[data-theme=dark] .wind-alert{background:#3a2a10;border-color:#7a5a24;border-left-color:#e39a1f;color:#f8e2bd}
 html[data-theme=dark] .wind-alert.severe{background:#3d1a14;border-color:#7d3326;border-left-color:#e0604a;color:#f9d4cc}
+/* Povezave, kamere, namestitev in viri pod obema stolpcema, da desni stolpec ne pušča praznine levo */
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px;align-items:start}
+.extras-grid .source-panel{grid-column:1/-1}
+@media (max-width:760px){.extras-grid{gap:15px;margin-top:15px}}
