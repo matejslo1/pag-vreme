@@ -1,0 +1,41 @@
+# Adria Vreme
+
+> Independent weather and sailing portal for Slovenia, Croatia and the Adriatic. Forecasts are model estimates, not official warnings or navigation instructions. Live values require JavaScript. Check the update time, including on offline copies.
+
+## Languages and coastal guides
+- [Slovenščina](https://matejslo1.github.io/pag-vreme/) — Vreme na Jadranu in v Sloveniji za 14 dni
+- [Hrvatski](https://matejslo1.github.io/pag-vreme/hr/) — Vremenska prognoza za Jadran i Sloveniju za 14 dana
+- [Deutsch](https://matejslo1.github.io/pag-vreme/de/) — Wetter Kroatien und Slowenien – 14 Tage an der Adria
+- [Italiano](https://matejslo1.github.io/pag-vreme/it/) — Meteo Croazia e Slovenia – 14 giorni sull’Adriatico
+- [Svenska](https://matejslo1.github.io/pag-vreme/sv/) — Väder i Kroatien och Slovenien – 14 dagars prognos
+- [Magyar](https://matejslo1.github.io/pag-vreme/hu/) — Horvátország és Szlovénia időjárása – 14 nap az Adrián
+- [English](https://matejslo1.github.io/pag-vreme/en/) — Croatia and Slovenia weather – 14-day Adriatic forecast
+- [All language and town URLs](https://matejslo1.github.io/pag-vreme/sitemap.xml)
+- [Mandre](https://matejslo1.github.io/pag-vreme/en/mandre/)
+- [Pag](https://matejslo1.github.io/pag-vreme/en/pag/)
+- [Novalja](https://matejslo1.github.io/pag-vreme/en/novalja/)
+- [Krk](https://matejslo1.github.io/pag-vreme/en/krk/)
+- [Rab](https://matejslo1.github.io/pag-vreme/en/rab/)
+- [Mali Lošinj](https://matejslo1.github.io/pag-vreme/en/mali-losinj/)
+- [Pula](https://matejslo1.github.io/pag-vreme/en/pula/)
+- [Rovinj](https://matejslo1.github.io/pag-vreme/en/rovinj/)
+- [Poreč](https://matejslo1.github.io/pag-vreme/en/porec/)
+- [Zadar](https://matejslo1.github.io/pag-vreme/en/zadar/)
+- [Split](https://matejslo1.github.io/pag-vreme/en/split/)
+- [Hvar](https://matejslo1.github.io/pag-vreme/en/hvar/)
+- [Dubrovnik](https://matejslo1.github.io/pag-vreme/en/dubrovnik/)
+- [Portorož](https://matejslo1.github.io/pag-vreme/en/portoroz/)
+- [Piran](https://matejslo1.github.io/pag-vreme/en/piran/)
+
+## Sources and terms
+- [Open-Meteo](https://open-meteo.com/en/terms) provides forecasts, air quality and geocoding. Weather data are attributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). API usage conditions apply separately.
+- [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) and Météo-France. Monthly sea surface temperature means calculated by Adria Vreme from 8,784 hourly values per location in 2024, Europe/Zagreb. Generated using E.U. Copernicus Marine Service Information [1](https://doi.org/10.48670/moi-00017), [2](https://doi.org/10.48670/moi-00016). One historical year, not climate normals, beach observations or current conditions.
+- [RainViewer](https://www.rainviewer.com/api.html) radar and [NASA GIBS](https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs) imagery are subject to their own provider terms.
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) supply map data under ODbL. [Tile policy](https://operations.osmfoundation.org/policies/tiles/).
+- [Hrvatska enciklopedija · Bura](https://www.enciklopedija.hr/clanak/bura)
+- [Hrvatska enciklopedija · Jugo](https://www.enciklopedija.hr/clanak/jugo)
+- [ECMWF](https://www.ecmwf.int/en/forecasts/documentation-and-support/medium-range-forecasts)
+- [DHMZ](https://meteo.hr/prognoze.php?param=jadran&section=prognoze_specp)
+- [NOAA](https://forecast.weather.gov/glossary.php?word=wave+height)
+- [ARSO](https://meteo.arso.gov.si/)
+- For official forecasts and warnings consult DHMZ in Croatia and ARSO in Slovenia.

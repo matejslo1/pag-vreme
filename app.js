@@ -15,7 +15,8 @@ const tz="Europe/Zagreb";
 let unit="kmh", place="mandre", selectedDay=null, metric="temp", windowHours=24, forecast=null, marine=null, modelResults=[], requestId=0, controller=null, plotted=[], chartLayout=null;
 const stored=(k)=>{try{return localStorage.getItem(k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const initial=new URLSearchParams(location.search).get("lokacija")||stored("pag-place");
+const landing=document.documentElement.dataset.place;
+const initial=landing||new URLSearchParams(location.search).get("lokacija")||stored("pag-place");
 if(Object.hasOwn(places,initial))place=initial;
 if(stored("pag-unit")==="kn")unit="kn";
 function isNum(v){return typeof v==="number"&&Number.isFinite(v)}
@@ -84,9 +85,18 @@ function populateLocation(){
  select.innerHTML=groups.map(g=>{const list=Object.entries(places).filter(([k,p])=>p.region===g);return list.length?'<optgroup label="'+esc(t(g))+'">'+list.map(([k,p])=>'<option value="'+esc(k)+'">'+esc(p.name)+'</option>').join("")+'</optgroup>':""}).join("");
  select.value=place;
 }
-function changePlace(){const p=places[place];populateLocation();setText("location-title",p.name);setText("crumb-place",p.name);setText("crumb-country",countryName(p));setText("crumb-region",t(p.region));setText("sea-location",p.seaReference?t("Morska referenca · {0}",p.seaReference):t("Morska točka ob kraju {0}",p.name));$("morje").hidden=!p.sea;document.title=p.name+" · Adria Vreme";save("pag-place",place)}
+function changePlace(){const p=places[place];populateLocation();setText("location-title",p.name);setText("crumb-place",p.name);setText("crumb-country",countryName(p));setText("crumb-region",t(p.region));setText("sea-location",p.seaReference?t("Morska referenca · {0}",p.seaReference):t("Morska točka ob kraju {0}",p.name));$("morje").hidden=!p.sea;if(!landing&&location.search.includes("lokacija="))document.title=p.name+" · Adria Vreme";save("pag-place",place)}
 function selectLocation(id){
  if(!Object.hasOwn(places,id))return;
+ if(landing){
+   if(id===landing)return;
+   const page=document.querySelector('.coast-links [data-city="'+CSS.escape(id)+'"]');
+   if(page){location.assign(page.href);return}
+   const target=new URL("../",location.href),p=places[id];
+   target.searchParams.set("lokacija",id);
+   if(p.custom)for(const [key,value] of Object.entries({lat:p.lat,lon:p.lon,ime:p.name,drzava:p.country}))target.searchParams.set(key,value);
+   location.assign(target);return
+ }
  if(document.startViewTransition&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
    document.startViewTransition(()=>{applyLocation(id)});return
  }

@@ -213,3 +213,30 @@ html[data-theme=dark] .lang-menu ul{box-shadow:0 14px 36px #0008}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  #map-play,#radar-play{display:none}
 }
+
+/* Krajevni vodnik je berljiv tudi brez JavaScripta. */
+.coast-guide{display:grid;grid-template-columns:1.17fr 1fr;gap:20px;margin-top:24px;overflow-wrap:anywhere}
+.coast-guide .panel{padding:clamp(16px,2.1vw,30px)}
+.coast-guide p{font-size:.92rem;margin:10px 0;line-height:1.6}
+.coast-guide a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+.coast-story h3{margin-top:24px;font-size:1.1rem}
+.coast-guide .local-note{font-size:1.02rem;font-weight:600}
+.coast-guide .credits,.guide-crumb{font-size:.8rem;margin:0 0 12px}
+.sea-year{display:grid;list-style:none;padding:0;gap:6px;grid-template-columns:repeat(12,minmax(0,1fr));font-size:.8rem;margin:20px 0;font-variant-numeric:tabular-nums}
+.sea-year li{display:flex;flex-direction:column;align-items:center;gap:5px}
+.sea-year li::before{content:"";height:92px;width:min(78%,32px);border-radius:8px;background:linear-gradient(to top,#178bba 0%,#21baa9 65%,#f3bf63 90%);clip-path:inset(calc(100% - var(--level)) 0 0 round 5px)}
+.sea-year li span{order:1}
+.coast-faq h2{margin-bottom:13px}
+.coast-faq details{border-top:1px solid var(--border);padding:14px 0}
+.coast-faq summary{font-weight:650;cursor:pointer;display:flex;gap:16px;justify-content:space-between}
+.coast-faq summary::-webkit-details-marker{display:none}
+.coast-faq summary::after{content:"+";font:600 1.25rem/1 var(--font-display);color:var(--accent-strong)}
+.coast-faq details[open] summary::after{content:"−"}
+.coast-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px}
+.coast-links h2{width:100%;margin-bottom:8px}
+.coast-links a{font-size:.9rem;font-weight:600;background:var(--surface);padding:10px 14px;border-radius:var(--r-md);text-decoration:none}
+.coast-links a:hover,.coast-links [aria-current]{box-shadow:inset 0 0 0 2px var(--accent)}
+.thermal-key[hidden]{display:none}
+@media(max-width:1060px){.coast-guide{grid-template-columns:1fr}}
+@media(max-width:600px){.sea-year{grid-template-columns:repeat(6,1fr);row-gap:12px}.sea-year li::before{height:68px}.coast-guide{gap:14px}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

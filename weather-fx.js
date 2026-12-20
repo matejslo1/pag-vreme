@@ -159,7 +159,7 @@ const AdriaFX=(()=>{
    reveal.unobserve(e.target);
    if(enabled()&&e.boundingClientRect.top>0)e.target.animate?.([{opacity:.7,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"});
  }));
- document.querySelectorAll(".layout .panel,.av-guide").forEach(el=>reveal.observe(el));
+ document.querySelectorAll(".layout .panel,.coast-guide .panel").forEach(el=>reveal.observe(el));
  const stopHidden=()=>{document.documentElement.classList.toggle("fx-paused",document.hidden);if(!enabled())document.getAnimations().filter(a=>a instanceof Animation&&a.constructor.name==="Animation").forEach(a=>a.cancel())};
  listeners.add(stopHidden);stopHidden();
  window.addEventListener("pag:forecast",update);window.addEventListener("pag:sea",drawSea);
