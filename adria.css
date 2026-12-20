@@ -127,7 +127,8 @@ html[data-theme=dark] .wind-alert{background:#3a2a10;border-color:#7a5a24;border
 html[data-theme=dark] .wind-alert.severe{background:#3d1a14;border-color:#7d3326;border-left-color:#e0604a;color:#f9d4cc}
 /* Povezave, kamere, namestitev in viri pod obema stolpcema, da desni stolpec ne pušča praznine levo */
 .extras-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
-@media(min-width:700px){.extras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.extras-grid .source-panel{grid-column:auto}}
+/* Dva stolpca: kartice se zložijo druga pod drugo (brez vrstic), da pod krajšo ne ostane luknja */
+@media(min-width:700px) and (max-width:1039px){.extras-grid{display:block;columns:2;column-gap:20px}.extras-grid>*{break-inside:avoid;margin:0 0 20px;display:block;width:100%}.extras-grid .source-panel{grid-column:auto}}
 /* Široki zaslon: opozorila in kamere v dveh stolpcih, namestitev in viri drug nad drugim v tretjem */
 @media(min-width:1040px){.extras-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr}.extras-grid>:nth-child(1),.extras-grid>:nth-child(2){grid-row:span 2}.extras-grid .source-panel{grid-column:3;margin-top:0}}
 @media (max-width:760px){.extras-grid{gap:15px;margin-top:15px}}
