@@ -71,8 +71,8 @@
  }
  function populateComparisons(first=false){
   buildSelect(ui("compare-a"),false,false,place);buildSelect(ui("compare-b"),false,false,"ljubljana");buildSelect(ui("compare-c"),false,false,"split");
-  buildSelect(ui("route-a"),true,false,places[place]?.sea?place:"mandre");buildSelect(ui("route-mid"),true,true);buildSelect(ui("route-b"),true,false,"zadar");
-  if(first){ui("compare-a").value=place;ui("compare-date").value=localDate();ui("route-time").value=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(Date.now()+3600000)).replace(" ","T").slice(0,13)+":00"}
+  buildSelect(ui("route-a"),true,false,places[place]?.sea?place:"mandre");buildSelect(ui("route-mid"),true,true);buildSelect(ui("route-b"),true,false,place==="zadar"?"mandre":"zadar");
+  if(first){chooseDefaults();ui("compare-date").value=localDate();ui("route-time").value=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(Date.now()+3600000)).replace(" ","T").slice(0,13)+":00"}
   ui("compare-date").min=localDate();ui("compare-date").max=localDate(13);
   ui("route-time").min=localDate()+"T00:00";ui("route-time").max=localDate(6)+"T23:00";
  }
@@ -82,20 +82,63 @@
   const old=memory.get(url);if(old&&Date.now()-old.at<10*60*1000)return old.data;
   const r=await fetch(url,{signal});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(j.error)throw Error();const data=Array.isArray(j)?j:[j];if(data.length!==coords.length)throw Error("Neujemanje lokacij");memory.set(url,{data,at:Date.now()});if(memory.size>40)memory.delete(memory.keys().next().value);return data
  }
+ // Load a useful first comparison only near the section. Changes to the
+ // selected towns stay local until the user presses the comparison button.
  let compareController=null;
- ui("compare-run").addEventListener("click",async()=>{
+ function chooseDefaults(){
+  const used=new Set([place]);ui("compare-a").value=place;
+  for(const field of ["compare-b","compare-c"]){
+   const el=ui(field);
+   if(used.has(el.value))el.value=["mandre","ljubljana","split","zadar"].find(k=>!used.has(k));
+   used.add(el.value);
+  }
+ }
+ const preview=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){preview.disconnect();compareTowns()}
+ },{rootMargin:"240px 0px"});
+ function pendingCards(){
+  const nodes=["compare-a","compare-b","compare-c"].map(id=>{
+   const card=document.createElement("article"),name=document.createElement("h3");
+   name.textContent=places[ui(id).value]?.name||"";
+   card.className="compare-card pending";card.setAttribute("aria-hidden","true");card.append(name);
+   return card
+  });
+  ui("compare-results").replaceChildren(...nodes);
+ }
+ function preparePreview(){
+  pendingCards();preview.observe(ui("primerjava"));
+ }
+ function clearComparison(){
+  preview.disconnect();compareController?.abort();compareController=null;
+  ui("compare-results").replaceChildren();ui("compare-run").disabled=false;
+  txt("compare-status",t("Izberi kraje in datum."));
+ }
+ ui("compare-run").addEventListener("click",compareTowns);
+ document.querySelectorAll(".compare-selects select").forEach(el=>el.addEventListener("change",clearComparison));
+ ui("compare-date").addEventListener("input",clearComparison);
+ ui("compare-date").addEventListener("change",()=>{if(ui("compare-date").checkValidity())compareTowns()});
+ async function compareTowns(){
+  preview.disconnect();
+  if(!ui("compare-date").reportValidity())return;
   const keys=[ui("compare-a").value,ui("compare-b").value,ui("compare-c").value].filter(k=>places[k]);const date=ui("compare-date").value;if(!date||!keys.length)return;
-  compareController?.abort();compareController=new AbortController();const ctr=compareController;ui("compare-run").disabled=true;txt("compare-status",t("Pridobivam primerjavo …"));ui("compare-results").innerHTML="";
+  compareController?.abort();compareController=new AbortController();const ctr=compareController;ui("compare-run").disabled=true;txt("compare-status",t("Pridobivam primerjavo …"));pendingCards();
   try{
    const list=keys.map(k=>places[k]),data=await multi(forecastEndpoint,list.map(p=>[p.lat,p.lon]),{daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max,sunshine_duration",forecast_days:"14",wind_speed_unit:"kmh"},ctr.signal);
    if(ctr!==compareController)return;
    ui("compare-results").innerHTML=data.map((r,i)=>{
     const d=r.daily||{},j=d.time?.indexOf(date)??-1,hi=d.temperature_2m_max?.[j],lo=d.temperature_2m_min?.[j],w=wx(d.weather_code?.[j]);return '<article class="compare-card"><h3>'+esc(list[i].name)+'</h3><div class="compare-weather"><span>'+w[0]+'</span><strong>'+value(hi,"°")+' <small>'+value(lo,"°")+'</small></strong></div><p>'+w[1]+'</p><dl><div><dt>'+t("Padavine")+'</dt><dd>'+value(d.precipitation_sum?.[j]," mm",1)+'</dd></div><div><dt>'+t("Sunki")+'</dt><dd>'+wind(d.wind_gusts_10m_max?.[j])+' '+unitLabel()+'</dd></div><div><dt>'+t("Sonce")+'</dt><dd>'+value(isNum(d.sunshine_duration?.[j])?d.sunshine_duration[j]/3600:null," h",1)+'</dd></div></dl></article>'
    }).join("");txt("compare-status",t("Modelna dnevna napoved · {0}",dateFormat(date,true)));
-  }catch(e){if(e.name!=="AbortError"&&ctr===compareController)txt("compare-status",t("Primerjava trenutno ni dosegljiva."))}finally{if(ctr===compareController)ui("compare-run").disabled=false}
- });
+  }catch(e){if(e.name!=="AbortError"&&ctr===compareController){ui("compare-results").replaceChildren();txt("compare-status",t("Primerjava trenutno ni dosegljiva."))}}finally{if(ctr===compareController)ui("compare-run").disabled=false}
+ }
  let routeController=null;
+ function clearRoute(){
+  routeController?.abort();routeController=null;ui("route-run").disabled=false;
+  ui("route-results").replaceChildren();
+  txt("route-status",t("Izberi vsaj dve obalni točki in čas."));
+ }
+ document.querySelectorAll(".route-fields select,.route-fields input").forEach(el=>el.addEventListener("input",clearRoute));
  ui("route-run").addEventListener("click",async()=>{
+  if(!ui("route-time").reportValidity())return;
   const keys=[ui("route-a").value,ui("route-mid").value,ui("route-b").value].filter(k=>places[k]?.sea),at=ui("route-time").value;if(keys.length<2||!at){txt("route-status",t("Izberi vsaj dve obalni točki in čas."));return}
   const hour=at.slice(0,13)+":00";routeController?.abort();routeController=new AbortController();const ctr=routeController;ui("route-run").disabled=true;ui("route-results").innerHTML="";txt("route-status",t("Pridobivam meteorološke in morske modele …"));
   try{
@@ -111,9 +154,18 @@
   }catch{if(ctr===routeController)txt("route-status",t("Modelni viri trenutno niso na voljo."))}finally{if(ctr===routeController)ui("route-run").disabled=false}
  });
  // Keep state synchronized with the existing forecast core.
- window.addEventListener("pag:load",e=>{showFavorites();populateComparisons();loadAQ(!!e.detail.force);if(e.detail.reset){ui("compare-a").value=place;txt("compare-status",t("Izberi kraje in datum."));ui("compare-results").innerHTML="";compareController?.abort();compareController=null;ui("compare-run").disabled=false}});
+ window.addEventListener("pag:load",e=>{
+  showFavorites();populateComparisons();loadAQ(!!e.detail.force);
+  if(e.detail.reset){
+   chooseDefaults();clearComparison();preparePreview();
+   clearRoute();ui("route-a").value=places[place].sea?place:"mandre";
+   if(ui("route-b").value===ui("route-a").value)ui("route-b").value=place==="zadar"?"mandre":"zadar";
+  }
+ });
  window.addEventListener("pag:forecast",renderExtra);window.addEventListener("pag:blank",renderExtra);
- document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>{if(ui("compare-results").children.length){txt("compare-status",t("Enota vetra je spremenjena. Osveži primerjavo."));ui("compare-results").innerHTML=""}}));
+ document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>{
+  if(ui("compare-results").querySelector(".compare-card:not(.pending)"))compareTowns();
+ }));
  let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;txt("install-info",t("Na voljo je namestitev v tem brskalniku."))});
  ui("install-btn").addEventListener("click",async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;txt("install-info",t("Namestitev upravlja tvoj brskalnik."))}else txt("install-info",t("Če namestitev ni ponujena: na iPhonu Safari → Deli → Na začetni zaslon; na Androidu ali računalniku meni brskalnika → Namesti ali Dodaj na začetni zaslon."))});
 // Označi trenutni razdelek v navigaciji (na telefonu vidno kot lepljiva vrstica).
@@ -122,5 +174,5 @@
  const io=new IntersectionObserver(es=>{es.forEach(e=>{const h="#"+e.target.id;if(e.isIntersecting)vis.add(h);else vis.delete(h)});mark()},{rootMargin:"-120px 0px -55% 0px"});
  links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)})})();
  if("serviceWorker"in navigator)navigator.serviceWorker.register(APP_ROOT+"sw.js",{scope:APP_ROOT}).then(()=>navigator.serviceWorker.ready).then(reg=>{if(landing)reg.active?.postMessage("keep-city")}).catch(e=>console.warn("Service worker ni registriran:",e));
- showFavorites();populateComparisons(true);renderExtra();loadAQ();
+ showFavorites();populateComparisons(true);preparePreview();renderExtra();loadAQ();
 })();

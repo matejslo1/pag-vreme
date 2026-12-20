@@ -33,17 +33,17 @@
   <link rel="apple-touch-icon" href="../../icons/icon-192.png">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../../style.css?v=5.3">
-  <link rel="stylesheet" href="../../upgrade.css?v=5.3">
+  <link rel="stylesheet" href="../../style.css?v=5.5">
+  <link rel="stylesheet" href="../../upgrade.css?v=5.5">
   <script defer src="../../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../../adria.css?v=5.3">
-  <script defer src="../../lang/hr.js?v=5.3"></script>
-  <script defer src="../../i18n.js?v=5.3"></script>
-  <script defer src="../../places.js?v=5.3"></script>
-  <script defer src="../../app.js?v=5.3"></script>
-  <script defer src="../../weather-fx.js?v=5.3"></script>
-  <script defer src="../../upgrade.js?v=5.3"></script>
-  <script defer src="../../adria.js?v=5.3"></script>
+  <link rel="stylesheet" href="../../adria.css?v=5.5">
+  <script defer src="../../lang/hr.js?v=5.5"></script>
+  <script defer src="../../i18n.js?v=5.5"></script>
+  <script defer src="../../places.js?v=5.5"></script>
+  <script defer src="../../app.js?v=5.5"></script>
+  <script defer src="../../weather-fx.js?v=5.5"></script>
+  <script defer src="../../upgrade.js?v=5.5"></script>
+  <script defer src="../../adria.js?v=5.5"></script>
 </head>
 <body>
   <header class="topbar">
@@ -105,84 +105,82 @@
       <div class="map-foot"><span>Modelske točke, ne mjerenja postaja.</span><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer">Službeni radar ARSO</a><a href="https://meteo.hr/naslovnica_radarska-slika.php?tab=radari" target="_blank" rel="noopener noreferrer">Službeni radar DHMZ</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Prijavi grešku na karti</a></div>
     </section>
     <div class="layout">
-      <div class="main-column">
-        <section class="panel" id="napoved">
-          <div class="panel-head"><div><h2>Vrijeme po satima</h2><p id="hourly-subtitle">Odaberi dan u prognozi ispod.</p></div><div class="segmented" role="group" aria-label="Razdoblje grafa"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
-          <div class="metric-tabs" role="group" aria-label="Podatak grafa"><button data-metric="temp" aria-pressed="true">Temperatura</button><button data-metric="wind" aria-pressed="false">Vjetar i udari</button><button data-metric="rain" aria-pressed="false">Oborine</button><button data-metric="cloud" aria-pressed="false">Naoblaka</button></div>
-          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Graf satne prognoze"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
-          <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
-          <div class="hourly-scroll" id="hourly-cards" aria-label="Satna prognoza"><div class="skeleton"></div></div>
-        </section>
-        <section class="panel forecast-panel">
-          <div class="panel-head"><div><h2>Prognoza za 14 dana</h2><p>Odaberi dan za satnu prognozu. Dulja prognoza je manje pouzdana.</p></div></div>
-          <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Najniža i najviša dnevna temperatura"></canvas></div>
-          <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Najviša</span><span><i class="model-swatch daily-low"></i>Najniža</span></div>
-          <div id="day-cards" class="day-cards" aria-label="Dnevne vremenske kartice"></div>
-          <p class="caption card-legend"><span>☂ Oborine</span><span>↝ Najjači udari</span><span>☀ Sunčani sati</span></p>
-          <details class="forecast-details"><summary>Detaljna tablica prognoze</summary><div class="forecast-table-wrap">
-            <table class="forecast-table"><thead><tr><th>Dan</th><th>Vrijeme</th><th>Min. / maks.</th><th>Oborine</th><th>Vjetar maks.</th><th>Udari maks.</th><th>Sunce</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Učitavam vremenske podatke …</td></tr></tbody></table>
-          </div></details>
-          <p class="caption">Najveća dnevna brzina i udari su modelske vrijednosti; lokalni uvjeti mogu biti drukčiji.</p>
-        </section>
-        <section class="panel" id="modeli">
-          <div class="panel-head"><div><h2>Usporedba vremenskih modela</h2><p id="model-date">Odaberi datum u prognozi</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
-          <div class="metric-tabs model-controls" role="group" aria-label="Usporedba modela"><button type="button" data-model-metric="temp" aria-pressed="true">Maks. temperatura</button><button type="button" data-model-metric="rain" aria-pressed="false">Oborine</button><button type="button" data-model-metric="gust" aria-pressed="false">Udari vjetra</button></div>
-          <div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Graf usporedbe vremenskih modela"></canvas></div>
-          <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
-          <div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / maks.</th><th>Oborine</th><th>Udari</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Učitavam neovisne modelske prognoze …</td></tr></tbody></table></div>
-          <div class="model-note" id="model-note">Usporedba modela pokazuje razlike, ne jamči statističku vjerojatnost.</div>
-        </section>
-        <section class="panel" id="primerjava">
-          <div class="panel-head"><div><h2>Usporedi mjesta</h2><p>Vrijeme danas ili na odabrani datum.</p></div><button id="compare-run" type="button" class="map-action">Usporedi</button></div>
-          <div class="compare-selects"><label>Prvo mjesto<select id="compare-a"></select></label><label>Drugo mjesto<select id="compare-b"></select></label><label>Treće mjesto<select id="compare-c"></select></label></div>
-          <label class="field-label">Datum <input type="date" id="compare-date"></label><p class="caption" id="compare-status" role="status">Odaberi mjesta i datum.</p><div id="compare-results" class="compare-grid"></div>
-        </section>
-      </div>
-      <aside class="side-column">
-        <section class="panel sea-panel" id="morje">
-          <div class="panel-head"><div><h2>More</h2><p id="sea-location">Morska točka kod mjesta Zadar</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
-          <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Temperatura mora</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Valovi</span><strong id="sea-height">—</strong></div></div>
-          <div class="sea-beaufort"><span>Beaufortova ljestvica · vjetar</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Period</span><b id="sea-period">—</b></div><div><span>Smjer valova</span><b id="sea-direction">—</b></div></div>
-          <h3>Valovi idućih dana</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Učitavam prognozu za more …</p></div>
-          <p class="caption" id="sea-note">Modelska prognoza za obližnju morsku točku mreže. Ne prikazuje točne uvjete u luci Mandre.</p>
-        </section>
-        <section class="panel" id="navtika">
-          <div class="panel-head"><div><h2>Planiranje plovidbe</h2><p>Usporedi uvjete na obalnim točkama.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
-          <div class="route-fields"><label>Polazak<select id="route-a"></select></label><label>Međutočka (neobavezno)<select id="route-mid"></select></label><label>Odredište<select id="route-b"></select></label><label>Vrijeme usporedbe<input type="datetime-local" id="route-time"></label><button id="route-run" type="button" class="primary-btn">Usporedi uvjete</button></div>
-          <p id="route-status" class="caption" role="status">Prognoza za obližnje morske modelske točke u isto vrijeme.</p><div id="route-results" class="route-results"></div>
-          <p class="caption">Ovo nije navigacijska ruta, izračun sigurnosti plovidbe ni preporuka za isplovljavanje. Lokalni udari i valovi mogu biti drukčiji. Prije polaska provjeri službene pomorske prognoze.</p>
-          <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">Službena pomorska prognoza DHMZ ↗</a>
-        </section>
-        <section class="panel wind-panel" id="vetrovi">
-          <div class="panel-head"><div><h2>Jadranska ruža vjetrova</h2><p>Trenutni smjer vjetra</p></div></div>
-          <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
-          <div class="wind-rose" aria-label="Ruža vjetrova s osam smjerova">
-            <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
-            <div class="rose-label rose-ne" data-sector="1"><b>Bura</b><span>SI · 45°</span></div>
-            <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
-            <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>JI · 135°</span></div>
-            <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
-            <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>JZ · 225°</span></div>
-            <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
-            <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>SZ · 315°</span></div>
-            <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
-          </div>
-          <p class="caption">Označeni smjer govori odakle vjetar puše. Tradicionalni naziv je približan prema smjeru, nije meteorološka identifikacija.</p>
-          <details class="wind-details"><summary>O jadranskim vjetrovima</summary><dl><dt>Tramontana</dt><dd>Sjeverni vjetar.</dd><dt>Bura</dt><dd>Sjeveroistočni, često na udare.</dd><dt>Levant</dt><dd>Istočni vjetar (levanat).</dd><dt>Jugo</dt><dd>Jugoistočni, često vlažan vjetar.</dd><dt>Oštro</dt><dd>Južni vjetar.</dd><dt>Lebić (garbin)</dt><dd>Jugozapadni vjetar.</dd><dt>Pulenat (ponent)</dt><dd>Zapadni vjetar.</dd><dt>Maestral</dt><dd>Sjeverozapadni, često ljetni termički vjetar.</dd></dl></details>
-        </section>
-      </aside>
+      <section class="panel" id="napoved">
+        <div class="panel-head"><div><h2>Vrijeme po satima</h2><p id="hourly-subtitle">Odaberi dan u prognozi ispod.</p></div><div class="segmented" role="group" aria-label="Razdoblje grafa"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
+        <div class="metric-tabs" role="group" aria-label="Podatak grafa"><button data-metric="temp" aria-pressed="true">Temperatura</button><button data-metric="wind" aria-pressed="false">Vjetar i udari</button><button data-metric="rain" aria-pressed="false">Oborine</button><button data-metric="cloud" aria-pressed="false">Naoblaka</button></div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Graf satne prognoze"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
+        <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
+        <div class="hourly-scroll" id="hourly-cards" aria-label="Satna prognoza"><div class="skeleton"></div></div>
+      </section>
+      <section class="panel wind-panel" id="vetrovi">
+        <div class="panel-head"><div><h2>Jadranska ruža vjetrova</h2><p>Trenutni smjer vjetra</p></div></div>
+        <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
+        <div class="wind-rose" aria-label="Ruža vjetrova s osam smjerova">
+          <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
+          <div class="rose-label rose-ne" data-sector="1"><b>Bura</b><span>SI · 45°</span></div>
+          <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
+          <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>JI · 135°</span></div>
+          <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
+          <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>JZ · 225°</span></div>
+          <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
+          <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>SZ · 315°</span></div>
+          <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
+        </div>
+        <p class="caption">Označeni smjer govori odakle vjetar puše. Tradicionalni naziv je približan prema smjeru, nije meteorološka identifikacija.</p>
+        <details class="wind-details"><summary>O jadranskim vjetrovima</summary><dl><dt>Tramontana</dt><dd>Sjeverni vjetar.</dd><dt>Bura</dt><dd>Sjeveroistočni, često na udare.</dd><dt>Levant</dt><dd>Istočni vjetar (levanat).</dd><dt>Jugo</dt><dd>Jugoistočni, često vlažan vjetar.</dd><dt>Oštro</dt><dd>Južni vjetar.</dd><dt>Lebić (garbin)</dt><dd>Jugozapadni vjetar.</dd><dt>Pulenat (ponent)</dt><dd>Zapadni vjetar.</dd><dt>Maestral</dt><dd>Sjeverozapadni, često ljetni termički vjetar.</dd></dl></details>
+      </section>
+      <section class="panel forecast-panel">
+        <div class="panel-head"><div><h2>Prognoza za 14 dana</h2><p>Odaberi dan za satnu prognozu. Dulja prognoza je manje pouzdana.</p></div></div>
+        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Najniža i najviša dnevna temperatura"></canvas></div>
+        <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Najviša</span><span><i class="model-swatch daily-low"></i>Najniža</span></div>
+        <div id="day-cards" class="day-cards" aria-label="Dnevne vremenske kartice"></div>
+        <p class="caption card-legend"><span>☂ Oborine</span><span>↝ Najjači udari</span><span>☀ Sunčani sati</span></p>
+        <details class="forecast-details"><summary>Detaljna tablica prognoze</summary><div class="forecast-table-wrap">
+          <table class="forecast-table"><thead><tr><th>Dan</th><th>Vrijeme</th><th>Min. / maks.</th><th>Oborine</th><th>Vjetar maks.</th><th>Udari maks.</th><th>Sunce</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Učitavam vremenske podatke …</td></tr></tbody></table>
+        </div></details>
+        <p class="caption">Najveća dnevna brzina i udari su modelske vrijednosti; lokalni uvjeti mogu biti drukčiji.</p>
+      </section>
+      <section class="panel" id="modeli">
+        <div class="panel-head"><div><h2>Usporedba vremenskih modela</h2><p id="model-date">Odaberi datum u prognozi</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
+        <div class="metric-tabs model-controls" role="group" aria-label="Usporedba modela"><button type="button" data-model-metric="temp" aria-pressed="true">Maks. temperatura</button><button type="button" data-model-metric="rain" aria-pressed="false">Oborine</button><button type="button" data-model-metric="gust" aria-pressed="false">Udari vjetra</button></div>
+        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Graf usporedbe vremenskih modela"></canvas></div>
+        <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
+        </div>
+        <div class="model-data"><div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / maks.</th><th>Oborine</th><th>Udari</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Učitavam neovisne modelske prognoze …</td></tr></tbody></table></div>
+        <div class="model-note" id="model-note">Usporedba modela pokazuje razlike, ne jamči statističku vjerojatnost.</div>
+      </div></section>
+      <section class="panel sea-panel" id="morje">
+        <div class="panel-head"><div><h2>More</h2><p id="sea-location">Morska točka kod mjesta Zadar</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
+        <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Temperatura mora</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Valovi</span><strong id="sea-height">—</strong></div></div>
+        <div class="sea-beaufort"><span>Beaufortova ljestvica · vjetar</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Period</span><b id="sea-period">—</b></div><div><span>Smjer valova</span><b id="sea-direction">—</b></div></div>
+        <h3>Valovi idućih dana</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Učitavam prognozu za more …</p></div>
+        <p class="caption" id="sea-note">Modelska prognoza za obližnju morsku točku mreže. Ne prikazuje točne uvjete u luci Mandre.</p>
+      </section>
+      <section class="panel" id="primerjava">
+        <div class="panel-head"><div><h2>Usporedi mjesta</h2><p>Vrijeme danas ili na odabrani datum.</p></div></div>
+        <div class="planner-fields compare-selects"><label>Prvo mjesto<select id="compare-a"></select></label><label>Drugo mjesto<select id="compare-b"></select></label><label>Treće mjesto<select id="compare-c"></select></label><label class="field-label">Datum <input type="date" required id="compare-date"></label><button id="compare-run" type="button" class="primary-btn">Usporedi</button></div>
+        <p class="caption" id="compare-status" role="status">Odaberi mjesta i datum.</p><div id="compare-results" class="compare-grid"></div>
+      </section>
+      <section class="panel" id="navtika">
+        <div class="panel-head"><div><h2>Planiranje plovidbe</h2><p>Usporedi uvjete na obalnim točkama.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
+        <div class="planner-fields route-fields"><label>Polazak<select id="route-a"></select></label><label>Međutočka (neobavezno)<select id="route-mid"></select></label><label>Odredište<select id="route-b"></select></label><label>Vrijeme usporedbe<input type="datetime-local" required id="route-time"></label><button id="route-run" type="button" class="primary-btn">Usporedi uvjete</button></div>
+        <p id="route-status" class="caption" role="status">Prognoza za obližnje morske modelske točke u isto vrijeme.</p><div id="route-results" class="route-results"></div>
+        <div class="route-notes"><p class="caption">Ovo nije navigacijska ruta, izračun sigurnosti plovidbe ni preporuka za isplovljavanje. Lokalni udari i valovi mogu biti drukčiji. Prije polaska provjeri službene pomorske prognoze.</p>
+        <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">Službena pomorska prognoza DHMZ ↗</a></div>
+      </section>
     </div>
     <div class="extras-grid">
-        <section class="panel" id="promet">
-          <div class="panel-head"><div><h2>Upozorenja i promet</h2><p>Modelski pokazatelji za sljedeća 3 dana</p></div></div>
-          <div id="risk-list" class="risk-list"><p class="caption">Dohvaćam prognozu …</p></div>
-          <p class="caption risk-caption">Pokazatelji su informativni (udari ≥ 60 km/h, oborine ≥ 25 mm/dan, valovi ≥ 1,5 m); nisu službena upozorenja ni procjena sigurnosti plovidbe.</p>
-          <h3 class="official-heading">Službene informacije</h3>
-          <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Službena slovenska prognoza i upozorenja</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Službena vremenska upozorenja</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Pomorska prognoza<small>Jadran · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Ceste, Paški most i ograničenja</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
-        </section>
-        <section class="panel camera-panel"><div class="panel-head"><div><h2>Web kamere</h2><p>Otvori kamere kod pružatelja.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 Kamere ARSO<small>Alpe, obala, gradovi</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 Kamere HAK<small>Hrvatska, ceste i mostovi</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Luka, plaža i središte grada</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Bledsko jezero i Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož i Piran<small>Slovenska obala</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Grad i luka Gruž</small></span><span>↗</span></a></div></section>
-        <section class="panel install-panel"><h2>Adria Vreme na mobitelu</h2><p class="caption">Dodaj portal na početni zaslon.</p><button id="install-btn" type="button" class="primary-btn">Instaliraj aplikaciju</button><p class="caption" id="install-info">Na iPhoneu: Safari → Dijeli → Dodaj na početni zaslon.</p></section>
-        <section class="source-panel"><h3>Izvori podataka</h3><p>Prognoze osigurava <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), na temelju meteoroloških modela. Trenutni uvjeti su modelske procjene, ne mjerenja postaje.</p><p>Karta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satelit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Kvaliteta zraka: CAMS putem Open-Meteo. Radarske slike: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Portal je bez oglasa i namijenjen nekomercijalnoj uporabi. Za plovidbu vrijede službene prognoze i upozorenja.</p></section>
+      <section class="panel" id="promet">
+        <div class="risk-summary"><div class="panel-head"><div><h2>Upozorenja i promet</h2><p>Modelski pokazatelji za sljedeća 3 dana</p></div></div>
+        <div id="risk-list" class="risk-list"><p class="caption">Dohvaćam prognozu …</p></div>
+        <p class="caption risk-caption">Pokazatelji su informativni (udari ≥ 60 km/h, oborine ≥ 25 mm/dan, valovi ≥ 1,5 m); nisu službena upozorenja ni procjena sigurnosti plovidbe.</p>
+        </div>
+        <div class="official"><h3 class="official-heading">Službene informacije</h3>
+        <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Službena slovenska prognoza i upozorenja</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Službena vremenska upozorenja</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Pomorska prognoza<small>Jadran · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Ceste, Paški most i ograničenja</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
+      </div></section>
+      <section class="panel camera-panel"><div class="panel-head"><div><h2>Web kamere</h2><p>Otvori kamere kod pružatelja.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 Kamere ARSO<small>Alpe, obala, gradovi</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 Kamere HAK<small>Hrvatska, ceste i mostovi</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Luka, plaža i središte grada</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Bledsko jezero i Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož i Piran<small>Slovenska obala</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Grad i luka Gruž</small></span><span>↗</span></a></div></section>
+      <section class="panel install-panel"><h2>Adria Vreme na mobitelu</h2><p class="caption">Dodaj portal na početni zaslon.</p><button id="install-btn" type="button" class="primary-btn">Instaliraj aplikaciju</button><p class="caption" id="install-info">Na iPhoneu: Safari → Dijeli → Dodaj na početni zaslon.</p></section>
+      <section class="panel source-panel"><h3>Izvori podataka</h3><p>Prognoze osigurava <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), na temelju meteoroloških modela. Trenutni uvjeti su modelske procjene, ne mjerenja postaje.</p><p>Karta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satelit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Kvaliteta zraka: CAMS putem Open-Meteo. Radarske slike: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Portal je bez oglasa i namijenjen nekomercijalnoj uporabi. Za plovidbu vrijede službene prognoze i upozorenja.</p></section>
     </div>
     <!--av:body-->
     <section class="coast-guide" id="guide">

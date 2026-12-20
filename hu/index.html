@@ -33,17 +33,17 @@
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../style.css?v=5.3">
-  <link rel="stylesheet" href="../upgrade.css?v=5.3">
+  <link rel="stylesheet" href="../style.css?v=5.5">
+  <link rel="stylesheet" href="../upgrade.css?v=5.5">
   <script defer src="../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../adria.css?v=5.3">
-  <script defer src="../lang/hu.js?v=5.3"></script>
-  <script defer src="../i18n.js?v=5.3"></script>
-  <script defer src="../places.js?v=5.3"></script>
-  <script defer src="../app.js?v=5.3"></script>
-  <script defer src="../weather-fx.js?v=5.3"></script>
-  <script defer src="../upgrade.js?v=5.3"></script>
-  <script defer src="../adria.js?v=5.3"></script>
+  <link rel="stylesheet" href="../adria.css?v=5.5">
+  <script defer src="../lang/hu.js?v=5.5"></script>
+  <script defer src="../i18n.js?v=5.5"></script>
+  <script defer src="../places.js?v=5.5"></script>
+  <script defer src="../app.js?v=5.5"></script>
+  <script defer src="../weather-fx.js?v=5.5"></script>
+  <script defer src="../upgrade.js?v=5.5"></script>
+  <script defer src="../adria.js?v=5.5"></script>
 </head>
 <body>
   <header class="topbar">
@@ -105,84 +105,82 @@
       <div class="map-foot"><span>Modellpontok, nem állomási mérések.</span><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer">ARSO hivatalos radar</a><a href="https://meteo.hr/naslovnica_radarska-slika.php?tab=radari" target="_blank" rel="noopener noreferrer">DHMZ hivatalos radar</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Térképhiba bejelentése</a></div>
     </section>
     <div class="layout">
-      <div class="main-column">
-        <section class="panel" id="napoved">
-          <div class="panel-head"><div><h2>Óránkénti időjárás</h2><p id="hourly-subtitle">Válassz egy napot a lenti előrejelzésben.</p></div><div class="segmented" role="group" aria-label="A grafikon időszaka"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
-          <div class="metric-tabs" role="group" aria-label="A grafikon adata"><button data-metric="temp" aria-pressed="true">Hőmérséklet</button><button data-metric="wind" aria-pressed="false">Szél és lökések</button><button data-metric="rain" aria-pressed="false">Csapadék</button><button data-metric="cloud" aria-pressed="false">Felhőzet</button></div>
-          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Óránkénti előrejelzés grafikonja"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
-          <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
-          <div class="hourly-scroll" id="hourly-cards" aria-label="Óránkénti előrejelzés"><div class="skeleton"></div></div>
-        </section>
-        <section class="panel forecast-panel">
-          <div class="panel-head"><div><h2>14 napos előrejelzés</h2><p>Válassz napot az óránkénti előrejelzéshez. A hosszabb előrejelzés kevésbé megbízható.</p></div></div>
-          <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Napi legalacsonyabb és legmagasabb hőmérséklet"></canvas></div>
-          <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Legmagasabb</span><span><i class="model-swatch daily-low"></i>Legalacsonyabb</span></div>
-          <div id="day-cards" class="day-cards" aria-label="Napi időjárási kártyák"></div>
-          <p class="caption card-legend"><span>☂ Csapadék</span><span>↝ Legerősebb lökések</span><span>☀ Napsütéses órák</span></p>
-          <details class="forecast-details"><summary>Részletes előrejelzési táblázat</summary><div class="forecast-table-wrap">
-            <table class="forecast-table"><thead><tr><th>Nap</th><th>Időjárás</th><th>Min. / max.</th><th>Csapadék</th><th>Szél max.</th><th>Lökések max.</th><th>Napsütés</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Időjárási adatok betöltése …</td></tr></tbody></table>
-          </div></details>
-          <p class="caption">A napi legnagyobb szélsebesség és lökés modellérték; a helyi viszonyok eltérhetnek.</p>
-        </section>
-        <section class="panel" id="modeli">
-          <div class="panel-head"><div><h2>Időjárási modellek összevetése</h2><p id="model-date">Válassz dátumot az előrejelzésben</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
-          <div class="metric-tabs model-controls" role="group" aria-label="Modellek összevetése"><button type="button" data-model-metric="temp" aria-pressed="true">Max. hőmérséklet</button><button type="button" data-model-metric="rain" aria-pressed="false">Csapadék</button><button type="button" data-model-metric="gust" aria-pressed="false">Széllökések</button></div>
-          <div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Időjárási modellek összevetésének grafikonja"></canvas></div>
-          <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
-          <div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Csapadék</th><th>Széllökések</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Független modell-előrejelzések betöltése …</td></tr></tbody></table></div>
-          <div class="model-note" id="model-note">A modellek összevetése az eltéréseket mutatja, nem statisztikai valószínűséget.</div>
-        </section>
-        <section class="panel" id="primerjava">
-          <div class="panel-head"><div><h2>Helyek összevetése</h2><p>Időjárás ma vagy a választott napon.</p></div><button id="compare-run" type="button" class="map-action">Összevetés</button></div>
-          <div class="compare-selects"><label>Első hely<select id="compare-a"></select></label><label>Második hely<select id="compare-b"></select></label><label>Harmadik hely<select id="compare-c"></select></label></div>
-          <label class="field-label">Dátum <input type="date" id="compare-date"></label><p class="caption" id="compare-status" role="status">Válassz helyeket és dátumot.</p><div id="compare-results" class="compare-grid"></div>
-        </section>
-      </div>
-      <aside class="side-column">
-        <section class="panel sea-panel" id="morje">
-          <div class="panel-head"><div><h2>Tenger</h2><p id="sea-location">A tenger Mandrénál</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
-          <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Vízhőmérséklet</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Hullámok</span><strong id="sea-height">—</strong></div></div>
-          <div class="sea-beaufort"><span>Beaufort-skála · szél</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Periódus</span><b id="sea-period">—</b></div><div><span>Hullámirány</span><b id="sea-direction">—</b></div></div>
-          <h3>Hullámok a következő napokban</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Tengeri előrejelzés betöltése …</p></div>
-          <p class="caption" id="sea-note">Modell-előrejelzés egy közeli tengeri rácspontra. Nem mutatja a mandrei kikötő pontos viszonyait.</p>
-        </section>
-        <section class="panel" id="navtika">
-          <div class="panel-head"><div><h2>Hajóút tervezése</h2><p>Hasonlítsd össze a parti pontok viszonyait.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
-          <div class="route-fields"><label>Indulás<select id="route-a"></select></label><label>Köztes pont (nem kötelező)<select id="route-mid"></select></label><label>Cél<select id="route-b"></select></label><label>Az összevetés időpontja<input type="datetime-local" id="route-time"></label><button id="route-run" type="button" class="primary-btn">Viszonyok összevetése</button></div>
-          <p id="route-status" class="caption" role="status">Előrejelzés a közeli tengeri modellpontokra ugyanarra az időpontra.</p><div id="route-results" class="route-results"></div>
-          <p class="caption">Ez nem navigációs útvonal, biztonsági értékelés vagy kihajózási ajánlás. A helyi lökések és hullámok eltérhetnek. Indulás előtt nézd meg a hivatalos tengeri előrejelzést.</p>
-          <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">DHMZ hivatalos tengeri előrejelzés ↗</a>
-        </section>
-        <section class="panel wind-panel" id="vetrovi">
-          <div class="panel-head"><div><h2>Adriai szélrózsa</h2><p>Jelenlegi szélirány</p></div></div>
-          <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
-          <div class="wind-rose" aria-label="Nyolcirányú szélrózsa">
-            <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
-            <div class="rose-label rose-ne" data-sector="1"><b>Bóra</b><span>ÉK · 45°</span></div>
-            <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
-            <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>DK · 135°</span></div>
-            <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
-            <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>DNy · 225°</span></div>
-            <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
-            <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>ÉNy · 315°</span></div>
-            <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
-          </div>
-          <p class="caption">A jelölt irány azt mutatja, honnan fúj a szél. A hagyományos név az irány szerinti közelítés, nem meteorológiai azonosítás.</p>
-          <details class="wind-details"><summary>Az adriai szelekről</summary><dl><dt>Tramontana</dt><dd>Északi szél.</dd><dt>Bóra</dt><dd>Északkeleti, gyakran lökéses szél.</dd><dt>Levant</dt><dd>Keleti szél (levante).</dd><dt>Jugo</dt><dd>Délkeleti, gyakran párás szél.</dd><dt>Oštro</dt><dd>Déli szél.</dd><dt>Lebić (garbin)</dt><dd>Délnyugati szél.</dd><dt>Pulenat (ponente)</dt><dd>Nyugati szél.</dd><dt>Maestral</dt><dd>Északnyugati, nyáron gyakran termikus szél.</dd></dl></details>
-        </section>
-      </aside>
+      <section class="panel" id="napoved">
+        <div class="panel-head"><div><h2>Óránkénti időjárás</h2><p id="hourly-subtitle">Válassz egy napot a lenti előrejelzésben.</p></div><div class="segmented" role="group" aria-label="A grafikon időszaka"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
+        <div class="metric-tabs" role="group" aria-label="A grafikon adata"><button data-metric="temp" aria-pressed="true">Hőmérséklet</button><button data-metric="wind" aria-pressed="false">Szél és lökések</button><button data-metric="rain" aria-pressed="false">Csapadék</button><button data-metric="cloud" aria-pressed="false">Felhőzet</button></div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Óránkénti előrejelzés grafikonja"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
+        <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
+        <div class="hourly-scroll" id="hourly-cards" aria-label="Óránkénti előrejelzés"><div class="skeleton"></div></div>
+      </section>
+      <section class="panel wind-panel" id="vetrovi">
+        <div class="panel-head"><div><h2>Adriai szélrózsa</h2><p>Jelenlegi szélirány</p></div></div>
+        <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
+        <div class="wind-rose" aria-label="Nyolcirányú szélrózsa">
+          <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
+          <div class="rose-label rose-ne" data-sector="1"><b>Bóra</b><span>ÉK · 45°</span></div>
+          <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
+          <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>DK · 135°</span></div>
+          <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
+          <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>DNy · 225°</span></div>
+          <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
+          <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>ÉNy · 315°</span></div>
+          <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
+        </div>
+        <p class="caption">A jelölt irány azt mutatja, honnan fúj a szél. A hagyományos név az irány szerinti közelítés, nem meteorológiai azonosítás.</p>
+        <details class="wind-details"><summary>Az adriai szelekről</summary><dl><dt>Tramontana</dt><dd>Északi szél.</dd><dt>Bóra</dt><dd>Északkeleti, gyakran lökéses szél.</dd><dt>Levant</dt><dd>Keleti szél (levante).</dd><dt>Jugo</dt><dd>Délkeleti, gyakran párás szél.</dd><dt>Oštro</dt><dd>Déli szél.</dd><dt>Lebić (garbin)</dt><dd>Délnyugati szél.</dd><dt>Pulenat (ponente)</dt><dd>Nyugati szél.</dd><dt>Maestral</dt><dd>Északnyugati, nyáron gyakran termikus szél.</dd></dl></details>
+      </section>
+      <section class="panel forecast-panel">
+        <div class="panel-head"><div><h2>14 napos előrejelzés</h2><p>Válassz napot az óránkénti előrejelzéshez. A hosszabb előrejelzés kevésbé megbízható.</p></div></div>
+        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Napi legalacsonyabb és legmagasabb hőmérséklet"></canvas></div>
+        <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Legmagasabb</span><span><i class="model-swatch daily-low"></i>Legalacsonyabb</span></div>
+        <div id="day-cards" class="day-cards" aria-label="Napi időjárási kártyák"></div>
+        <p class="caption card-legend"><span>☂ Csapadék</span><span>↝ Legerősebb lökések</span><span>☀ Napsütéses órák</span></p>
+        <details class="forecast-details"><summary>Részletes előrejelzési táblázat</summary><div class="forecast-table-wrap">
+          <table class="forecast-table"><thead><tr><th>Nap</th><th>Időjárás</th><th>Min. / max.</th><th>Csapadék</th><th>Szél max.</th><th>Lökések max.</th><th>Napsütés</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Időjárási adatok betöltése …</td></tr></tbody></table>
+        </div></details>
+        <p class="caption">A napi legnagyobb szélsebesség és lökés modellérték; a helyi viszonyok eltérhetnek.</p>
+      </section>
+      <section class="panel" id="modeli">
+        <div class="panel-head"><div><h2>Időjárási modellek összevetése</h2><p id="model-date">Válassz dátumot az előrejelzésben</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
+        <div class="metric-tabs model-controls" role="group" aria-label="Modellek összevetése"><button type="button" data-model-metric="temp" aria-pressed="true">Max. hőmérséklet</button><button type="button" data-model-metric="rain" aria-pressed="false">Csapadék</button><button type="button" data-model-metric="gust" aria-pressed="false">Széllökések</button></div>
+        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Időjárási modellek összevetésének grafikonja"></canvas></div>
+        <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
+        </div>
+        <div class="model-data"><div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Csapadék</th><th>Széllökések</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Független modell-előrejelzések betöltése …</td></tr></tbody></table></div>
+        <div class="model-note" id="model-note">A modellek összevetése az eltéréseket mutatja, nem statisztikai valószínűséget.</div>
+      </div></section>
+      <section class="panel sea-panel" id="morje">
+        <div class="panel-head"><div><h2>Tenger</h2><p id="sea-location">A tenger Mandrénál</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
+        <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Vízhőmérséklet</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Hullámok</span><strong id="sea-height">—</strong></div></div>
+        <div class="sea-beaufort"><span>Beaufort-skála · szél</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Periódus</span><b id="sea-period">—</b></div><div><span>Hullámirány</span><b id="sea-direction">—</b></div></div>
+        <h3>Hullámok a következő napokban</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Tengeri előrejelzés betöltése …</p></div>
+        <p class="caption" id="sea-note">Modell-előrejelzés egy közeli tengeri rácspontra. Nem mutatja a mandrei kikötő pontos viszonyait.</p>
+      </section>
+      <section class="panel" id="primerjava">
+        <div class="panel-head"><div><h2>Helyek összevetése</h2><p>Időjárás ma vagy a választott napon.</p></div></div>
+        <div class="planner-fields compare-selects"><label>Első hely<select id="compare-a"></select></label><label>Második hely<select id="compare-b"></select></label><label>Harmadik hely<select id="compare-c"></select></label><label class="field-label">Dátum <input type="date" required id="compare-date"></label><button id="compare-run" type="button" class="primary-btn">Összevetés</button></div>
+        <p class="caption" id="compare-status" role="status">Válassz helyeket és dátumot.</p><div id="compare-results" class="compare-grid"></div>
+      </section>
+      <section class="panel" id="navtika">
+        <div class="panel-head"><div><h2>Hajóút tervezése</h2><p>Hasonlítsd össze a parti pontok viszonyait.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
+        <div class="planner-fields route-fields"><label>Indulás<select id="route-a"></select></label><label>Köztes pont (nem kötelező)<select id="route-mid"></select></label><label>Cél<select id="route-b"></select></label><label>Az összevetés időpontja<input type="datetime-local" required id="route-time"></label><button id="route-run" type="button" class="primary-btn">Viszonyok összevetése</button></div>
+        <p id="route-status" class="caption" role="status">Előrejelzés a közeli tengeri modellpontokra ugyanarra az időpontra.</p><div id="route-results" class="route-results"></div>
+        <div class="route-notes"><p class="caption">Ez nem navigációs útvonal, biztonsági értékelés vagy kihajózási ajánlás. A helyi lökések és hullámok eltérhetnek. Indulás előtt nézd meg a hivatalos tengeri előrejelzést.</p>
+        <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">DHMZ hivatalos tengeri előrejelzés ↗</a></div>
+      </section>
     </div>
     <div class="extras-grid">
-        <section class="panel" id="promet">
-          <div class="panel-head"><div><h2>Figyelmeztetések és közlekedés</h2><p>Modelljelzők a következő 3 napra</p></div></div>
-          <div id="risk-list" class="risk-list"><p class="caption">Előrejelzés betöltése …</p></div>
-          <p class="caption risk-caption">A jelzők tájékoztató jellegűek (lökések ≥ 60 km/h, csapadék ≥ 25 mm/nap, hullámok ≥ 1,5 m); nem hivatalos figyelmeztetések és nem biztonsági értékelések.</p>
-          <h3 class="official-heading">Hivatalos információk</h3>
-          <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Hivatalos szlovén előrejelzés és figyelmeztetések</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Hivatalos időjárási figyelmeztetések</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Tengeri előrejelzés<small>Adria · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Utak, a pagi híd és korlátozások</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Komp Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
-        </section>
-        <section class="panel camera-panel"><div class="panel-head"><div><h2>Webkamerák</h2><p>Kamerák megnyitása a szolgáltatónál.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 ARSO kamerák<small>Alpok, tengerpart, városok</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 HAK kamerák<small>Horvátország, utak és hidak</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Kikötő, strand és városközpont</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>A Bledi-tó és Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož és Piran<small>Szlovén tengerpart</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>A város és a gruži kikötő</small></span><span>↗</span></a></div></section>
-        <section class="panel install-panel"><h2>Adria Vreme a telefonon</h2><p class="caption">Add hozzá a portált a kezdőképernyőhöz.</p><button id="install-btn" type="button" class="primary-btn">Alkalmazás telepítése</button><p class="caption" id="install-info">iPhone-on: Safari → Megosztás → Főképernyőhöz adás.</p></section>
-        <section class="source-panel"><h3>Adatforrások</h3><p>Az előrejelzéseket biztosítja: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), meteorológiai modellek alapján. A jelenlegi értékek modellbecslések, nem állomási mérések.</p><p>Térkép: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Műhold: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Levegőminőség: CAMS az Open-Meteón keresztül. Radarképek: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>A portál reklámmentes, nem kereskedelmi célú. Hajózáshoz a hivatalos előrejelzések és figyelmeztetések az irányadók.</p></section>
+      <section class="panel" id="promet">
+        <div class="risk-summary"><div class="panel-head"><div><h2>Figyelmeztetések és közlekedés</h2><p>Modelljelzők a következő 3 napra</p></div></div>
+        <div id="risk-list" class="risk-list"><p class="caption">Előrejelzés betöltése …</p></div>
+        <p class="caption risk-caption">A jelzők tájékoztató jellegűek (lökések ≥ 60 km/h, csapadék ≥ 25 mm/nap, hullámok ≥ 1,5 m); nem hivatalos figyelmeztetések és nem biztonsági értékelések.</p>
+        </div>
+        <div class="official"><h3 class="official-heading">Hivatalos információk</h3>
+        <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Hivatalos szlovén előrejelzés és figyelmeztetések</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Hivatalos időjárási figyelmeztetések</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Tengeri előrejelzés<small>Adria · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Utak, a pagi híd és korlátozások</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Komp Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
+      </div></section>
+      <section class="panel camera-panel"><div class="panel-head"><div><h2>Webkamerák</h2><p>Kamerák megnyitása a szolgáltatónál.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 ARSO kamerák<small>Alpok, tengerpart, városok</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 HAK kamerák<small>Horvátország, utak és hidak</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Kikötő, strand és városközpont</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>A Bledi-tó és Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož és Piran<small>Szlovén tengerpart</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>A város és a gruži kikötő</small></span><span>↗</span></a></div></section>
+      <section class="panel install-panel"><h2>Adria Vreme a telefonon</h2><p class="caption">Add hozzá a portált a kezdőképernyőhöz.</p><button id="install-btn" type="button" class="primary-btn">Alkalmazás telepítése</button><p class="caption" id="install-info">iPhone-on: Safari → Megosztás → Főképernyőhöz adás.</p></section>
+      <section class="panel source-panel"><h3>Adatforrások</h3><p>Az előrejelzéseket biztosítja: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), meteorológiai modellek alapján. A jelenlegi értékek modellbecslések, nem állomási mérések.</p><p>Térkép: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Műhold: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Levegőminőség: CAMS az Open-Meteón keresztül. Radarképek: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>A portál reklámmentes, nem kereskedelmi célú. Hajózáshoz a hivatalos előrejelzések és figyelmeztetések az irányadók.</p></section>
     </div>
     <!--av:body-->
     <section class="coast-guide" id="guide">

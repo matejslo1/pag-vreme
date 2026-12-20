@@ -1,5 +1,5 @@
 "use strict";
-const V="5.3";
+const V="5.5";
 const CACHE="adria-shell-v"+V;
 const SHELL=["./","./index.html","./i18n.js?v="+V,"./style.css?v="+V,"./upgrade.css?v="+V,"./adria.css?v="+V,"./places.js?v="+V,"./app.js?v="+V,"./weather-fx.js?v="+V,"./upgrade.js?v="+V,"./adria.js?v="+V,"./vendor/leaflet/leaflet.css","./vendor/leaflet/leaflet.js","./favicon.ico","./icons/icon-192.png","./icons/icon-512.png","./manifest.webmanifest","./vendor/fonts/bricolage-grotesque-latin-600.woff2","./vendor/fonts/bricolage-grotesque-latin-700.woff2","./vendor/fonts/bricolage-grotesque-latin-ext-600.woff2","./vendor/fonts/bricolage-grotesque-latin-ext-700.woff2"];
 const LANGS=["hr","de","it","sv","hu","en"];

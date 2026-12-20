@@ -33,17 +33,17 @@
   <link rel="apple-touch-icon" href="../../icons/icon-192.png">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../../style.css?v=5.3">
-  <link rel="stylesheet" href="../../upgrade.css?v=5.3">
+  <link rel="stylesheet" href="../../style.css?v=5.5">
+  <link rel="stylesheet" href="../../upgrade.css?v=5.5">
   <script defer src="../../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../../adria.css?v=5.3">
-  <script defer src="../../lang/de.js?v=5.3"></script>
-  <script defer src="../../i18n.js?v=5.3"></script>
-  <script defer src="../../places.js?v=5.3"></script>
-  <script defer src="../../app.js?v=5.3"></script>
-  <script defer src="../../weather-fx.js?v=5.3"></script>
-  <script defer src="../../upgrade.js?v=5.3"></script>
-  <script defer src="../../adria.js?v=5.3"></script>
+  <link rel="stylesheet" href="../../adria.css?v=5.5">
+  <script defer src="../../lang/de.js?v=5.5"></script>
+  <script defer src="../../i18n.js?v=5.5"></script>
+  <script defer src="../../places.js?v=5.5"></script>
+  <script defer src="../../app.js?v=5.5"></script>
+  <script defer src="../../weather-fx.js?v=5.5"></script>
+  <script defer src="../../upgrade.js?v=5.5"></script>
+  <script defer src="../../adria.js?v=5.5"></script>
 </head>
 <body>
   <header class="topbar">
@@ -105,84 +105,82 @@
       <div class="map-foot"><span>Modellpunkte, keine Stationsmessungen.</span><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer">Amtliches Radar ARSO</a><a href="https://meteo.hr/naslovnica_radarska-slika.php?tab=radari" target="_blank" rel="noopener noreferrer">Amtliches Radar DHMZ</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Kartenfehler melden</a></div>
     </section>
     <div class="layout">
-      <div class="main-column">
-        <section class="panel" id="napoved">
-          <div class="panel-head"><div><h2>Wetter stündlich</h2><p id="hourly-subtitle">Wähle unten in der Vorhersage einen Tag.</p></div><div class="segmented" role="group" aria-label="Zeitraum des Diagramms"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
-          <div class="metric-tabs" role="group" aria-label="Wert im Diagramm"><button data-metric="temp" aria-pressed="true">Temperatur</button><button data-metric="wind" aria-pressed="false">Wind und Böen</button><button data-metric="rain" aria-pressed="false">Niederschlag</button><button data-metric="cloud" aria-pressed="false">Bewölkung</button></div>
-          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Diagramm der Stundenvorhersage"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
-          <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
-          <div class="hourly-scroll" id="hourly-cards" aria-label="Stundenvorhersage"><div class="skeleton"></div></div>
-        </section>
-        <section class="panel forecast-panel">
-          <div class="panel-head"><div><h2>14-Tage-Vorhersage</h2><p>Wähle einen Tag für die Stundenvorhersage. Längere Vorhersagen sind unsicherer.</p></div></div>
-          <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Tiefst- und Höchsttemperatur pro Tag"></canvas></div>
-          <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Höchstwert</span><span><i class="model-swatch daily-low"></i>Tiefstwert</span></div>
-          <div id="day-cards" class="day-cards" aria-label="Tägliche Wetterkarten"></div>
-          <p class="caption card-legend"><span>☂ Niederschlag</span><span>↝ Stärkste Böen</span><span>☀ Sonnenstunden</span></p>
-          <details class="forecast-details"><summary>Detaillierte Vorhersagetabelle</summary><div class="forecast-table-wrap">
-            <table class="forecast-table"><thead><tr><th>Tag</th><th>Wetter</th><th>Min. / max.</th><th>Niederschlag</th><th>Wind max.</th><th>Böen max.</th><th>Sonne</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Wetterdaten werden geladen …</td></tr></tbody></table>
-          </div></details>
-          <p class="caption">Höchste Tageswerte für Wind und Böen sind Modellwerte; vor Ort kann es anders sein.</p>
-        </section>
-        <section class="panel" id="modeli">
-          <div class="panel-head"><div><h2>Vergleich der Wettermodelle</h2><p id="model-date">Datum in der Vorhersage wählen</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
-          <div class="metric-tabs model-controls" role="group" aria-label="Modellvergleich"><button type="button" data-model-metric="temp" aria-pressed="true">Max. Temperatur</button><button type="button" data-model-metric="rain" aria-pressed="false">Niederschlag</button><button type="button" data-model-metric="gust" aria-pressed="false">Windböen</button></div>
-          <div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Diagramm des Wettermodellvergleichs"></canvas></div>
-          <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
-          <div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Niederschlag</th><th>Böen</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Unabhängige Modellvorhersagen werden geladen …</td></tr></tbody></table></div>
-          <div class="model-note" id="model-note">Der Modellvergleich zeigt Abweichungen, keine statistische Wahrscheinlichkeit.</div>
-        </section>
-        <section class="panel" id="primerjava">
-          <div class="panel-head"><div><h2>Orte vergleichen</h2><p>Wetter heute oder am gewählten Datum.</p></div><button id="compare-run" type="button" class="map-action">Vergleich</button></div>
-          <div class="compare-selects"><label>Erster Ort<select id="compare-a"></select></label><label>Zweiter Ort<select id="compare-b"></select></label><label>Dritter Ort<select id="compare-c"></select></label></div>
-          <label class="field-label">Datum <input type="date" id="compare-date"></label><p class="caption" id="compare-status" role="status">Wähle Orte und Datum.</p><div id="compare-results" class="compare-grid"></div>
-        </section>
-      </div>
-      <aside class="side-column">
-        <section class="panel sea-panel" id="morje">
-          <div class="panel-head"><div><h2>Meer</h2><p id="sea-location">Meerespunkt bei Portorož</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
-          <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Wassertemperatur</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Wellen</span><strong id="sea-height">—</strong></div></div>
-          <div class="sea-beaufort"><span>Beaufort-Skala · Wind</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Periode</span><b id="sea-period">—</b></div><div><span>Wellenrichtung</span><b id="sea-direction">—</b></div></div>
-          <h3>Wellen in den nächsten Tagen</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Seevorhersage wird geladen …</p></div>
-          <p class="caption" id="sea-note">Modellvorhersage für einen nahen Gitterpunkt auf See. Zeigt nicht die genauen Bedingungen im Hafen von Mandre.</p>
-        </section>
-        <section class="panel" id="navtika">
-          <div class="panel-head"><div><h2>Törnplanung</h2><p>Vergleiche die Bedingungen an Küstenpunkten.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
-          <div class="route-fields"><label>Abfahrt<select id="route-a"></select></label><label>Zwischenpunkt (optional)<select id="route-mid"></select></label><label>Ziel<select id="route-b"></select></label><label>Vergleichszeit<input type="datetime-local" id="route-time"></label><button id="route-run" type="button" class="primary-btn">Bedingungen vergleichen</button></div>
-          <p id="route-status" class="caption" role="status">Vorhersage für nahe Modellpunkte auf See zur selben Zeit.</p><div id="route-results" class="route-results"></div>
-          <p class="caption">Dies ist keine Navigationsroute, keine Sicherheitsbewertung und keine Empfehlung zum Auslaufen. Böen und Wellen können vor Ort anders sein. Prüfe vor der Abfahrt den amtlichen Seewetterbericht.</p>
-          <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">Amtlicher Seewetterbericht DHMZ ↗</a>
-        </section>
-        <section class="panel wind-panel" id="vetrovi">
-          <div class="panel-head"><div><h2>Adriatische Windrose</h2><p>Aktuelle Windrichtung</p></div></div>
-          <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
-          <div class="wind-rose" aria-label="Windrose mit acht Richtungen">
-            <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
-            <div class="rose-label rose-ne" data-sector="1"><b>Bora</b><span>NO · 45°</span></div>
-            <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
-            <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>SO · 135°</span></div>
-            <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
-            <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>SW · 225°</span></div>
-            <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
-            <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>NW · 315°</span></div>
-            <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
-          </div>
-          <p class="caption">Die markierte Richtung zeigt, woher der Wind kommt. Der traditionelle Name ist eine Annäherung nach Richtung, keine meteorologische Bestimmung.</p>
-          <details class="wind-details"><summary>Über die Adriawinde</summary><dl><dt>Tramontana</dt><dd>Nordwind.</dd><dt>Bora</dt><dd>Nordostwind, oft sehr böig.</dd><dt>Levant</dt><dd>Ostwind (Levante).</dd><dt>Jugo</dt><dd>Südostwind, oft feucht.</dd><dt>Oštro</dt><dd>Südwind.</dd><dt>Lebić (Garbin)</dt><dd>Südwestwind.</dd><dt>Pulenat (Ponente)</dt><dd>Westwind.</dd><dt>Maestral</dt><dd>Nordwestwind, im Sommer oft thermisch.</dd></dl></details>
-        </section>
-      </aside>
+      <section class="panel" id="napoved">
+        <div class="panel-head"><div><h2>Wetter stündlich</h2><p id="hourly-subtitle">Wähle unten in der Vorhersage einen Tag.</p></div><div class="segmented" role="group" aria-label="Zeitraum des Diagramms"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
+        <div class="metric-tabs" role="group" aria-label="Wert im Diagramm"><button data-metric="temp" aria-pressed="true">Temperatur</button><button data-metric="wind" aria-pressed="false">Wind und Böen</button><button data-metric="rain" aria-pressed="false">Niederschlag</button><button data-metric="cloud" aria-pressed="false">Bewölkung</button></div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Diagramm der Stundenvorhersage"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
+        <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
+        <div class="hourly-scroll" id="hourly-cards" aria-label="Stundenvorhersage"><div class="skeleton"></div></div>
+      </section>
+      <section class="panel wind-panel" id="vetrovi">
+        <div class="panel-head"><div><h2>Adriatische Windrose</h2><p>Aktuelle Windrichtung</p></div></div>
+        <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
+        <div class="wind-rose" aria-label="Windrose mit acht Richtungen">
+          <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
+          <div class="rose-label rose-ne" data-sector="1"><b>Bora</b><span>NO · 45°</span></div>
+          <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
+          <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>SO · 135°</span></div>
+          <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
+          <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>SW · 225°</span></div>
+          <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
+          <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>NW · 315°</span></div>
+          <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
+        </div>
+        <p class="caption">Die markierte Richtung zeigt, woher der Wind kommt. Der traditionelle Name ist eine Annäherung nach Richtung, keine meteorologische Bestimmung.</p>
+        <details class="wind-details"><summary>Über die Adriawinde</summary><dl><dt>Tramontana</dt><dd>Nordwind.</dd><dt>Bora</dt><dd>Nordostwind, oft sehr böig.</dd><dt>Levant</dt><dd>Ostwind (Levante).</dd><dt>Jugo</dt><dd>Südostwind, oft feucht.</dd><dt>Oštro</dt><dd>Südwind.</dd><dt>Lebić (Garbin)</dt><dd>Südwestwind.</dd><dt>Pulenat (Ponente)</dt><dd>Westwind.</dd><dt>Maestral</dt><dd>Nordwestwind, im Sommer oft thermisch.</dd></dl></details>
+      </section>
+      <section class="panel forecast-panel">
+        <div class="panel-head"><div><h2>14-Tage-Vorhersage</h2><p>Wähle einen Tag für die Stundenvorhersage. Längere Vorhersagen sind unsicherer.</p></div></div>
+        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Tiefst- und Höchsttemperatur pro Tag"></canvas></div>
+        <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Höchstwert</span><span><i class="model-swatch daily-low"></i>Tiefstwert</span></div>
+        <div id="day-cards" class="day-cards" aria-label="Tägliche Wetterkarten"></div>
+        <p class="caption card-legend"><span>☂ Niederschlag</span><span>↝ Stärkste Böen</span><span>☀ Sonnenstunden</span></p>
+        <details class="forecast-details"><summary>Detaillierte Vorhersagetabelle</summary><div class="forecast-table-wrap">
+          <table class="forecast-table"><thead><tr><th>Tag</th><th>Wetter</th><th>Min. / max.</th><th>Niederschlag</th><th>Wind max.</th><th>Böen max.</th><th>Sonne</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Wetterdaten werden geladen …</td></tr></tbody></table>
+        </div></details>
+        <p class="caption">Höchste Tageswerte für Wind und Böen sind Modellwerte; vor Ort kann es anders sein.</p>
+      </section>
+      <section class="panel" id="modeli">
+        <div class="panel-head"><div><h2>Vergleich der Wettermodelle</h2><p id="model-date">Datum in der Vorhersage wählen</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
+        <div class="metric-tabs model-controls" role="group" aria-label="Modellvergleich"><button type="button" data-model-metric="temp" aria-pressed="true">Max. Temperatur</button><button type="button" data-model-metric="rain" aria-pressed="false">Niederschlag</button><button type="button" data-model-metric="gust" aria-pressed="false">Windböen</button></div>
+        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Diagramm des Wettermodellvergleichs"></canvas></div>
+        <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
+        </div>
+        <div class="model-data"><div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Niederschlag</th><th>Böen</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Unabhängige Modellvorhersagen werden geladen …</td></tr></tbody></table></div>
+        <div class="model-note" id="model-note">Der Modellvergleich zeigt Abweichungen, keine statistische Wahrscheinlichkeit.</div>
+      </div></section>
+      <section class="panel sea-panel" id="morje">
+        <div class="panel-head"><div><h2>Meer</h2><p id="sea-location">Meerespunkt bei Portorož</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
+        <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Wassertemperatur</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Wellen</span><strong id="sea-height">—</strong></div></div>
+        <div class="sea-beaufort"><span>Beaufort-Skala · Wind</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Periode</span><b id="sea-period">—</b></div><div><span>Wellenrichtung</span><b id="sea-direction">—</b></div></div>
+        <h3>Wellen in den nächsten Tagen</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Seevorhersage wird geladen …</p></div>
+        <p class="caption" id="sea-note">Modellvorhersage für einen nahen Gitterpunkt auf See. Zeigt nicht die genauen Bedingungen im Hafen von Mandre.</p>
+      </section>
+      <section class="panel" id="primerjava">
+        <div class="panel-head"><div><h2>Orte vergleichen</h2><p>Wetter heute oder am gewählten Datum.</p></div></div>
+        <div class="planner-fields compare-selects"><label>Erster Ort<select id="compare-a"></select></label><label>Zweiter Ort<select id="compare-b"></select></label><label>Dritter Ort<select id="compare-c"></select></label><label class="field-label">Datum <input type="date" required id="compare-date"></label><button id="compare-run" type="button" class="primary-btn">Vergleich</button></div>
+        <p class="caption" id="compare-status" role="status">Wähle Orte und Datum.</p><div id="compare-results" class="compare-grid"></div>
+      </section>
+      <section class="panel" id="navtika">
+        <div class="panel-head"><div><h2>Törnplanung</h2><p>Vergleiche die Bedingungen an Küstenpunkten.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
+        <div class="planner-fields route-fields"><label>Abfahrt<select id="route-a"></select></label><label>Zwischenpunkt (optional)<select id="route-mid"></select></label><label>Ziel<select id="route-b"></select></label><label>Vergleichszeit<input type="datetime-local" required id="route-time"></label><button id="route-run" type="button" class="primary-btn">Bedingungen vergleichen</button></div>
+        <p id="route-status" class="caption" role="status">Vorhersage für nahe Modellpunkte auf See zur selben Zeit.</p><div id="route-results" class="route-results"></div>
+        <div class="route-notes"><p class="caption">Dies ist keine Navigationsroute, keine Sicherheitsbewertung und keine Empfehlung zum Auslaufen. Böen und Wellen können vor Ort anders sein. Prüfe vor der Abfahrt den amtlichen Seewetterbericht.</p>
+        <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">Amtlicher Seewetterbericht DHMZ ↗</a></div>
+      </section>
     </div>
     <div class="extras-grid">
-        <section class="panel" id="promet">
-          <div class="panel-head"><div><h2>Warnungen und Verkehr</h2><p>Modellhinweise für die nächsten 3 Tage</p></div></div>
-          <div id="risk-list" class="risk-list"><p class="caption">Vorhersage wird geladen …</p></div>
-          <p class="caption risk-caption">Die Hinweise sind informativ (Böen ≥ 60 km/h, Niederschlag ≥ 25 mm/Tag, Wellen ≥ 1,5 m); keine amtlichen Warnungen und keine Sicherheitsbewertung.</p>
-          <h3 class="official-heading">Amtliche Informationen</h3>
-          <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Amtliche slowenische Vorhersage und Warnungen</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Amtliche Wetterwarnungen</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Seewetterbericht<small>Adria · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Straßen, Pag-Brücke und Sperrungen</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Fähre Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
-        </section>
-        <section class="panel camera-panel"><div class="panel-head"><div><h2>Webcams</h2><p>Kameras beim Anbieter öffnen.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 ARSO-Kameras<small>Alpen, Küste, Städte</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 HAK-Kameras<small>Kroatien, Straßen und Brücken</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Hafen, Strand und Altstadt</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Bleder See und Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož und Piran<small>Slowenische Küste</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Stadt und Hafen Gruž</small></span><span>↗</span></a></div></section>
-        <section class="panel install-panel"><h2>Adria Vreme auf dem Handy</h2><p class="caption">Portal zum Startbildschirm hinzufügen.</p><button id="install-btn" type="button" class="primary-btn">App installieren</button><p class="caption" id="install-info">Auf dem iPhone: Safari → Teilen → Zum Home-Bildschirm.</p></section>
-        <section class="source-panel"><h3>Datenquellen</h3><p>Vorhersagen von <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0) auf Basis meteorologischer Modelle. Aktuelle Werte sind Modellschätzungen, keine Stationsmessungen.</p><p>Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satellit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Luftqualität: CAMS über Open-Meteo. Radarbilder: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Das Portal ist werbefrei und für nichtkommerzielle Nutzung gedacht. Für die Schifffahrt gelten amtliche Vorhersagen und Warnungen.</p></section>
+      <section class="panel" id="promet">
+        <div class="risk-summary"><div class="panel-head"><div><h2>Warnungen und Verkehr</h2><p>Modellhinweise für die nächsten 3 Tage</p></div></div>
+        <div id="risk-list" class="risk-list"><p class="caption">Vorhersage wird geladen …</p></div>
+        <p class="caption risk-caption">Die Hinweise sind informativ (Böen ≥ 60 km/h, Niederschlag ≥ 25 mm/Tag, Wellen ≥ 1,5 m); keine amtlichen Warnungen und keine Sicherheitsbewertung.</p>
+        </div>
+        <div class="official"><h3 class="official-heading">Amtliche Informationen</h3>
+        <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Amtliche slowenische Vorhersage und Warnungen</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Amtliche Wetterwarnungen</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Seewetterbericht<small>Adria · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Straßen, Pag-Brücke und Sperrungen</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Fähre Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
+      </div></section>
+      <section class="panel camera-panel"><div class="panel-head"><div><h2>Webcams</h2><p>Kameras beim Anbieter öffnen.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 ARSO-Kameras<small>Alpen, Küste, Städte</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 HAK-Kameras<small>Kroatien, Straßen und Brücken</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Hafen, Strand und Altstadt</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Bleder See und Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož und Piran<small>Slowenische Küste</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Stadt und Hafen Gruž</small></span><span>↗</span></a></div></section>
+      <section class="panel install-panel"><h2>Adria Vreme auf dem Handy</h2><p class="caption">Portal zum Startbildschirm hinzufügen.</p><button id="install-btn" type="button" class="primary-btn">App installieren</button><p class="caption" id="install-info">Auf dem iPhone: Safari → Teilen → Zum Home-Bildschirm.</p></section>
+      <section class="panel source-panel"><h3>Datenquellen</h3><p>Vorhersagen von <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0) auf Basis meteorologischer Modelle. Aktuelle Werte sind Modellschätzungen, keine Stationsmessungen.</p><p>Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satellit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Luftqualität: CAMS über Open-Meteo. Radarbilder: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Das Portal ist werbefrei und für nichtkommerzielle Nutzung gedacht. Für die Schifffahrt gelten amtliche Vorhersagen und Warnungen.</p></section>
     </div>
     <!--av:body-->
     <section class="coast-guide" id="guide">

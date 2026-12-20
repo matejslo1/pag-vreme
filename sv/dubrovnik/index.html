@@ -33,17 +33,17 @@
   <link rel="apple-touch-icon" href="../../icons/icon-192.png">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../../style.css?v=5.3">
-  <link rel="stylesheet" href="../../upgrade.css?v=5.3">
+  <link rel="stylesheet" href="../../style.css?v=5.5">
+  <link rel="stylesheet" href="../../upgrade.css?v=5.5">
   <script defer src="../../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../../adria.css?v=5.3">
-  <script defer src="../../lang/sv.js?v=5.3"></script>
-  <script defer src="../../i18n.js?v=5.3"></script>
-  <script defer src="../../places.js?v=5.3"></script>
-  <script defer src="../../app.js?v=5.3"></script>
-  <script defer src="../../weather-fx.js?v=5.3"></script>
-  <script defer src="../../upgrade.js?v=5.3"></script>
-  <script defer src="../../adria.js?v=5.3"></script>
+  <link rel="stylesheet" href="../../adria.css?v=5.5">
+  <script defer src="../../lang/sv.js?v=5.5"></script>
+  <script defer src="../../i18n.js?v=5.5"></script>
+  <script defer src="../../places.js?v=5.5"></script>
+  <script defer src="../../app.js?v=5.5"></script>
+  <script defer src="../../weather-fx.js?v=5.5"></script>
+  <script defer src="../../upgrade.js?v=5.5"></script>
+  <script defer src="../../adria.js?v=5.5"></script>
 </head>
 <body>
   <header class="topbar">
@@ -105,84 +105,82 @@
       <div class="map-foot"><span>Modellpunkter, inte stationsmätningar.</span><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer">Officiell radar ARSO</a><a href="https://meteo.hr/naslovnica_radarska-slika.php?tab=radari" target="_blank" rel="noopener noreferrer">Officiell radar DHMZ</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel</a></div>
     </section>
     <div class="layout">
-      <div class="main-column">
-        <section class="panel" id="napoved">
-          <div class="panel-head"><div><h2>Väder timme för timme</h2><p id="hourly-subtitle">Välj en dag i prognosen nedan.</p></div><div class="segmented" role="group" aria-label="Diagrammets period"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
-          <div class="metric-tabs" role="group" aria-label="Diagrammets värde"><button data-metric="temp" aria-pressed="true">Temperatur</button><button data-metric="wind" aria-pressed="false">Vind och byar</button><button data-metric="rain" aria-pressed="false">Nederbörd</button><button data-metric="cloud" aria-pressed="false">Molnighet</button></div>
-          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Diagram över timprognos"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
-          <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
-          <div class="hourly-scroll" id="hourly-cards" aria-label="Timprognos"><div class="skeleton"></div></div>
-        </section>
-        <section class="panel forecast-panel">
-          <div class="panel-head"><div><h2>14-dygnsprognos</h2><p>Välj en dag för timprognos. Längre prognoser är mindre säkra.</p></div></div>
-          <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Lägsta och högsta dagstemperatur"></canvas></div>
-          <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Högsta</span><span><i class="model-swatch daily-low"></i>Lägsta</span></div>
-          <div id="day-cards" class="day-cards" aria-label="Dagliga väderkort"></div>
-          <p class="caption card-legend"><span>☂ Nederbörd</span><span>↝ Starkaste byar</span><span>☀ Soltimmar</span></p>
-          <details class="forecast-details"><summary>Detaljerad prognostabell</summary><div class="forecast-table-wrap">
-            <table class="forecast-table"><thead><tr><th>Dag</th><th>Väder</th><th>Min. / max.</th><th>Nederbörd</th><th>Vind max.</th><th>Byar max.</th><th>Sol</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Läser in väderdata …</td></tr></tbody></table>
-          </div></details>
-          <p class="caption">Högsta dagsvärden för vind och byar är modellvärden; lokala förhållanden kan skilja sig.</p>
-        </section>
-        <section class="panel" id="modeli">
-          <div class="panel-head"><div><h2>Jämförelse av vädermodeller</h2><p id="model-date">Välj datum i prognosen</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
-          <div class="metric-tabs model-controls" role="group" aria-label="Modelljämförelse"><button type="button" data-model-metric="temp" aria-pressed="true">Max. temperatur</button><button type="button" data-model-metric="rain" aria-pressed="false">Nederbörd</button><button type="button" data-model-metric="gust" aria-pressed="false">Vindbyar</button></div>
-          <div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Diagram över jämförelse av vädermodeller"></canvas></div>
-          <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
-          <div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Nederbörd</th><th>Byar</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Läser in oberoende modellprognoser …</td></tr></tbody></table></div>
-          <div class="model-note" id="model-note">Modelljämförelsen visar skillnader, inte statistisk sannolikhet.</div>
-        </section>
-        <section class="panel" id="primerjava">
-          <div class="panel-head"><div><h2>Jämför platser</h2><p>Väder i dag eller valt datum.</p></div><button id="compare-run" type="button" class="map-action">Jämför</button></div>
-          <div class="compare-selects"><label>Första plats<select id="compare-a"></select></label><label>Andra plats<select id="compare-b"></select></label><label>Tredje plats<select id="compare-c"></select></label></div>
-          <label class="field-label">Datum <input type="date" id="compare-date"></label><p class="caption" id="compare-status" role="status">Välj platser och datum.</p><div id="compare-results" class="compare-grid"></div>
-        </section>
-      </div>
-      <aside class="side-column">
-        <section class="panel sea-panel" id="morje">
-          <div class="panel-head"><div><h2>Hav</h2><p id="sea-location">Havspunkt vid Dubrovnik</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
-          <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Vattentemperatur</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Vågor</span><strong id="sea-height">—</strong></div></div>
-          <div class="sea-beaufort"><span>Beaufortskalan · vind</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Period</span><b id="sea-period">—</b></div><div><span>Vågriktning</span><b id="sea-direction">—</b></div></div>
-          <h3>Vågor de kommande dagarna</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Läser in havsprognos …</p></div>
-          <p class="caption" id="sea-note">Modellprognos för en närliggande rutpunkt till havs. Visar inte exakta förhållanden i Mandres hamn.</p>
-        </section>
-        <section class="panel" id="navtika">
-          <div class="panel-head"><div><h2>Planera seglingen</h2><p>Jämför förhållandena vid kustpunkter.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
-          <div class="route-fields"><label>Avgång<select id="route-a"></select></label><label>Mellanpunkt (valfritt)<select id="route-mid"></select></label><label>Mål<select id="route-b"></select></label><label>Tid för jämförelse<input type="datetime-local" id="route-time"></label><button id="route-run" type="button" class="primary-btn">Jämför förhållanden</button></div>
-          <p id="route-status" class="caption" role="status">Prognos för närliggande modellpunkter till havs vid samma tid.</p><div id="route-results" class="route-results"></div>
-          <p class="caption">Detta är ingen navigationsrutt, säkerhetsbedömning eller rekommendation att kasta loss. Lokala byar och vågor kan skilja sig. Kontrollera officiella sjöväderprognoser före avfärd.</p>
-          <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">Officiell sjöväderprognos DHMZ ↗</a>
-        </section>
-        <section class="panel wind-panel" id="vetrovi">
-          <div class="panel-head"><div><h2>Adriatiska vindrosen</h2><p>Aktuell vindriktning</p></div></div>
-          <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
-          <div class="wind-rose" aria-label="Vindros med åtta riktningar">
-            <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
-            <div class="rose-label rose-ne" data-sector="1"><b>Bora</b><span>NO · 45°</span></div>
-            <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
-            <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>SO · 135°</span></div>
-            <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
-            <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>SV · 225°</span></div>
-            <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
-            <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>NV · 315°</span></div>
-            <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
-          </div>
-          <p class="caption">Markerad riktning visar varifrån vinden kommer. Det traditionella namnet är en ungefärlig benämning efter riktning, ingen meteorologisk bestämning.</p>
-          <details class="wind-details"><summary>Om vindarna i Adriatiska havet</summary><dl><dt>Tramontana</dt><dd>Nordlig vind.</dd><dt>Bora</dt><dd>Nordostlig, ofta byig vind.</dd><dt>Levant</dt><dd>Ostlig vind (levante).</dd><dt>Jugo</dt><dd>Sydostlig, ofta fuktig vind.</dd><dt>Oštro</dt><dd>Sydlig vind.</dd><dt>Lebić (garbin)</dt><dd>Sydvästlig vind.</dd><dt>Pulenat (ponente)</dt><dd>Västlig vind.</dd><dt>Maestral</dt><dd>Nordvästlig, ofta termisk sommarvind.</dd></dl></details>
-        </section>
-      </aside>
+      <section class="panel" id="napoved">
+        <div class="panel-head"><div><h2>Väder timme för timme</h2><p id="hourly-subtitle">Välj en dag i prognosen nedan.</p></div><div class="segmented" role="group" aria-label="Diagrammets period"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
+        <div class="metric-tabs" role="group" aria-label="Diagrammets värde"><button data-metric="temp" aria-pressed="true">Temperatur</button><button data-metric="wind" aria-pressed="false">Vind och byar</button><button data-metric="rain" aria-pressed="false">Nederbörd</button><button data-metric="cloud" aria-pressed="false">Molnighet</button></div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Diagram över timprognos"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
+        <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
+        <div class="hourly-scroll" id="hourly-cards" aria-label="Timprognos"><div class="skeleton"></div></div>
+      </section>
+      <section class="panel wind-panel" id="vetrovi">
+        <div class="panel-head"><div><h2>Adriatiska vindrosen</h2><p>Aktuell vindriktning</p></div></div>
+        <div class="wind-current"><div><strong id="wind-name">—</strong><span id="wind-degrees">—</span></div><div class="wind-now-speed" id="wind-desc">—</div></div>
+        <div class="wind-rose" aria-label="Vindros med åtta riktningar">
+          <div class="rose-label rose-n" data-sector="0"><b>Tramontana</b><span>S · 0°</span></div>
+          <div class="rose-label rose-ne" data-sector="1"><b>Bora</b><span>NO · 45°</span></div>
+          <div class="rose-label rose-e" data-sector="2"><b>Levant</b><span>V · 90°</span></div>
+          <div class="rose-label rose-se" data-sector="3"><b>Jugo</b><span>SO · 135°</span></div>
+          <div class="rose-label rose-s" data-sector="4"><b>Oštro</b><span>J · 180°</span></div>
+          <div class="rose-label rose-sw" data-sector="5"><b>Lebić / Garbin</b><span>SV · 225°</span></div>
+          <div class="rose-label rose-w" data-sector="6"><b>Pulenat</b><span>Z · 270°</span></div>
+          <div class="rose-label rose-nw" data-sector="7"><b>Maestral</b><span>NV · 315°</span></div>
+          <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
+        </div>
+        <p class="caption">Markerad riktning visar varifrån vinden kommer. Det traditionella namnet är en ungefärlig benämning efter riktning, ingen meteorologisk bestämning.</p>
+        <details class="wind-details"><summary>Om vindarna i Adriatiska havet</summary><dl><dt>Tramontana</dt><dd>Nordlig vind.</dd><dt>Bora</dt><dd>Nordostlig, ofta byig vind.</dd><dt>Levant</dt><dd>Ostlig vind (levante).</dd><dt>Jugo</dt><dd>Sydostlig, ofta fuktig vind.</dd><dt>Oštro</dt><dd>Sydlig vind.</dd><dt>Lebić (garbin)</dt><dd>Sydvästlig vind.</dd><dt>Pulenat (ponente)</dt><dd>Västlig vind.</dd><dt>Maestral</dt><dd>Nordvästlig, ofta termisk sommarvind.</dd></dl></details>
+      </section>
+      <section class="panel forecast-panel">
+        <div class="panel-head"><div><h2>14-dygnsprognos</h2><p>Välj en dag för timprognos. Längre prognoser är mindre säkra.</p></div></div>
+        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Lägsta och högsta dagstemperatur"></canvas></div>
+        <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Högsta</span><span><i class="model-swatch daily-low"></i>Lägsta</span></div>
+        <div id="day-cards" class="day-cards" aria-label="Dagliga väderkort"></div>
+        <p class="caption card-legend"><span>☂ Nederbörd</span><span>↝ Starkaste byar</span><span>☀ Soltimmar</span></p>
+        <details class="forecast-details"><summary>Detaljerad prognostabell</summary><div class="forecast-table-wrap">
+          <table class="forecast-table"><thead><tr><th>Dag</th><th>Väder</th><th>Min. / max.</th><th>Nederbörd</th><th>Vind max.</th><th>Byar max.</th><th>Sol</th></tr></thead><tbody id="forecast-body"><tr><td colspan="7">Läser in väderdata …</td></tr></tbody></table>
+        </div></details>
+        <p class="caption">Högsta dagsvärden för vind och byar är modellvärden; lokala förhållanden kan skilja sig.</p>
+      </section>
+      <section class="panel" id="modeli">
+        <div class="panel-head"><div><h2>Jämförelse av vädermodeller</h2><p id="model-date">Välj datum i prognosen</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
+        <div class="metric-tabs model-controls" role="group" aria-label="Modelljämförelse"><button type="button" data-model-metric="temp" aria-pressed="true">Max. temperatur</button><button type="button" data-model-metric="rain" aria-pressed="false">Nederbörd</button><button type="button" data-model-metric="gust" aria-pressed="false">Vindbyar</button></div>
+        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Diagram över jämförelse av vädermodeller"></canvas></div>
+        <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
+        </div>
+        <div class="model-data"><div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Nederbörd</th><th>Byar</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Läser in oberoende modellprognoser …</td></tr></tbody></table></div>
+        <div class="model-note" id="model-note">Modelljämförelsen visar skillnader, inte statistisk sannolikhet.</div>
+      </div></section>
+      <section class="panel sea-panel" id="morje">
+        <div class="panel-head"><div><h2>Hav</h2><p id="sea-location">Havspunkt vid Dubrovnik</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
+        <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Vattentemperatur</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Vågor</span><strong id="sea-height">—</strong></div></div>
+        <div class="sea-beaufort"><span>Beaufortskalan · vind</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Period</span><b id="sea-period">—</b></div><div><span>Vågriktning</span><b id="sea-direction">—</b></div></div>
+        <h3>Vågor de kommande dagarna</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Läser in havsprognos …</p></div>
+        <p class="caption" id="sea-note">Modellprognos för en närliggande rutpunkt till havs. Visar inte exakta förhållanden i Mandres hamn.</p>
+      </section>
+      <section class="panel" id="primerjava">
+        <div class="panel-head"><div><h2>Jämför platser</h2><p>Väder i dag eller valt datum.</p></div></div>
+        <div class="planner-fields compare-selects"><label>Första plats<select id="compare-a"></select></label><label>Andra plats<select id="compare-b"></select></label><label>Tredje plats<select id="compare-c"></select></label><label class="field-label">Datum <input type="date" required id="compare-date"></label><button id="compare-run" type="button" class="primary-btn">Jämför</button></div>
+        <p class="caption" id="compare-status" role="status">Välj platser och datum.</p><div id="compare-results" class="compare-grid"></div>
+      </section>
+      <section class="panel" id="navtika">
+        <div class="panel-head"><div><h2>Planera seglingen</h2><p>Jämför förhållandena vid kustpunkter.</p></div><span class="sea-symbol" aria-hidden="true">⚓</span></div>
+        <div class="planner-fields route-fields"><label>Avgång<select id="route-a"></select></label><label>Mellanpunkt (valfritt)<select id="route-mid"></select></label><label>Mål<select id="route-b"></select></label><label>Tid för jämförelse<input type="datetime-local" required id="route-time"></label><button id="route-run" type="button" class="primary-btn">Jämför förhållanden</button></div>
+        <p id="route-status" class="caption" role="status">Prognos för närliggande modellpunkter till havs vid samma tid.</p><div id="route-results" class="route-results"></div>
+        <div class="route-notes"><p class="caption">Detta är ingen navigationsrutt, säkerhetsbedömning eller rekommendation att kasta loss. Lokala byar och vågor kan skilja sig. Kontrollera officiella sjöväderprognoser före avfärd.</p>
+        <a class="official-inline" href="https://meteo.hr/prognoze_e.php?param=jadran&amp;section=prognoze_specp" target="_blank" rel="noopener noreferrer">Officiell sjöväderprognos DHMZ ↗</a></div>
+      </section>
     </div>
     <div class="extras-grid">
-        <section class="panel" id="promet">
-          <div class="panel-head"><div><h2>Varningar och trafik</h2><p>Modellindikatorer för de kommande 3 dagarna</p></div></div>
-          <div id="risk-list" class="risk-list"><p class="caption">Hämtar prognos …</p></div>
-          <p class="caption risk-caption">Indikatorerna är informativa (byar ≥ 60 km/h, nederbörd ≥ 25 mm/dygn, vågor ≥ 1,5 m); inga officiella varningar eller säkerhetsbedömningar.</p>
-          <h3 class="official-heading">Officiell information</h3>
-          <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Officiell slovensk prognos och varningar</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Officiella vädervarningar</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Sjöväderprognos<small>Adriatiska havet · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Vägar, Pagbron och begränsningar</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Färja Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
-        </section>
-        <section class="panel camera-panel"><div class="panel-head"><div><h2>Webbkameror</h2><p>Öppna kamerorna hos leverantören.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 ARSO-kameror<small>Alperna, kusten, städer</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 HAK-kameror<small>Kroatien, vägar och broar</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Hamn, strand och centrum</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Bledsjön och Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož och Piran<small>Slovenska kusten</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Staden och hamnen Gruž</small></span><span>↗</span></a></div></section>
-        <section class="panel install-panel"><h2>Adria Vreme i mobilen</h2><p class="caption">Lägg till portalen på hemskärmen.</p><button id="install-btn" type="button" class="primary-btn">Installera appen</button><p class="caption" id="install-info">På iPhone: Safari → Dela → Lägg till på hemskärmen.</p></section>
-        <section class="source-panel"><h3>Datakällor</h3><p>Prognoser från <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), baserat på meteorologiska modeller. Aktuella värden är modelluppskattningar, inte stationsmätningar.</p><p>Karta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satellit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Luftkvalitet: CAMS via Open-Meteo. Radarbilder: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Portalen är reklamfri och avsedd för icke-kommersiell användning. För sjöfart gäller officiella prognoser och varningar.</p></section>
+      <section class="panel" id="promet">
+        <div class="risk-summary"><div class="panel-head"><div><h2>Varningar och trafik</h2><p>Modellindikatorer för de kommande 3 dagarna</p></div></div>
+        <div id="risk-list" class="risk-list"><p class="caption">Hämtar prognos …</p></div>
+        <p class="caption risk-caption">Indikatorerna är informativa (byar ≥ 60 km/h, nederbörd ≥ 25 mm/dygn, vågor ≥ 1,5 m); inga officiella varningar eller säkerhetsbedömningar.</p>
+        </div>
+        <div class="official"><h3 class="official-heading">Officiell information</h3>
+        <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Officiell slovensk prognos och varningar</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Officiella vädervarningar</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Sjöväderprognos<small>Adriatiska havet · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Vägar, Pagbron och begränsningar</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Färja Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
+      </div></section>
+      <section class="panel camera-panel"><div class="panel-head"><div><h2>Webbkameror</h2><p>Öppna kamerorna hos leverantören.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 ARSO-kameror<small>Alperna, kusten, städer</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 HAK-kameror<small>Kroatien, vägar och broar</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Hamn, strand och centrum</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Bledsjön och Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož och Piran<small>Slovenska kusten</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Staden och hamnen Gruž</small></span><span>↗</span></a></div></section>
+      <section class="panel install-panel"><h2>Adria Vreme i mobilen</h2><p class="caption">Lägg till portalen på hemskärmen.</p><button id="install-btn" type="button" class="primary-btn">Installera appen</button><p class="caption" id="install-info">På iPhone: Safari → Dela → Lägg till på hemskärmen.</p></section>
+      <section class="panel source-panel"><h3>Datakällor</h3><p>Prognoser från <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0), baserat på meteorologiska modeller. Aktuella värden är modelluppskattningar, inte stationsmätningar.</p><p>Karta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Satellit: <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GIBS / VIIRS NOAA-20</a>. Luftkvalitet: CAMS via Open-Meteo. Radarbilder: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">RainViewer</a>.</p><p>Portalen är reklamfri och avsedd för icke-kommersiell användning. För sjöfart gäller officiella prognoser och varningar.</p></section>
     </div>
     <!--av:body-->
     <section class="coast-guide" id="guide">
