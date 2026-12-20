@@ -1,13 +1,5 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const places={
- mandre:{name:"Mandre",locative:"Mandrah",lat:44.47763,lon:14.92019,sea:[44.465,14.897]},
- novalja:{name:"Novalja",locative:"Novalji",lat:44.5579,lon:14.8868,sea:[44.55,14.86]},
- pag:{name:"Pag",locative:"Pagu",lat:44.441,lon:15.057,sea:[44.46,15.10]},
- kolan:{name:"Kolan",locative:"Kolanu",lat:44.494,lon:14.961,sea:[44.465,14.897]},
- povljana:{name:"Povljana",locative:"Povljani",lat:44.346,lon:15.112,sea:[44.33,15.09]},
- lun:{name:"Lun",locative:"Lunu",lat:44.693,lon:14.744,sea:[44.69,14.72]}
-};
 const weatherModels=[
  {id:"ecmwf_ifs",name:"ECMWF",desc:"IFS · Evropa"},
  {id:"ncep_gfs_seamless",name:"GFS",desc:"NOAA · ZDA"},
@@ -16,8 +8,8 @@ const weatherModels=[
 const forecastEndpoint="https://api.open-meteo.com/v1/forecast";
 const marineEndpoint="https://marine-api.open-meteo.com/v1/marine";
 const currentFields="temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,pressure_msl,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m";
-const hourlyFields="temperature_2m,apparent_temperature,weather_code,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover";
-const dailyFields="weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,sunshine_duration";
+const hourlyFields="temperature_2m,apparent_temperature,weather_code,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,visibility,snow_depth,snowfall,uv_index";
+const dailyFields="weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,sunshine_duration,uv_index_max,snowfall_sum";
 const modelFields="temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max";
 const tz="Europe/Zagreb";
 let unit="kmh", place="mandre", selectedDay=null, metric="temp", windowHours=24, forecast=null, marine=null, modelResults=[], requestId=0, controller=null, plotted=[], chartLayout=null;
@@ -46,7 +38,7 @@ function chartColor(name,fallback){return getComputedStyle(document.documentElem
 function setStatus(s,kind=""){$("status").className="data-status "+kind;setText("status",s)}
 function validResponse(x){return x&&typeof x==="object"&&!x.error}
 async function request(url,params,key,force,signal){
- const ck="pag-weather-v1:"+place+":"+key;let cache;
+ const ck="adria-weather-v3:"+place+":"+key;let cache;
  try{cache=JSON.parse(stored(ck)||"null")}catch{}
  if(!force&&cache&&validResponse(cache.data)&&Date.now()-cache.at<15*60*1000)return {data:cache.data,at:cache.at,stale:false};
  const query=new URLSearchParams(params);
@@ -64,7 +56,13 @@ async function request(url,params,key,force,signal){
 function forecastQuery(p){return {latitude:p.lat,longitude:p.lon,current:currentFields,hourly:hourlyFields,daily:dailyFields,forecast_days:14,timezone:tz,wind_speed_unit:"kmh"}}
 function marineQuery(p){return {latitude:p.sea[0],longitude:p.sea[1],current:"sea_surface_temperature,wave_height,wave_period,wave_direction",daily:"wave_height_max,wave_period_max,wave_direction_dominant",forecast_days:7,timezone:tz,cell_selection:"sea"}}
 function modelQuery(p,id){return {latitude:p.lat,longitude:p.lon,daily:modelFields,models:id,forecast_days:7,timezone:tz,wind_speed_unit:"kmh"}}
-function changePlace(){const p=places[place];$("location").value=place;setText("location-title",p.locative);setText("crumb-place",p.name);setText("sea-location",place==="kolan"?"Morje ob Mandrah":"Morska točka ob kraju "+p.name);document.title="Vreme v "+p.locative+" – Pag Vreme";save("pag-place",place)}
+function populateLocation(){
+ const select=$("location"), groups=["Pag","Otoki","Obala","Celina","Slovenska obala","Slovenija","Iskanje"];
+ select.innerHTML=groups.map(g=>{const list=Object.entries(places).filter(([k,p])=>p.region===g);return list.length?'<optgroup label="'+esc(g)+'">'+list.map(([k,p])=>'<option value="'+esc(k)+'">'+esc(p.name)+'</option>').join("")+'</optgroup>':""}).join("");
+ select.value=place;
+}
+function changePlace(){const p=places[place];populateLocation();setText("location-title",p.name);setText("crumb-place",p.name);setText("crumb-country",countryName(p));setText("crumb-region",p.region);setText("sea-location",p.seaReference?"Morska referenca · "+p.seaReference:"Morska točka ob kraju "+p.name);$("morje").hidden=!p.sea;document.title=p.name+" · Adria Vreme";save("pag-place",place)}
+function selectLocation(id){if(!places[id])return;place=id;const p=places[id],u=new URL(location.href);u.searchParams.set("lokacija",id);["lat","lon","ime","drzava"].forEach(k=>u.searchParams.delete(k));if(p.custom){u.searchParams.set("lat",p.lat);u.searchParams.set("lon",p.lon);u.searchParams.set("ime",p.name);u.searchParams.set("drzava",p.country)}history.replaceState(null,"",u);load(false,true)}
 function blank(){
  forecast=null;marine=null;modelResults=[];selectedDay=null;plotted=[];
  ["current-temp","current-feels","current-minmax","current-time","current-wind","current-gust","current-humidity","current-pressure","current-direction","wind-indicator","sunrise","sunset","today-rain","today-sun","sea-temp","sea-height","sea-period","sea-direction","wind-name","wind-degrees","wind-desc"].forEach(x=>setText(x,"—"));
@@ -84,7 +82,7 @@ async function load(force=false,reset=false){
   if(!selectedDay||!forecast.daily?.time?.includes(selectedDay))selectedDay=forecast.daily?.time?.[0]||null;
   renderForecast();setStatus((r.stale?"Shranjeni podatki · ":"Podatki osveženi · ")+nowLabel(r.at)+(r.stale?" · povezava trenutno ni dosegljiva":""),r.stale?"warn":"ok");
  }).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;setStatus("Vremenski podatki trenutno niso dosegljivi. Poskusi osvežiti.","warn");if(!forecast){setText("current-condition","Podatki niso dosegljivi");$("forecast-body").innerHTML='<tr><td colspan="7">Vremenski vir se ne odziva. Poskusi ponovno.</td></tr>'}});
- const sea=request(marineEndpoint,marineQuery(p),"marine",force,signal).then(r=>{if(rid!==requestId)return;marine=r.data;renderSea(r.stale)}).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;$("sea-forecast").innerHTML='<p class="caption">Pomorski podatki trenutno niso dosegljivi.</p>'});
+ const sea=p.sea?request(marineEndpoint,marineQuery(p),"marine",force,signal).then(r=>{if(rid!==requestId)return;marine=r.data;renderSea(r.stale)}).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;$("sea-forecast").innerHTML='<p class="caption">Pomorski podatki trenutno niso dosegljivi.</p>'}):Promise.resolve();
  const mods=weatherModels.map(async model=>{try{const r=await request(forecastEndpoint,modelQuery(p,model.id),model.id,force,signal);return {...model,data:r.data,stale:r.stale}}catch(e){return {...model,data:null}}});
  const models=Promise.all(mods).then(results=>{if(rid!==requestId)return;modelResults=results;renderModels()});
  await Promise.allSettled([main,sea,models]);
@@ -165,7 +163,7 @@ function renderModels(){if(!modelResults.length)return;setText("model-date",sele
  const spread=[["najvišja temperatura",range("hi",v=>value(v,"°"))],["padavine",range("rain",v=>value(v," mm",1))],["sunki",range("gust",v=>wind(v)+" "+unitLabel())]].filter(x=>x[1]).map(x=>x[0]+" "+x[1]).join(" · ");
  setText("model-note",spread?"Razpon med modeli: "+spread+". Razpon ni interval statistične verjetnosti.":"Za izbrani datum ni dovolj ločenih modelnih podatkov. Največ 7 dni vnaprej.");pagEvent("models");
 }
-$("location").addEventListener("change",e=>{place=e.target.value;if(!places[place])return;const u=new URL(location.href);u.searchParams.set("lokacija",place);history.replaceState(null,"",u);load(false,true)});
+$("location").addEventListener("change",e=>selectLocation(e.target.value));
 $("refresh").addEventListener("click",()=>load(true));
 function chooseDay(date,scroll=true){if(!forecast?.daily?.time?.includes(date))return;selectedDay=date;renderDays();renderHourly();renderModels();if(scroll)$("napoved").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
 $("forecast-body").addEventListener("click",e=>{const b=e.target.closest("[data-date]");if(b)chooseDay(b.dataset.date)});
@@ -174,4 +172,4 @@ document.querySelectorAll("[data-metric]").forEach(b=>b.addEventListener("click"
 document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>{windowHours=Number(b.dataset.window);document.querySelectorAll("[data-window]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.window===String(windowHours))));renderHourly()}));
 const canvas=$("chart"),tip=$("chart-tip");canvas.addEventListener("pointermove",e=>{if(!chartLayout)return;const {rows,spec,left,pw,w}=chartLayout;const box=canvas.getBoundingClientRect();const i=Math.max(0,Math.min(rows.length-1,Math.round((e.clientX-box.left-left)/pw*(rows.length-1))));tip.textContent=dateFormat(rows[i].time)+" "+time(rows[i].time)+" · "+spec.series.map(s=>s.name+" "+value(s.vals[i]," "+spec.label,spec.label==="mm"?1:0)).join(" · ");tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,e.clientX-box.left+12))+"px"});canvas.addEventListener("pointerleave",()=>{tip.hidden=true});new ResizeObserver(drawChart).observe(canvas);
 document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unit===unit)));document.querySelectorAll(".wind-unit").forEach(x=>x.textContent=unitLabel());
-load(false,true);setInterval(()=>{if(!document.hidden)load(false)},15*60*1000);
+populateLocation();load(false,true);setInterval(()=>{if(!document.hidden)load(false)},15*60*1000);

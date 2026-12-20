@@ -1,13 +1,13 @@
-# Pag Vreme
+# Adria Vreme (prej Pag Vreme)
 
-Nekomercialni vremenski portal za Mandre, Novaljo, Pag, Kolan, Povljano in Lun. Statična stran brez strežnika, oglasa, prijave ali API ključa.
+Nekomercialni vremenski in navtični portal za Slovenijo, Hrvaško in Jadran. Obstoječi naslov GitHub Pages in povezave ?lokacija=mandre ostanejo veljavni. Statična aplikacija brez strežnika, oglasa, prijave in plačljivih ključev.
 
-Napovedi se pridobivajo neposredno iz Open-Meteo Weather Forecast in Marine Weather API; primerjava ECMWF, GFS, ICON. Podatki so modelne ocene (CC BY 4.0) in niso nadomestilo za uradne pomorske ali vremenske napovedi. Uporaba je podvržena pogojem Open-Meteo za nekomercialni dostop.
+- Več kot 100 predizbranih krajev, obalnih točk in otokov, geografsko iskanje Open-Meteo za SI/HR, ročno izbrane koordinate, geolokacija po dovoljenju in lokalni priljubljeni.
+- Interaktivni regionalni zemljevid Leaflet + OSM; modelne točke, časovni drsnik za naslednjih 48 ur, shematska animacija vetra med točkami. To ni izvorni meteorološki raster. RainViewer pretekli regionalni radar; NASA GIBS VIIRS NOAA-20 dnevne satelitske slike (ne živi satelit).
+- Aktualna modelna ocena, 14-dnevna napoved, urni grafi, primerjava ECMWF/GFS/ICON, dnevna primerjava treh krajev, UV, sneg, vidljivost, sončna pot in CAMS evropski AQI.
+- Morska napoved na določenih referenčnih točkah, jadranska imena vetrov glede na smer, Beaufort, primerjava meteoroloških in morskih razmer za dve ali tri izbrane obalne točke ob istem času. To ni priporočilo za plovbo ali navigacijska pot, ampak primerjava modelnih vrednosti; upoštevaj uradne napovedi.
+- ARSO/H​AK povezave do kamer, uradne napovedi ARSO in DHMZ, svetla/temna tema in PWA. Offline se predpomni le lastna aplikacijska lupina; Modelni podatki so lahko nedosegljivi brez interneta.
 
-Stran je namenjena objavi z GitHub Pages iz veje main in korenskega direktorija. Za lokalni pregled: `python3 -m http.server 8080`.
+Napovedi: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, brezplačni dostop za nekomercialno uporabo), CAMS preko Open-Meteo; [RainViewer](https://www.rainviewer.com/api.html), [NASA GIBS](https://worldview.earthdata.nasa.gov/), [OpenStreetMap](https://www.openstreetmap.org/copyright), [ARSO](https://meteo.arso.gov.si/), [DHMZ](https://meteo.hr/). Viri niso jamstvo razpoložljivosti. Podatki lokacij so okvirne referenčne točke, morski podatki ne prikazujejo natančnih razmer v pristaniščih. Kamere se odprejo na uradnih straneh, ne prekopirajo se njihove vsebine.
 
-## Vizualna nadgradnja
-
-Interaktivni zemljevid prikazuje modelne razmere za šest krajev (Leaflet 1.9.4 in OpenStreetMap), zgodovinske radarske posnetke RainViewer (brezplačni regionalni podatki), graf 14-dnevne napovedi, primerjavo modelov, tradicionalna jadranska imena vetrov, informativne pragove in svetlo/temno temo. Radarske slike prikazujejo preteklost, ne napovedi. Imena vetrov so približki glede na smer. Informativni pragovi niso uradna opozorila DHMZ.
-
-Viri: [Open-Meteo](https://open-meteo.com/), [RainViewer API](https://www.rainviewer.com/api.html), [OpenStreetMap](https://www.openstreetmap.org/copyright), [DHMZ](https://meteo.hr/).
+GitHub Pages: veja main, korenski direktorij. Lokalno: `python3 -m http.server 8080`.
