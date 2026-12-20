@@ -46,13 +46,34 @@ async function request(url,params,key,force,signal){
   const response=await fetch(url+"?"+query,{signal});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();if(!validResponse(data))throw new Error("Napaka vremenskega vira");
-  const at=Date.now();save(ck,JSON.stringify({data,at}));return {data,at,stale:false};
+  const at=Date.now();saveForecast(ck,JSON.stringify({data,at}));return {data,at,stale:false};
  }catch(err){
   if(err.name==="AbortError")throw err;
   if(cache&&validResponse(cache.data))return {data:cache.data,at:cache.at,stale:true};
   throw err;
  }
 }
+// Shranjene napovedi: največ CACHE_PLACES zadnjih krajev; ob polnem pomnilniku odstrani najstarejše.
+const CACHE_PREFIX="adria-weather-v3:",CACHE_INDEX="adria-weather-index",CACHE_PLACES=15;
+function cacheIndex(){try{return JSON.parse(stored(CACHE_INDEX)||"{}")||{}}catch{return {}}}
+function pruneCache(keep){const idx=cacheIndex(),order=Object.keys(idx).sort((a,b)=>idx[b]-idx[a]),drop=new Set(order.slice(keep));
+try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k?.startsWith(CACHE_PREFIX)&&(drop.has(k.split(":")[1])||!idx[k.split(":")[1]]&&k.split(":")[1]!==place))localStorage.removeItem(k)}}catch{}
+drop.forEach(k=>delete idx[k]);save(CACHE_INDEX,JSON.stringify(idx))}
+function saveForecast(ck,value){const idx=cacheIndex();idx[place]=Date.now();save(CACHE_INDEX,JSON.stringify(idx));
+try{localStorage.setItem(ck,value)}catch{pruneCache(3);try{localStorage.setItem(ck,value)}catch{}}
+if(Object.keys(idx).length>CACHE_PLACES)pruneCache(CACHE_PLACES)}
+function savedPlaces(){const idx=cacheIndex();return Object.keys(idx).filter(k=>places[k]&&k!==place).sort((a,b)=>idx[b]-idx[a])}
+// Shranjeno napoved poravna na trenutno uro: odreže pretekle ure in dneve, trenutne razmere vzame iz urne napovedi.
+function zagrebHour(ms=Date.now()){return new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).format(new Date(ms)).replace(" ","T")}
+function sliceDaily(d,today){if(!d?.time)return d;const i=d.time.indexOf(today);if(i<=0)return d;const o={};for(const k in d)o[k]=Array.isArray(d[k])?d[k].slice(i):d[k];return o}
+function alignForecast(data,nowKey=zagrebHour()){if(!data?.hourly?.time)return data;const h=data.hourly,hi=h.time.findIndex(t=>t.slice(0,13)>=nowKey);
+const out={...data,daily:sliceDaily(data.daily,nowKey.slice(0,10))};if(hi<0)return out;
+const hourly={};for(const k in h)hourly[k]=Array.isArray(h[k])?h[k].slice(hi):h[k];out.hourly=hourly;
+const t=hourly.time[0],d=out.daily||{},rise=d.sunrise?.[0],set=d.sunset?.[0];
+out.current={time:t,temperature_2m:hourly.temperature_2m?.[0],apparent_temperature:hourly.apparent_temperature?.[0],weather_code:hourly.weather_code?.[0],precipitation:hourly.precipitation?.[0],cloud_cover:hourly.cloud_cover?.[0],wind_speed_10m:hourly.wind_speed_10m?.[0],wind_direction_10m:hourly.wind_direction_10m?.[0],wind_gusts_10m:hourly.wind_gusts_10m?.[0],relative_humidity_2m:null,pressure_msl:null,is_day:rise&&set?(t>=rise&&t<set?1:0):data.current?.is_day};
+return out}
+function ageLabel(at){const m=Math.round((Date.now()-at)/60000);return m<60?"pred "+Math.max(1,m)+" min":m<48*60?"pred "+Math.round(m/60)+" h":"pred "+Math.round(m/1440)+" dnevi"}
+let forecastSavedAt=null;
 function forecastQuery(p){return {latitude:p.lat,longitude:p.lon,current:currentFields,hourly:hourlyFields,daily:dailyFields,forecast_days:14,timezone:tz,wind_speed_unit:"kmh"}}
 function marineQuery(p){return {latitude:p.sea[0],longitude:p.sea[1],current:"sea_surface_temperature,wave_height,wave_period,wave_direction",daily:"wave_height_max,wave_period_max,wave_direction_dominant",forecast_days:7,timezone:tz,cell_selection:"sea"}}
 function modelQuery(p){return {latitude:p.lat,longitude:p.lon,daily:modelFields,models:weatherModels.map(m=>m.id).join(","),forecast_days:7,timezone:tz,wind_speed_unit:"kmh"}}
@@ -80,11 +101,11 @@ async function load(force=false,reset=false){
  const p=places[place];
  const main=request(forecastEndpoint,forecastQuery(p),"main",force,signal).then(r=>{
   if(rid!==requestId)return;
-  forecast=r.data;
+  forecast=r.stale?alignForecast(r.data):r.data;forecastSavedAt=r.stale?r.at:null;
   if(!selectedDay||!forecast.daily?.time?.includes(selectedDay))selectedDay=forecast.daily?.time?.[0]||null;
-  renderForecast();setStatus((r.stale?"Shranjeni podatki · ":"Podatki osveženi · ")+nowLabel(r.at)+(r.stale?" · povezava trenutno ni dosegljiva":""),r.stale?"warn":"ok");
- }).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;setStatus("Vremenski podatki trenutno niso dosegljivi. Poskusi osvežiti.","warn");if(!forecast){setText("current-condition","Podatki niso dosegljivi");$("forecast-body").innerHTML='<tr><td colspan="7">Vremenski vir se ne odziva. Poskusi ponovno.</td></tr>'}});
- const sea=p.sea?request(marineEndpoint,marineQuery(p),"marine",force,signal).then(r=>{if(rid!==requestId)return;marine=r.data;renderSea(r.stale)}).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;$("sea-forecast").innerHTML='<p class="caption">Pomorski podatki trenutno niso dosegljivi.</p>'}):Promise.resolve();
+  renderForecast();setStatus(r.stale?(navigator.onLine===false?"Brez povezave":"Vir ni dosegljiv")+" · shranjena napoved z dne "+nowLabel(r.at)+" ("+ageLabel(r.at)+")":"Podatki osveženi · "+nowLabel(r.at),r.stale?"warn":"ok");
+ }).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;{const saved=savedPlaces().slice(0,5).map(k=>places[k].name);setStatus(navigator.onLine===false?"Brez povezave in za ta kraj ni shranjene napovedi."+(saved.length?" Shranjeno: "+saved.join(", ")+".":""):"Vremenski podatki trenutno niso dosegljivi. Poskusi osvežiti.","warn")};if(!forecast){setText("current-condition","Podatki niso dosegljivi");$("forecast-body").innerHTML='<tr><td colspan="7">Vremenski vir se ne odziva. Poskusi ponovno.</td></tr>'}});
+ const sea=p.sea?request(marineEndpoint,marineQuery(p),"marine",force,signal).then(r=>{if(rid!==requestId)return;marine=r.stale?{...r.data,daily:sliceDaily(r.data.daily,zagrebHour().slice(0,10))}:r.data;renderSea(r.stale)}).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;$("sea-forecast").innerHTML='<p class="caption">Pomorski podatki trenutno niso dosegljivi.</p>'}):Promise.resolve();
  const models=request(forecastEndpoint,modelQuery(p),"models",force,signal).then(r=>splitModels(r.data).map(m=>({...m,stale:r.stale})),e=>{if(e.name==="AbortError")throw e;return weatherModels.map(m=>({...m,data:null}))}).then(results=>{if(rid!==requestId)return;modelResults=results;renderModels()}).catch(()=>{});
  await Promise.allSettled([main,sea,models]);
  if(rid===requestId)$("refresh").disabled=false;
@@ -108,7 +129,7 @@ function renderForecast(){if(!forecast)return;const c=forecast.current||{},d=for
  const [icon,condition]=wx(c.weather_code,c.is_day!==0);
  setText("current-temp",number(c.temperature_2m));setText("current-icon",icon);setText("current-condition",condition);setText("current-feels",value(c.apparent_temperature," °C"));
  setText("current-minmax",value(d.temperature_2m_min?.[0],"°")+" / "+value(d.temperature_2m_max?.[0],"°"));
- setText("current-time","Modelna ocena · "+dateFormat(c.time)+" ob "+time(c.time));setText("current-wind",wind(c.wind_speed_10m));setText("current-gust",wind(c.wind_gusts_10m));setText("current-humidity",number(c.relative_humidity_2m));setText("current-pressure",number(c.pressure_msl));
+ setText("current-time",(forecastSavedAt?"Iz shranjene napovedi · ":"Modelna ocena · ")+dateFormat(c.time)+" ob "+time(c.time));setText("current-wind",wind(c.wind_speed_10m));setText("current-gust",wind(c.wind_gusts_10m));setText("current-humidity",number(c.relative_humidity_2m));setText("current-pressure",number(c.pressure_msl));
  const [dir,name]=direction(c.wind_direction_10m);setText("current-direction",dir+" · "+name);
  setText("wind-indicator",!isNum(c.wind_gusts_10m)?"—":c.wind_gusts_10m>=60?"Močni sunki":c.wind_gusts_10m>=35?"Sunkovit veter":"Modelna ocena");
  setText("sunrise",time(d.sunrise?.[0]));setText("sunset",time(d.sunset?.[0]));setText("today-rain",value(d.precipitation_sum?.[0]," mm",1));setText("today-sun",value(isNum(d.sunshine_duration?.[0])?d.sunshine_duration[0]/3600:null," h",1));
@@ -181,6 +202,8 @@ function renderModels(){if(!modelResults.length)return;setText("model-date",sele
 }
 $("location").addEventListener("change",e=>selectLocation(e.target.value));
 $("refresh").addEventListener("click",()=>load(true));
+window.addEventListener("online",()=>load(true));
+window.addEventListener("offline",()=>{if(forecast)setStatus("Brez povezave · prikazani so zadnji pridobljeni podatki","warn")});
 function chooseDay(date,scroll=true){if(!forecast?.daily?.time?.includes(date))return;selectedDay=date;renderDays();renderHourly();renderModels();if(scroll)$("napoved").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
 $("forecast-body").addEventListener("click",e=>{const b=e.target.closest("[data-date]");if(b)chooseDay(b.dataset.date)});
 document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>{unit=b.dataset.unit;save("pag-unit",unit);document.querySelectorAll("[data-unit]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.unit===unit)));document.querySelectorAll(".wind-unit").forEach(x=>x.textContent=unitLabel());renderForecast();renderModels()}));
