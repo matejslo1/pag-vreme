@@ -10,14 +10,14 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=3.1">
-  <link rel="stylesheet" href="upgrade.css?v=3.1">
+  <link rel="stylesheet" href="style.css?v=3.2">
+  <link rel="stylesheet" href="upgrade.css?v=3.2">
   <script defer src="vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="adria.css?v=3.1">
-  <script defer src="places.js?v=3.1"></script>
-  <script defer src="app.js?v=3.1"></script>
-  <script defer src="upgrade.js?v=3.1"></script>
-  <script defer src="adria.js?v=3.1"></script>
+  <link rel="stylesheet" href="adria.css?v=3.2">
+  <script defer src="places.js?v=3.2"></script>
+  <script defer src="app.js?v=3.2"></script>
+  <script defer src="upgrade.js?v=3.2"></script>
+  <script defer src="adria.js?v=3.2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -38,6 +38,7 @@
     <div class="region-strip"><div class="region-tabs" role="group" aria-label="Območje zemljevida"><button data-scope="all" type="button">Jadran + Slovenija</button><button data-scope="si" type="button">🇸🇮 Slovenija</button><button data-scope="hr" type="button">🇭🇷 Hrvaška</button><button data-scope="islands" type="button">Otoki</button><button data-scope="pag" type="button">Pag</button></div><div id="favorites" class="favorites" aria-label="Priljubljeni kraji"></div></div>
     <p id="place-feedback" class="caption" role="status"></p>
     <div id="status" role="status" class="data-status">Pridobivam aktualne podatke<span class="loading-dots">…</span></div>
+    <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Močan veter</strong><span id="wind-alert-detail"></span><small>Modelna ocena za naslednjih 24 ur, ni uradno opozorilo. Preveri <span id="wind-alert-links"></span>.</small></div></aside>
     <section class="hero" aria-labelledby="current-title">
       <div class="weather-scene" aria-hidden="true"><div class="scene-orb"></div><div class="scene-cloud c1"></div><div class="scene-cloud c2"></div><div class="scene-rain"></div></div>
       <div class="hero-main">
@@ -147,7 +148,7 @@
           <div id="risk-list" class="risk-list"><p class="caption">Pridobivam napoved …</p></div>
           <p class="caption risk-caption">Kazalniki so informativni (sunki ≥ 60 km/h, padavine ≥ 25 mm/dan, valovi ≥ 1,5 m); niso uradna opozorila niti ocena varnosti plovbe.</p>
           <h3 class="official-heading">Uradne informacije</h3>
-          <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Uradna slovenska napoved in opozorila</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica_upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Uradna vremenska opozorila</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Pomorska napoved<small>Jadran · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Ceste, Paški most in omejitve</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
+          <div class="links"><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer"><span>ARSO<small>Uradna slovenska napoved in opozorila</small></span><span>↗</span></a><a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener noreferrer"><span>DHMZ<small>Uradna vremenska opozorila</small></span><span aria-hidden="true">↗</span></a><a href="https://www.meteo.hr/prognoze_e.php?param=jadran&section=prognoze_specp" target="_blank" rel="noopener noreferrer"><span>Pomorska napoved<small>Jadran · DHMZ</small></span><span aria-hidden="true">↗</span></a><a href="https://www.hak.hr/info/stanje-na-cestama?lang=en" target="_blank" rel="noopener noreferrer"><span>HAK<small>Ceste, Paški most in omejitve</small></span><span aria-hidden="true">↗</span></a><a href="https://www.jadrolinija.hr/en/travel/prizna_-_zigljen_pag" target="_blank" rel="noopener noreferrer"><span>Jadrolinija<small>Prizna – Žigljen</small></span><span aria-hidden="true">↗</span></a></div>
         </section>
         <section class="panel camera-panel"><div class="panel-head"><div><h2>Spletne kamere</h2><p>Odpri kamere pri ponudniku.</p></div></div><div class="links"><a href="https://meteo.arso.gov.si/pda/kamere/" target="_blank" rel="noopener noreferrer"><span>🇸🇮 Kamere ARSO<small>Alpe, obala, mesta</small></span><span>↗</span></a><a href="https://www.hak.hr/info/kamere/" target="_blank" rel="noopener noreferrer"><span>🇭🇷 Kamere HAK<small>Hrvaška, ceste in mostovi</small></span><span>↗</span></a><a href="https://www.pag.hr/index.php/servisne-informacije/live-web-cam" target="_blank" rel="noopener noreferrer"><span>Pag<small>Pristanišče, plaža in mestno jedro</small></span><span>↗</span></a><a href="https://www.bled.si/sl/informacije/spletne-kamere/1000/spletne-kamere/" target="_blank" rel="noopener noreferrer"><span>Bled<small>Blejsko jezero in Straža</small></span><span>↗</span></a><a href="https://www.lifeclass.net/en/webcam/" target="_blank" rel="noopener noreferrer"><span>Portorož in Piran<small>Slovenska obala</small></span><span>↗</span></a><a href="https://www.dubrovnik.hr/web-kamere" target="_blank" rel="noopener noreferrer"><span>Dubrovnik<small>Mesto in pristanišče Gruž</small></span><span>↗</span></a></div></section>
         <section class="panel install-panel"><h2>Adria Vreme na telefonu</h2><p class="caption">Dodaj portal na začetni zaslon.</p><button id="install-btn" type="button" class="primary-btn">Namesti aplikacijo</button><p class="caption" id="install-info">Na iPhonu: Safari → Deli → Na začetni zaslon.</p></section>

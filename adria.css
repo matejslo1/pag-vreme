@@ -114,3 +114,14 @@ html[data-theme=dark] .primary-btn{color:#102c38}
 .compact-map.map-photo .marker-pill:not(.selected):after{display:none}
 .compact-map.map-photo .marker-pill:not(.selected):hover,.compact-map.map-photo .pag-marker:focus .marker-pill:not(.selected){width:max-content;height:auto;padding:3px 5px;background:var(--map-marker-bg);border-radius:6px}
 .compact-map.map-photo .marker-pill:not(.selected):hover strong,.compact-map.map-photo .pag-marker:focus .marker-pill:not(.selected) strong{display:block}
+/* Pasica ob močnem vetru */
+.wind-alert{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:12px 16px;border:1px solid #f0c27a;border-left:5px solid #e39a1f;border-radius:12px;background:#fff6e6;color:#5a3a06}
+.wind-alert[hidden]{display:none}
+.wind-alert.severe{border-color:#f0a08f;border-left-color:#c8402a;background:#fdece8;color:#5e1a0f}
+.wind-alert-icon{font-size:1.4rem;line-height:1.2}
+.wind-alert-body{display:grid;gap:2px;font-size:.9rem}
+.wind-alert-body strong{font-size:1rem}
+.wind-alert-body small{color:inherit;opacity:.85}
+.wind-alert a{color:inherit;text-decoration:underline;font-weight:600}
+html[data-theme=dark] .wind-alert{background:#3a2a10;border-color:#7a5a24;border-left-color:#e39a1f;color:#f8e2bd}
+html[data-theme=dark] .wind-alert.severe{background:#3d1a14;border-color:#7d3326;border-left-color:#e0604a;color:#f9d4cc}

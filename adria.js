@@ -116,6 +116,6 @@
  document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>{if(ui("compare-results").children.length){txt("compare-status","Enota vetra je spremenjena. Osveži primerjavo.");ui("compare-results").innerHTML=""}}));
  let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;txt("install-info","Na voljo je namestitev v tem brskalniku.")});
  ui("install-btn").addEventListener("click",async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;txt("install-info","Namestitev upravlja tvoj brskalnik.")}else txt("install-info","Če namestitev ni ponujena: na iPhonu Safari → Deli → Na začetni zaslon; na Androidu ali računalniku meni brskalnika → Namesti ali Dodaj na začetni zaslon.")});
- if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker ni registriran:",e));
  showFavorites();populateComparisons(true);renderExtra();loadAQ();
 })();

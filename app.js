@@ -55,7 +55,9 @@ async function request(url,params,key,force,signal){
 }
 function forecastQuery(p){return {latitude:p.lat,longitude:p.lon,current:currentFields,hourly:hourlyFields,daily:dailyFields,forecast_days:14,timezone:tz,wind_speed_unit:"kmh"}}
 function marineQuery(p){return {latitude:p.sea[0],longitude:p.sea[1],current:"sea_surface_temperature,wave_height,wave_period,wave_direction",daily:"wave_height_max,wave_period_max,wave_direction_dominant",forecast_days:7,timezone:tz,cell_selection:"sea"}}
-function modelQuery(p,id){return {latitude:p.lat,longitude:p.lon,daily:modelFields,models:id,forecast_days:7,timezone:tz,wind_speed_unit:"kmh"}}
+function modelQuery(p){return {latitude:p.lat,longitude:p.lon,daily:modelFields,models:weatherModels.map(m=>m.id).join(","),forecast_days:7,timezone:tz,wind_speed_unit:"kmh"}}
+// En klic za vse modele; odgovor ima ključe s pripono modela (npr. temperature_2m_max_ecmwf_ifs), razdelimo ga nazaj po modelih.
+function splitModels(data){const d=data?.daily||{},fields=modelFields.split(",");return weatherModels.map(m=>{const daily={time:d.time||[]};let any=false;fields.forEach(f=>{const v=d[f+"_"+m.id];if(Array.isArray(v)){daily[f]=v;if(v.some(isNum))any=true}});return {...m,data:any?{daily}:null}})}
 function populateLocation(){
  const select=$("location"), groups=["Pag","Otoki","Obala","Marine","Celina","Slovenska obala","Slovenija","Iskanje"];
  select.innerHTML=groups.map(g=>{const list=Object.entries(places).filter(([k,p])=>p.region===g);return list.length?'<optgroup label="'+esc(g)+'">'+list.map(([k,p])=>'<option value="'+esc(k)+'">'+esc(p.name)+'</option>').join("")+'</optgroup>':""}).join("");
@@ -64,7 +66,7 @@ function populateLocation(){
 function changePlace(){const p=places[place];populateLocation();setText("location-title",p.name);setText("crumb-place",p.name);setText("crumb-country",countryName(p));setText("crumb-region",p.region);setText("sea-location",p.seaReference?"Morska referenca · "+p.seaReference:"Morska točka ob kraju "+p.name);$("morje").hidden=!p.sea;document.title=p.name+" · Adria Vreme";save("pag-place",place)}
 function selectLocation(id){if(!places[id])return;place=id;const p=places[id],u=new URL(location.href);u.searchParams.set("lokacija",id);["lat","lon","ime","drzava"].forEach(k=>u.searchParams.delete(k));if(p.custom){u.searchParams.set("lat",p.lat);u.searchParams.set("lon",p.lon);u.searchParams.set("ime",p.name);u.searchParams.set("drzava",p.country)}history.replaceState(null,"",u);load(false,true)}
 function blank(){
- forecast=null;marine=null;modelResults=[];selectedDay=null;plotted=[];
+ forecast=null;if($("wind-alert"))$("wind-alert").hidden=true;marine=null;modelResults=[];selectedDay=null;plotted=[];
  ["current-temp","current-feels","current-minmax","current-time","current-wind","current-gust","current-humidity","current-pressure","current-direction","wind-indicator","sunrise","sunset","today-rain","today-sun","sea-temp","sea-height","sea-period","sea-direction","wind-name","wind-degrees","wind-desc"].forEach(x=>setText(x,"—"));
  setText("current-condition","Pridobivam napoved");setText("current-icon","☁");$("wind-needle").style.transform="rotate(0deg)";
  $("forecast-body").innerHTML='<tr><td colspan="7">Nalagam vremenske podatke …</td></tr>';
@@ -83,11 +85,25 @@ async function load(force=false,reset=false){
   renderForecast();setStatus((r.stale?"Shranjeni podatki · ":"Podatki osveženi · ")+nowLabel(r.at)+(r.stale?" · povezava trenutno ni dosegljiva":""),r.stale?"warn":"ok");
  }).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;setStatus("Vremenski podatki trenutno niso dosegljivi. Poskusi osvežiti.","warn");if(!forecast){setText("current-condition","Podatki niso dosegljivi");$("forecast-body").innerHTML='<tr><td colspan="7">Vremenski vir se ne odziva. Poskusi ponovno.</td></tr>'}});
  const sea=p.sea?request(marineEndpoint,marineQuery(p),"marine",force,signal).then(r=>{if(rid!==requestId)return;marine=r.data;renderSea(r.stale)}).catch(e=>{if(rid!==requestId||e.name==="AbortError")return;$("sea-forecast").innerHTML='<p class="caption">Pomorski podatki trenutno niso dosegljivi.</p>'}):Promise.resolve();
- const mods=weatherModels.map(async model=>{try{const r=await request(forecastEndpoint,modelQuery(p,model.id),model.id,force,signal);return {...model,data:r.data,stale:r.stale}}catch(e){return {...model,data:null}}});
- const models=Promise.all(mods).then(results=>{if(rid!==requestId)return;modelResults=results;renderModels()});
+ const models=request(forecastEndpoint,modelQuery(p),"models",force,signal).then(r=>splitModels(r.data).map(m=>({...m,stale:r.stale})),e=>{if(e.name==="AbortError")throw e;return weatherModels.map(m=>({...m,data:null}))}).then(results=>{if(rid!==requestId)return;modelResults=results;renderModels()}).catch(()=>{});
  await Promise.allSettled([main,sea,models]);
  if(rid===requestId)$("refresh").disabled=false;
 }
+// Pasica ob močnem vetru v naslednjih 24 urah (modelni prag, ne uradno opozorilo).
+const windAlertLevels=[{gust:90,mean:62,cls:"severe",title:"Zelo močan veter"},{gust:60,mean:50,cls:"",title:"Močan veter"}];
+function windAlertLinks(p){const ma=c=>'<a href="https://meteoalarm.org/en/live/region/'+c+'" target="_blank" rel="noopener">Meteoalarm</a>';
+const arso='<a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">ARSO opozorila</a>',dhmz='<a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener">DHMZ upozorenja</a>';
+return p?.country==="SI"?arso+" in "+ma("SI"):p?.country==="HR"?dhmz+" in "+ma("HR"):arso+", "+dhmz+" ali "+ma("HR")}
+function renderWindAlert(){const box=$("wind-alert");if(!box)return;const h=forecast?.hourly,now=forecast?.current?.time;
+if(!h?.time||!now){box.hidden=true;return}
+const start=Math.max(0,h.time.findIndex(t=>t.slice(0,13)>=now.slice(0,13)));let peak=null,maxMean=null;
+for(let i=start;i<Math.min(h.time.length,start+24);i++){const g=h.wind_gusts_10m?.[i],m=h.wind_speed_10m?.[i];if(isNum(g)&&(!peak||g>peak.g))peak={g,i};if(isNum(m)&&(maxMean===null||m>maxMean))maxMean=m}
+const level=peak&&windAlertLevels.find(l=>peak.g>=l.gust||(isNum(maxMean)&&maxMean>=l.mean));
+if(!level){box.hidden=true;return}
+const [dir,name]=direction(h.wind_direction_10m?.[peak.i]),t=h.time[peak.i],day=t.slice(0,10)===now.slice(0,10)?"danes":dateFormat(t);
+box.className="wind-alert "+level.cls;setText("wind-alert-title",level.title);
+setText("wind-alert-detail","Sunki do "+wind(peak.g)+" "+unitLabel()+", najmočneje "+day+" ob "+time(t)+" ("+dir+" · "+name+")"+(isNum(maxMean)?", povprečni veter do "+wind(maxMean)+" "+unitLabel():"")+".");
+$("wind-alert-links").innerHTML=windAlertLinks(places[place]);box.hidden=false}
 function renderForecast(){if(!forecast)return;const c=forecast.current||{},d=forecast.daily||{};
  const [icon,condition]=wx(c.weather_code,c.is_day!==0);
  setText("current-temp",number(c.temperature_2m));setText("current-icon",icon);setText("current-condition",condition);setText("current-feels",value(c.apparent_temperature," °C"));
@@ -97,7 +113,7 @@ function renderForecast(){if(!forecast)return;const c=forecast.current||{},d=for
  setText("wind-indicator",!isNum(c.wind_gusts_10m)?"—":c.wind_gusts_10m>=60?"Močni sunki":c.wind_gusts_10m>=35?"Sunkovit veter":"Modelna ocena");
  setText("sunrise",time(d.sunrise?.[0]));setText("sunset",time(d.sunset?.[0]));setText("today-rain",value(d.precipitation_sum?.[0]," mm",1));setText("today-sun",value(isNum(d.sunshine_duration?.[0])?d.sunshine_duration[0]/3600:null," h",1));
  setText("wind-name",name);setText("wind-degrees",dir+" · "+value(c.wind_direction_10m,"°"));setText("wind-desc",wind(c.wind_speed_10m)+" "+unitLabel());$("wind-needle").style.transform="rotate("+(isNum(c.wind_direction_10m)?c.wind_direction_10m:0)+"deg)";
- renderDays();renderHourly();renderModels();pagEvent("forecast");
+ renderWindAlert();renderDays();renderHourly();renderModels();pagEvent("forecast");
 }
 function renderDays(){const d=forecast?.daily;if(!d?.time)return;
  const temps=[...(d.temperature_2m_min||[]),...(d.temperature_2m_max||[])].filter(isNum);const tMin=Math.min(...temps)-1,tMax=Math.max(...temps)+1,scale=tMax-tMin||1;
