@@ -46,7 +46,7 @@
   function markerMarkup(key){
     const c=mapAt(key),p=places[key],v=mapValue(c);
     // Opposite label offsets keep two closely spaced towns legible; dots mark coordinates.
-    const offs=key==="mandre"?[-37,9]:key==="kolan"?[37,-9]:[0,-6];
+    const offs=key==="mandre"?[-38,5]:key==="kolan"?[38,-14]:key==="marina-simuni"?[45,20]:[0,-6];
     const main=["radar","sat"].includes(layer)?esc(p.name):v.short;
     return '<div class="marker-pill'+(key===place?" selected":"")+'" style="margin-left:'+offs[0]+'px;margin-top:'+offs[1]+'px" aria-label="'+esc(p.name)+' '+v.v+'">'+(["radar","sat"].includes(layer)?"":v.icon)+'<span><strong class="'+(v.warn?"marker-warn":"")+'">'+main+'</strong>'+(["radar","sat"].includes(layer)?"":'<small>'+esc(p.name)+'</small>')+'</span></div>';
   }
@@ -83,6 +83,7 @@
     });
   }
   function renderMap(){
+    ui("weather-map").classList.toggle("map-photo",["radar","sat"].includes(layer));
     const labels={wind:"Veter",temp:"Temperatura",rain:"Padavine",cloud:"Oblaki",radar:"Radarske slike",sat:"Satelit"};
     setText("map-current-label",labels[layer]);
     setText("map-legend",layer==="wind"?"Animirane črte: približek smeri in hitrosti vetra po najbližjih modelnih točkah. Kratice kažejo, od kod veter prihaja.":layer==="temp"?"Obarvane točke: hladno (modro) → toplo (rdeče).":layer==="rain"?"Obarvane točke: modelne padavine; 15-min trenutna vrednost ali urna vsota napovedi.":layer==="cloud"?"Obarvane točke: delež oblačnosti 0–100 %.":layer==="sat"?"Satelitski dnevni posnetek; izberi datum.":"Radar je pretekla padavinska slika. Krajevne vrednosti so ločene modelne ocene.");
@@ -106,6 +107,7 @@
       map.fitBounds(L.latLngBounds(points),{padding:[35,35],maxZoom:11});
       map.on("click",e=>{if(!pickPoint)return;const id=registerPoint({name:"Točka "+e.latlng.lat.toFixed(3)+", "+e.latlng.lng.toFixed(3),lat:e.latlng.lat,lon:e.latlng.lng});pickPoint=false;ui("pick-point").setAttribute("aria-pressed","false");if(id)selectLocation(id);else setText("map-status","Izberi točko na območju Slovenije ali Hrvaške.")});
       map.attributionControl.setPrefix("Leaflet");
+      const compact=()=>ui("weather-map").classList.toggle("compact-map",map.getZoom()<=8);map.on("zoomend",compact);compact();
       drawMapMarkers();
       new ResizeObserver(()=>map?.invalidateSize({pan:false})).observe(ui("weather-map"));
     }catch(e){ui("map-unavailable").hidden=false;map=null}

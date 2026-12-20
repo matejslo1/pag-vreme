@@ -57,7 +57,7 @@ function forecastQuery(p){return {latitude:p.lat,longitude:p.lon,current:current
 function marineQuery(p){return {latitude:p.sea[0],longitude:p.sea[1],current:"sea_surface_temperature,wave_height,wave_period,wave_direction",daily:"wave_height_max,wave_period_max,wave_direction_dominant",forecast_days:7,timezone:tz,cell_selection:"sea"}}
 function modelQuery(p,id){return {latitude:p.lat,longitude:p.lon,daily:modelFields,models:id,forecast_days:7,timezone:tz,wind_speed_unit:"kmh"}}
 function populateLocation(){
- const select=$("location"), groups=["Pag","Otoki","Obala","Celina","Slovenska obala","Slovenija","Iskanje"];
+ const select=$("location"), groups=["Pag","Otoki","Obala","Marine","Celina","Slovenska obala","Slovenija","Iskanje"];
  select.innerHTML=groups.map(g=>{const list=Object.entries(places).filter(([k,p])=>p.region===g);return list.length?'<optgroup label="'+esc(g)+'">'+list.map(([k,p])=>'<option value="'+esc(k)+'">'+esc(p.name)+'</option>').join("")+'</optgroup>':""}).join("");
  select.value=place;
 }

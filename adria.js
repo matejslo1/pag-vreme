@@ -72,7 +72,7 @@
  function populateComparisons(first=false){
   buildSelect(ui("compare-a"),false,false,place);buildSelect(ui("compare-b"),false,false,"ljubljana");buildSelect(ui("compare-c"),false,false,"split");
   buildSelect(ui("route-a"),true,false,places[place]?.sea?place:"mandre");buildSelect(ui("route-mid"),true,true);buildSelect(ui("route-b"),true,false,"zadar");
-  if(first){ui("compare-a").value=place;ui("compare-date").value=localDate();ui("route-time").value=localDate()+"T12:00"}
+  if(first){ui("compare-a").value=place;ui("compare-date").value=localDate();ui("route-time").value=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(Date.now()+3600000)).replace(" ","T").slice(0,13)+":00"}
   ui("compare-date").min=localDate();ui("compare-date").max=localDate(13);
   ui("route-time").min=localDate()+"T00:00";ui("route-time").max=localDate(6)+"T23:00";
  }
@@ -100,7 +100,7 @@
   const hour=at.slice(0,13)+":00";routeController?.abort();routeController=new AbortController();const ctr=routeController;ui("route-run").disabled=true;ui("route-results").innerHTML="";txt("route-status","Pridobivam meteorološke in morske modele …");
   try{
    const list=keys.map(k=>places[k]),results=await Promise.allSettled([
-    multi(forecastEndpoint,list.map(p=>[p.lat,p.lon]),{hourly:"wind_speed_10m,wind_gusts_10m,wind_direction_10m,visibility,weather_code",forecast_days:"7",wind_speed_unit:"kmh"},ctr.signal),
+    multi(forecastEndpoint,list.map(p=>p.sea),{hourly:"wind_speed_10m,wind_gusts_10m,wind_direction_10m,visibility,weather_code",forecast_days:"7",wind_speed_unit:"kmh",cell_selection:"sea"},ctr.signal),
     multi(marineEndpoint,list.map(p=>p.sea),{hourly:"wave_height,wave_period,wave_direction",forecast_days:"7",cell_selection:"sea"},ctr.signal)
    ]);if(ctr!==routeController)return;
    if(results.every(r=>r.status==="rejected"))throw Error();

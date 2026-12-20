@@ -21,9 +21,17 @@ function addPlace(id,name,lat,lon,country,region,sea=null,locative=name){
 ["ljubljana","Ljubljana",46.0569,14.5058],["maribor","Maribor",46.5547,15.6459],["celje","Celje",46.24,15.27],["kranj","Kranj",46.24,14.36],["ptuj","Ptuj",46.42,15.87],["murska-sobota","Murska Sobota",46.66,16.16],["novo-mesto","Novo mesto",45.80,15.17],["nova-gorica","Nova Gorica",45.96,13.65],["postojna","Postojna",45.77,14.21],["velenje","Velenje",46.36,15.11],["slovenj-gradec","Slovenj Gradec",46.51,15.08],["dravograd","Dravograd",46.59,15.02],["jesenice","Jesenice",46.43,14.07],["bled","Bled",46.37,14.11],["bohinj","Bohinj",46.28,13.89],["kranjska-gora","Kranjska Gora",46.48,13.78],["bovec","Bovec",46.34,13.55],["tolmin","Tolmin",46.18,13.73],["idrija","Idrija",46.00,14.03],["kocevje","Kočevje",45.64,14.86],["brezice","Brežice",45.90,15.59],["lasko","Laško",46.15,15.24],["rogaska","Rogaška Slatina",46.24,15.64],["pohorje","Mariborsko Pohorje",46.51,15.577],["kredarica","Kredarica",46.378,13.848],["ratece","Rateče",46.497,13.711],["logarska","Logarska dolina",46.40,14.63]
 ].forEach(([id,n,a,b])=>addPlace(id,n,a,b,"SI","Slovenija"));
 [["koper","Koper",45.55,13.73,45.58,13.70],["izola","Izola",45.54,13.66,45.56,13.64],["piran","Piran",45.528,13.568,45.53,13.53],["portoroz","Portorož",45.51,13.59,45.50,13.55]].forEach(([id,n,a,b,c,d])=>addPlace(id,n,a,b,"SI","Slovenska obala",[c,d]));
+// Marina reference coordinates verified against operator websites; offshore references are approximate model points.
+[
+ ["marina-simuni","ACI Marina Šimuni",44.46667,14.96667,"Pag",44.45,14.92],
+ ["marina-punat","Marina Punat",45.02167,14.62667,"Marine",44.985,14.595],
+ ["marina-dalmacija","Marina Dalmacija · Sukošan",44.05278,15.30111,"Marine",44.035,15.27],
+ ["marina-mandalina","Marina Mandalina · Šibenik",43.71667,15.90083,"Marine",43.71,15.84],
+ ["marina-borik","Marina Borik · Zadar",44.13167,15.21000,"Marine",44.13,15.17]
+].forEach(([id,n,a,b,g,c,d])=>addPlace(id,n,a,b,"HR",g,[c,d]));
 const places=catalog;
 const scopeIds={
- pag:["lun","novalja","mandre","kolan","pag","povljana"],
+ pag:["lun","novalja","mandre","kolan","marina-simuni","pag","povljana"],
  si:["kranjska-gora","bovec","kranj","ljubljana","koper","novo-mesto","nova-gorica","celje","maribor","dravograd","murska-sobota","ptuj","kocevje","postojna"],
  hr:["pula","rijeka","zagreb","varazdin","karlovac","osijek","brod","gospic","zadar","sibenik","split","makarska","dubrovnik","hvar","korcula","novalja"],
  islands:["krk","cres","losinj","rab","novalja","mandre","vir","ugljan","ddugi","murter","brac","hvar","vis","korcula","lastovo","mljet"],

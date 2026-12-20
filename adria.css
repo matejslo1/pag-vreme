@@ -104,3 +104,13 @@ html[data-theme=dark] .primary-btn{color:#102c38}
 @media(max-width:740px){.locationbar{align-items:stretch;flex-direction:column}.adria-location{align-items:stretch}.search-wrap{min-width:0;width:100%}.region-strip{gap:7px}.region-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.region-tabs button{font-size:.78rem}.map-grid{grid-template-columns:1fr}.map-region{height:385px}.map-locations{max-height:240px;grid-template-columns:repeat(2,minmax(0,1fr))}.map-place{gap:5px}.map-place-name{font-size:.77rem}.map-place-value{font-size:.8rem}.map-place-value small{font-size:.65rem}.conditions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.daylight-mini{grid-column:span 2}.mini-panel{padding:12px}.sunpath{width:108px}.hero{min-height:0}.compare-selects{grid-template-columns:1fr}.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layer-tabs{overflow-x:auto;flex-wrap:wrap}.map-overlay-actions button{font-size:.73rem}}
 @media(max-width:400px){.map-locations{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.map-region{height:340px}.map-overlay-actions{max-width:80%}.topbar .brand small{font-size:.55rem}}
 @media(prefers-reduced-motion:reduce){.weather-scene *{animation:none!important;transition:none!important}}
+
+.compact-map .marker-pill:not(.selected){gap:2px;padding:3px 4px;box-shadow:0 1px 5px #123b5355;border-radius:6px}
+.compact-map .marker-pill:not(.selected) small{display:none}
+.compact-map .marker-pill:not(.selected) strong{font-size:11px}
+.compact-map .marker-pill:not(.selected) .marker-arrow,.compact-map .marker-pill:not(.selected) .marker-symbol{font-size:13px}
+.compact-map.map-photo .marker-pill:not(.selected){width:11px;height:11px;min-width:11px;padding:0;border:2px solid white;border-radius:50%;background:#1484a1}
+.compact-map.map-photo .marker-pill:not(.selected) strong{display:none}
+.compact-map.map-photo .marker-pill:not(.selected):after{display:none}
+.compact-map.map-photo .marker-pill:not(.selected):hover,.compact-map.map-photo .pag-marker:focus .marker-pill:not(.selected){width:max-content;height:auto;padding:3px 5px;background:var(--map-marker-bg);border-radius:6px}
+.compact-map.map-photo .marker-pill:not(.selected):hover strong,.compact-map.map-photo .pag-marker:focus .marker-pill:not(.selected) strong{display:block}
