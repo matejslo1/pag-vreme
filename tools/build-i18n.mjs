@@ -208,7 +208,8 @@ function render(l,id) {
         ${links}
       </nav>
     </section>`;
-  let html=templates[l];
+  // Samo izvorna domača stran izbira jezik ob prvem obisku.
+  let html=l==="sl"&&!id?templates[l]:templates[l].replace(/\s*<script id="lang-redirect">[\s\S]*?<\/script>/,"");
   if(id){
     html=html.replace(/<html [^>]+>/,`<html lang="${l}" data-root="${root}" data-place="${id}">`)
       .replace(/ (src|href)="(?!#|https?:|data:|mailto:|tel:|\/)([^"]+)"/g,(_,a,path)=>` ${a}="${path==="./"?"../":"../"+path}"`)

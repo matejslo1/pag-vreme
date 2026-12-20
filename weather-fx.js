@@ -86,7 +86,7 @@ const AdriaFX=(()=>{
    const n=Math.round((light?.47:1)*(16+clamp((c.precipitation||0)*51,0,105)+gust*.32));
    const drops=wet?Array.from({length:n},()=>[rnd(),rnd(),.5+rnd()]):[];
    const clouds=Array.from({length:light?6:11},()=>[rnd(),rnd(),.4+rnd()]);
-   const animated=wet||fog||cover>.1&&wind>1;
+   const animated=wet||(fog||cover>.1)&&Math.abs(drift)>.1;
    return sec=>{
      ctx.drawImage(b,0,0,w,h);
      if(cover>.1||fog||wet){
@@ -109,7 +109,7 @@ const AdriaFX=(()=>{
      if(snow)ctx.fill();else ctx.stroke();return animated&&isNum(code)
    };
  }
- const drawSky=watch(hero,sky,atmosphere,()=>hero.getAnimations({subtree:true}).forEach(a=>a.cancel()));
+ const drawSky=watch(hero,sky,atmosphere,()=>{for(const finish of counts.values())finish()});
  const drawSea=watch(sea,sea.querySelector("canvas"),(ctx,w,h)=>{
    const m=marine?.current,period=m?.wave_period,amount=m?.wave_height;
    const hue=isNum(m?.sea_surface_temperature)?clamp(218-m.sea_surface_temperature*1.6,168,218):195;
@@ -128,7 +128,7 @@ const AdriaFX=(()=>{
    };
  });
  const needle=$("wind-needle"),rose=$("vetrovi");let heading=0;
- const numbers=new Map();
+ const numbers=new Map(),counts=new Map();
  function update(){
    drawSky();const c=forecast?.current;if(!c)return;
    if(isNum(c.wind_direction_10m)){
@@ -140,24 +140,27 @@ const AdriaFX=(()=>{
      const el=$(id),prev=numbers.get(id);numbers.set(id,val);
      if(!el||!isNum(val)||!isNum(prev)||Math.round(prev)===Math.round(val)||!enabled()||!views.get(hero).visible)continue;
      // Keep the accessible value correct and the text width fixed.
-     el.querySelector(".fx-number")?.remove();
+     counts.get(el)?.();
      const overlay=document.createElement("span");overlay.className="fx-number";overlay.setAttribute("aria-hidden","true");el.append(overlay);
      const start=performance.now();
-     const finish=()=>{overlay.remove();el.classList.remove("counting")};
+     let frame;
+     const finish=()=>{cancelAnimationFrame(frame);counts.delete(el);overlay.remove();el.classList.remove("counting")};counts.set(el,finish);
      el.classList.add("counting");
      function count(now){
        const k=clamp((now-start)/380,0,1);
        if(k>=1||!overlay.isConnected||!enabled()||!views.get(hero).visible){finish();return}
-       overlay.textContent=number(prev+(val-prev)*(1-(1-k)**3));requestAnimationFrame(count)
+       overlay.textContent=number(prev+(val-prev)*(1-(1-k)**3));frame=requestAnimationFrame(count)
      }
      count(start)
    }
  }
  new IntersectionObserver(([e])=>rose.classList.toggle("fx-live",e.isIntersecting)).observe(rose);
+ const reveals=new WeakMap();
  const reveal=new IntersectionObserver(es=>es.forEach(e=>{
-   if(!e.isIntersecting)return;
-   reveal.unobserve(e.target);
-   if(enabled()&&e.boundingClientRect.top>0)e.target.animate?.([{opacity:.7,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"});
+   if(!e.isIntersecting){reveals.get(e.target)?.cancel();return}
+   if(reveals.has(e.target))return;
+   reveals.set(e.target,null);
+   if(enabled()&&e.boundingClientRect.top>0)reveals.set(e.target,e.target.animate?.([{opacity:.7,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"}));
  }));
  document.querySelectorAll(".layout .panel,.coast-guide .panel").forEach(el=>reveal.observe(el));
  const stopHidden=()=>{document.documentElement.classList.toggle("fx-paused",document.hidden);if(!enabled())document.getAnimations().filter(a=>a instanceof Animation&&a.constructor.name==="Animation").forEach(a=>a.cancel())};

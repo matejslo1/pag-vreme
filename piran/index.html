@@ -33,16 +33,16 @@
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../style.css?v=5.1">
-  <link rel="stylesheet" href="../upgrade.css?v=5.1">
+  <link rel="stylesheet" href="../style.css?v=5.3">
+  <link rel="stylesheet" href="../upgrade.css?v=5.3">
   <script defer src="../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../adria.css?v=5.1">
-  <script defer src="../i18n.js?v=5.1"></script>
-  <script defer src="../places.js?v=5.1"></script>
-  <script defer src="../app.js?v=5.1"></script>
-  <script defer src="../weather-fx.js?v=5.1"></script>
-  <script defer src="../upgrade.js?v=5.1"></script>
-  <script defer src="../adria.js?v=5.1"></script>
+  <link rel="stylesheet" href="../adria.css?v=5.3">
+  <script defer src="../i18n.js?v=5.3"></script>
+  <script defer src="../places.js?v=5.3"></script>
+  <script defer src="../app.js?v=5.3"></script>
+  <script defer src="../weather-fx.js?v=5.3"></script>
+  <script defer src="../upgrade.js?v=5.3"></script>
+  <script defer src="../adria.js?v=5.3"></script>
 </head>
 <body>
   <header class="topbar">
@@ -63,11 +63,10 @@
     <div class="region-strip"><div id="favorites" class="favorites" aria-label="Priljubljeni kraji"></div></div>
     <p id="place-feedback" class="caption" role="status"></p>
     <div id="status" role="status" class="data-status">Pridobivam aktualne podatke<span class="loading-dots">…</span></div>
-    <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Močan veter</strong><span id="wind-alert-detail"></span><small>Modelna ocena za naslednjih 24 ur, ni uradno opozorilo. Preveri <span id="wind-alert-links"></span>.</small></div></aside>
     <section class="hero" aria-labelledby="current-title">
       <div class="weather-scene" aria-hidden="true"><canvas></canvas></div>
       <div class="hero-main">
-        <p class="eyebrow" id="current-title">TRENUTNE RAZMERE</p>
+        <div class="hero-top"><p class="eyebrow" id="current-title">TRENUTNE RAZMERE</p><a id="wind-jump" href="#wind-alert" hidden><span aria-hidden="true">⚠</span> <b></b> ↓</a></div>
         <div class="hero-temperature"><span id="current-temp">—</span><span class="degree">°C</span><span id="current-icon" class="weather-icon-large" aria-hidden="true">☁</span></div>
         <div class="condition" id="current-condition">Pridobivam napoved</div>
         <div class="hero-detail">Občutek <b id="current-feels">—</b> <span>·</span> <span id="current-minmax">—</span></div>
@@ -80,6 +79,7 @@
         <div class="hero-metric"><span class="hm-label">Zračni tlak</span><div class="hm-value"><span id="current-pressure">—</span> <span>hPa</span></div><span class="hm-detail">Na morski gladini</span></div>
       </div>
     </section>
+    <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Močan veter</strong><span id="wind-alert-detail"></span><small>Modelna ocena za naslednjih 24 ur, ni uradno opozorilo. Preveri <span id="wind-alert-links"></span>.</small></div></aside>
     <div class="subbar">
       <div class="today-detail"><span>☀ Vzhod <strong id="sunrise">—</strong></span><span>◐ Zahod <strong id="sunset">—</strong></span><span>☂ Danes <strong id="today-rain">—</strong></span><span>☀ Sonce <strong id="today-sun">—</strong></span></div>
       <div class="unit-selector" role="group" aria-label="Enota hitrosti vetra"><button type="button" data-unit="kmh" aria-pressed="true">km/h</button><button type="button" data-unit="kn" aria-pressed="false">kn</button></div>

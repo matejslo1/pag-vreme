@@ -104,7 +104,7 @@ function selectLocation(id){
 }
 function applyLocation(id){place=id;const p=places[id],u=new URL(location.href);u.searchParams.set("lokacija",id);["lat","lon","ime","drzava"].forEach(k=>u.searchParams.delete(k));if(p.custom){u.searchParams.set("lat",p.lat);u.searchParams.set("lon",p.lon);u.searchParams.set("ime",p.name);u.searchParams.set("drzava",p.country)}history.replaceState(null,"",u);window.dispatchEvent(new Event("adria:url"));load(false,true)}
 function blank(){
- forecast=null;if($("wind-alert"))$("wind-alert").hidden=true;marine=null;modelResults=[];selectedDay=null;plotted=[];
+ forecast=null;$("wind-alert").hidden=$("wind-jump").hidden=true;marine=null;modelResults=[];selectedDay=null;plotted=[];
  ["current-temp","current-feels","current-minmax","current-time","current-wind","current-gust","current-humidity","current-pressure","current-direction","wind-indicator","sunrise","sunset","today-rain","today-sun","sea-temp","sea-height","sea-period","sea-direction","wind-name","wind-degrees","wind-desc"].forEach(x=>setText(x,"—"));
  setText("current-condition",t("Pridobivam napoved"));setText("current-icon","☁");
  $("forecast-body").innerHTML='<tr><td colspan="7">'+t("Nalagam vremenske podatke …")+'</td></tr>';
@@ -132,7 +132,7 @@ const windAlertLevels=[{gust:90,mean:62,cls:"severe",title:t("Zelo močan veter"
 function windAlertLinks(p){const ma=c=>'<a href="https://meteoalarm.org/en/live/region/'+c+'" target="_blank" rel="noopener">Meteoalarm</a>';
 const arso='<a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">'+t("ARSO opozorila")+'</a>',dhmz='<a href="https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja" target="_blank" rel="noopener">'+t("DHMZ upozorenja")+'</a>';
 return p?.country==="SI"?t("{0} in {1}",arso,ma("SI")):p?.country==="HR"?t("{0} in {1}",dhmz,ma("HR")):t("{0}, {1} ali {2}",arso,dhmz,ma("HR"))}
-function renderWindAlert(){const box=$("wind-alert");if(!box)return;const h=forecast?.hourly,now=forecast?.current?.time;
+function renderWindAlert(){const box=$("wind-alert");if(!box)return;const jump=$("wind-jump");jump.hidden=true;const h=forecast?.hourly,now=forecast?.current?.time;
 if(!h?.time||!now){box.hidden=true;return}
 const start=Math.max(0,h.time.findIndex(t=>t.slice(0,13)>=now.slice(0,13)));let peak=null,maxMean=null;
 for(let i=start;i<Math.min(h.time.length,start+24);i++){const g=h.wind_gusts_10m?.[i],m=h.wind_speed_10m?.[i];if(isNum(g)&&(!peak||g>peak.g))peak={g,i};if(isNum(m)&&(maxMean===null||m>maxMean))maxMean=m}
@@ -141,7 +141,7 @@ if(!level){box.hidden=true;return}
 const [dir,name]=direction(h.wind_direction_10m?.[peak.i]),ht=h.time[peak.i],day=ht.slice(0,10)===now.slice(0,10)?t("danes"):dateFormat(ht);
 box.className="wind-alert "+level.cls;setText("wind-alert-title",t(level.title));
 setText("wind-alert-detail",t("Sunki do {0}, najmočneje {1} ob {2} ({3}).",wind(peak.g)+" "+unitLabel(),day,time(ht),dir+" · "+name)+(isNum(maxMean)?" "+t("Povprečni veter do {0}.",wind(maxMean)+" "+unitLabel()):""));
-$("wind-alert-links").innerHTML=windAlertLinks(places[place]);box.hidden=false}
+$("wind-alert-links").innerHTML=windAlertLinks(places[place]);jump.querySelector("b").textContent=t(level.title);jump.hidden=box.hidden=false}
 function renderForecast(){if(!forecast)return;const c=forecast.current||{},d=forecast.daily||{};
  const [icon,condition]=wx(c.weather_code,c.is_day!==0);
  setText("current-temp",number(c.temperature_2m));setText("current-icon",icon);setText("current-condition",condition);setText("current-feels",value(c.apparent_temperature," °C"));
