@@ -8,6 +8,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
   </url>
   <url>
@@ -18,6 +19,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
   </url>
   <url>
@@ -28,6 +30,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
   </url>
   <url>
@@ -38,6 +41,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
   </url>
   <url>
@@ -48,6 +52,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
   </url>
   <url>
@@ -58,6 +63,18 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
+  </url>
+  <url>
+    <loc>https://matejslo1.github.io/pag-vreme/en/</loc>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://matejslo1.github.io/pag-vreme/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://matejslo1.github.io/pag-vreme/hr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://matejslo1.github.io/pag-vreme/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/"/>
   </url>
 </urlset>

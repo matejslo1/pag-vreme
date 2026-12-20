@@ -9,8 +9,8 @@ import { LANGS, rows } from "./translations.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "https://matejslo1.github.io/pag-vreme/";
-const NAMES = { sl: "Slovenščina", hr: "Hrvatski", de: "Deutsch", it: "Italiano", sv: "Svenska", hu: "Magyar" };
-const OG_LOCALE = { sl: "sl_SI", hr: "hr_HR", de: "de_DE", it: "it_IT", sv: "sv_SE", hu: "hu_HU" };
+const NAMES = { sl: "Slovenščina", hr: "Hrvatski", de: "Deutsch", it: "Italiano", sv: "Svenska", hu: "Magyar", en: "English" };
+const OG_LOCALE = { sl: "sl_SI", hr: "hr_HR", de: "de_DE", it: "it_IT", sv: "sv_SE", hu: "hu_HU", en: "en_GB" };
 const CHECK = process.argv.includes("--check");
 
 const problems = [];
@@ -41,7 +41,7 @@ const decode = s => s.replace(/&nbsp;/g, "\u00a0").replace(/&lt;/g, "<").replace
 const encText = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const encAttr = s => encText(s).replace(/"/g, "&quot;");
 // Besedila, ki ostanejo enaka v vseh jezikih (imena, kratice, števila)
-const KEEP = /^(?:[\d\s.,:·–—%°+/-]*|adria|vreme|SL|HR|DE|IT|SV|HU|km\/h|m\/s|kn|Bft|hPa|mm|cm|m|s|h|UV|EU|AQI|ECMWF|GFS|ICON|ARSO|DHMZ|HAK|HAK\.hr|Open-Meteo|RainViewer|OpenStreetMap|Leaflet|NASA GIBS.*|Jadrolinija|Radar|Model|ECMWF · GFS · ICON|Tramontana|Levant|Jugo|Maestral|Oštro|Pulenat|Bled|Dubrovnik|Mandre|Pag|Adria Vreme|Slovenščina|Hrvatski|Deutsch|Italiano|Svenska|Magyar|[☀◐☂⌖▶Ⅱ↻★☆🌐✕×›‹←→↑↓↗↝]|Jezik · Language|—|–|·)$/u;
+const KEEP = /^(?:[\d\s.,:·–—%°+/-]*|adria|vreme|SL|HR|DE|IT|SV|HU|EN|km\/h|m\/s|kn|Bft|hPa|mm|cm|m|s|h|UV|EU|AQI|ECMWF|GFS|ICON|ARSO|DHMZ|HAK|HAK\.hr|Open-Meteo|RainViewer|OpenStreetMap|Leaflet|NASA GIBS.*|Jadrolinija|Radar|Model|ECMWF · GFS · ICON|Tramontana|Levant|Jugo|Maestral|Oštro|Pulenat|Bled|Dubrovnik|Mandre|Pag|Adria Vreme|Slovenščina|Hrvatski|Deutsch|Italiano|Svenska|Magyar|English|[☀◐☂⌖▶Ⅱ↻★☆🌐✕×›‹←→↑↓↗↝]|Jezik · Language|—|–|·)$/u;
 
 function translate(lang, html) {
   const d = dict[lang];

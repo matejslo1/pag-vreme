@@ -24,28 +24,29 @@
   <link rel="alternate" hreflang="it" href="https://matejslo1.github.io/pag-vreme/it/">
   <link rel="alternate" hreflang="sv" href="https://matejslo1.github.io/pag-vreme/sv/">
   <link rel="alternate" hreflang="hu" href="https://matejslo1.github.io/pag-vreme/hu/">
+  <link rel="alternate" hreflang="en" href="https://matejslo1.github.io/pag-vreme/en/">
   <link rel="alternate" hreflang="x-default" href="https://matejslo1.github.io/pag-vreme/">
-  <script id="lang-redirect">(()=>{try{const m={hr:"hr",bs:"hr",sr:"hr",de:"de",it:"it",sv:"sv",nb:"sv",no:"sv",nn:"sv",da:"sv",hu:"hu"},go=l=>location.replace(l+"/"+location.search+location.hash),s=localStorage.getItem("adria-lang");if(s){if(s!=="sl"&&m[s]===s)go(s);return}for(const l of navigator.languages||[navigator.language]){const c=String(l||"").slice(0,2).toLowerCase();if(c==="sl")return;if(m[c]){go(m[c]);return}}}catch{}})()</script>
+  <script id="lang-redirect">(()=>{try{const m={hr:"hr",bs:"hr",sr:"hr",de:"de",it:"it",sv:"sv",nb:"sv",no:"sv",nn:"sv",da:"sv",hu:"hu",en:"en"},go=l=>location.replace(l+"/"+location.search+location.hash),s=localStorage.getItem("adria-lang");if(s){if(s!=="sl"&&m[s]===s)go(s);return}const ls=(navigator.languages||[navigator.language]).map(l=>String(l||"").slice(0,2).toLowerCase());if(!ls.length||ls.includes("sl"))return;const f=ls.find(c=>m[c]);go(f?m[f]:"en")}catch{}})()</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=3.7">
-  <link rel="stylesheet" href="upgrade.css?v=3.7">
+  <link rel="stylesheet" href="style.css?v=3.8">
+  <link rel="stylesheet" href="upgrade.css?v=3.8">
   <script defer src="vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="adria.css?v=3.7">
-  <script defer src="i18n.js?v=3.7"></script>
-  <script defer src="places.js?v=3.7"></script>
-  <script defer src="app.js?v=3.7"></script>
-  <script defer src="upgrade.js?v=3.7"></script>
-  <script defer src="adria.js?v=3.7"></script>
+  <link rel="stylesheet" href="adria.css?v=3.8">
+  <script defer src="i18n.js?v=3.8"></script>
+  <script defer src="places.js?v=3.8"></script>
+  <script defer src="app.js?v=3.8"></script>
+  <script defer src="upgrade.js?v=3.8"></script>
+  <script defer src="adria.js?v=3.8"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topinner">
       <a class="brand" href="./" aria-label="Adria Vreme, domov"><span class="brand-mark" aria-hidden="true">☀</span><span>adria<span class="brand-vreme">vreme</span><small>SLOVENIJA · HRVAŠKA · JADRAN</small></span></a>
       <nav aria-label="Razdelki portala"><a href="#zemljevid">Zemljevid</a><a href="#napoved">Napoved</a><a href="#vetrovi">Veter</a><a href="#navtika">Navtika</a><a href="#primerjava">Primerjaj</a><a href="#morje" class="nav-mobile">Morje</a><a href="#promet" class="nav-mobile">Promet</a></nav>
-      <div class="top-actions"><details class="lang-menu" id="lang-menu"><summary aria-label="Jezik · Language"><span aria-hidden="true">🌐</span> <span class="lang-code">SL</span></summary><ul><li><a href="./" hreflang="sl" lang="sl" aria-current="true"><b>SL</b> Slovenščina</a></li><li><a href="hr/" hreflang="hr" lang="hr"><b>HR</b> Hrvatski</a></li><li><a href="de/" hreflang="de" lang="de"><b>DE</b> Deutsch</a></li><li><a href="it/" hreflang="it" lang="it"><b>IT</b> Italiano</a></li><li><a href="sv/" hreflang="sv" lang="sv"><b>SV</b> Svenska</a></li><li><a href="hu/" hreflang="hu" lang="hu"><b>HU</b> Magyar</a></li></ul></details><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Preklopi temni način" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span></button><button id="refresh" class="refresh" type="button" aria-label="Osveži podatke"><span aria-hidden="true">↻</span> <span class="refresh-label">Osveži</span></button></div>
+      <div class="top-actions"><details class="lang-menu" id="lang-menu"><summary aria-label="Jezik · Language"><span aria-hidden="true">🌐</span> <span class="lang-code">SL</span></summary><ul><li><a href="./" hreflang="sl" lang="sl" aria-current="true"><b>SL</b> Slovenščina</a></li><li><a href="hr/" hreflang="hr" lang="hr"><b>HR</b> Hrvatski</a></li><li><a href="de/" hreflang="de" lang="de"><b>DE</b> Deutsch</a></li><li><a href="it/" hreflang="it" lang="it"><b>IT</b> Italiano</a></li><li><a href="sv/" hreflang="sv" lang="sv"><b>SV</b> Svenska</a></li><li><a href="hu/" hreflang="hu" lang="hu"><b>HU</b> Magyar</a></li><li><a href="en/" hreflang="en" lang="en"><b>EN</b> English</a></li></ul></details><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Preklopi temni način" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span></button><button id="refresh" class="refresh" type="button" aria-label="Osveži podatke"><span aria-hidden="true">↻</span> <span class="refresh-label">Osveži</span></button></div>
     </div>
   </header>
   <main class="wrap">

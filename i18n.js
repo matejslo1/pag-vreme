@@ -2,7 +2,7 @@
 // Prevodi: slovenščina je izvorni jezik (ključi). Druge jezikovne strani (hr/, de/, it/, sv/, hu/)
 // pred to datoteko naložijo lang/<jezik>.js, ki nastavi window.I18N_DICT.
 // Ključ ima lahko kontekst "kontekst|besedilo"; brez prevoda se prikaže del za "|".
-const LANGS={sl:"sl-SI",hr:"hr-HR",de:"de-DE",it:"it-IT",sv:"sv-SE",hu:"hu-HU"};
+const LANGS={sl:"sl-SI",hr:"hr-HR",de:"de-DE",it:"it-IT",sv:"sv-SE",hu:"hu-HU",en:"en-GB"};
 const LANG=LANGS[document.documentElement.lang]?document.documentElement.lang:"sl";
 const LOCALE=LANGS[LANG];
 const APP_ROOT=document.documentElement.dataset.root||"./";
