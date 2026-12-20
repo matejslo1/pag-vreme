@@ -30,16 +30,17 @@
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../style.css?v=4.0">
-  <link rel="stylesheet" href="../upgrade.css?v=4.0">
+  <link rel="stylesheet" href="../style.css?v=5.0">
+  <link rel="stylesheet" href="../upgrade.css?v=5.0">
   <script defer src="../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../adria.css?v=4.0">
-  <script defer src="../lang/hu.js?v=4.0"></script>
-  <script defer src="../i18n.js?v=4.0"></script>
-  <script defer src="../places.js?v=4.0"></script>
-  <script defer src="../app.js?v=4.0"></script>
-  <script defer src="../upgrade.js?v=4.0"></script>
-  <script defer src="../adria.js?v=4.0"></script>
+  <link rel="stylesheet" href="../adria.css?v=5.0">
+  <script defer src="../lang/hu.js?v=5.0"></script>
+  <script defer src="../i18n.js?v=5.0"></script>
+  <script defer src="../places.js?v=5.0"></script>
+  <script defer src="../app.js?v=5.0"></script>
+  <script defer src="../weather-fx.js?v=5.0"></script>
+  <script defer src="../upgrade.js?v=5.0"></script>
+  <script defer src="../adria.js?v=5.0"></script>
 </head>
 <body>
   <header class="topbar">
@@ -62,7 +63,7 @@
     <div id="status" role="status" class="data-status">Friss adatok betöltése<span class="loading-dots">…</span></div>
     <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Erős szél</strong><span id="wind-alert-detail"></span><small>Modellbecslés a következő 24 órára, nem hivatalos figyelmeztetés. Nézd meg: <span id="wind-alert-links"></span>.</small></div></aside>
     <section class="hero" aria-labelledby="current-title">
-      <div class="weather-scene" aria-hidden="true"><div class="scene-orb"></div><div class="scene-cloud c1"></div><div class="scene-cloud c2"></div><div class="scene-rain"></div></div>
+      <div class="weather-scene" aria-hidden="true"><canvas></canvas></div>
       <div class="hero-main">
         <p class="eyebrow" id="current-title">JELENLEGI VISZONYOK</p>
         <div class="hero-temperature"><span id="current-temp">—</span><span class="degree">°C</span><span id="current-icon" class="weather-icon-large" aria-hidden="true">☁</span></div>
@@ -137,7 +138,7 @@
       <aside class="side-column">
         <section class="panel sea-panel" id="morje">
           <div class="panel-head"><div><h2>Tenger</h2><p id="sea-location">A tenger Mandrénál</p></div><span class="sea-symbol" aria-hidden="true">≋</span></div>
-          <div class="sea-current"><div class="sea-primary"><span>Vízhőmérséklet</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Hullámok</span><strong id="sea-height">—</strong></div></div>
+          <div class="sea-current"><canvas aria-hidden="true"></canvas><div class="sea-primary"><span>Vízhőmérséklet</span><strong id="sea-temp">—</strong></div><div class="sea-wave"><span>Hullámok</span><strong id="sea-height">—</strong></div></div>
           <div class="sea-beaufort"><span>Beaufort-skála · szél</span><strong id="beaufort-now">—</strong><div class="beaufort-bar"><span id="beaufort-fill"></span></div></div><div class="sea-details"><div><span>Periódus</span><b id="sea-period">—</b></div><div><span>Hullámirány</span><b id="sea-direction">—</b></div></div>
           <h3>Hullámok a következő napokban</h3><div id="sea-forecast" class="sea-forecast"><p class="caption">Tengeri előrejelzés betöltése …</p></div>
           <p class="caption" id="sea-note">Modell-előrejelzés egy közeli tengeri rácspontra. Nem mutatja a mandrei kikötő pontos viszonyait.</p>

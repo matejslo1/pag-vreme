@@ -16,7 +16,7 @@ let unit="kmh", place="mandre", selectedDay=null, metric="temp", windowHours=24,
 const stored=(k)=>{try{return localStorage.getItem(k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const initial=new URLSearchParams(location.search).get("lokacija")||stored("pag-place");
-if(places[initial])place=initial;
+if(Object.hasOwn(places,initial))place=initial;
 if(stored("pag-unit")==="kn")unit="kn";
 function isNum(v){return typeof v==="number"&&Number.isFinite(v)}
 function number(v,digits=0){return isNum(v)?new Intl.NumberFormat(LOCALE,{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v):"—"}
@@ -85,11 +85,18 @@ function populateLocation(){
  select.value=place;
 }
 function changePlace(){const p=places[place];populateLocation();setText("location-title",p.name);setText("crumb-place",p.name);setText("crumb-country",countryName(p));setText("crumb-region",t(p.region));setText("sea-location",p.seaReference?t("Morska referenca · {0}",p.seaReference):t("Morska točka ob kraju {0}",p.name));$("morje").hidden=!p.sea;document.title=p.name+" · Adria Vreme";save("pag-place",place)}
-function selectLocation(id){if(!places[id])return;place=id;const p=places[id],u=new URL(location.href);u.searchParams.set("lokacija",id);["lat","lon","ime","drzava"].forEach(k=>u.searchParams.delete(k));if(p.custom){u.searchParams.set("lat",p.lat);u.searchParams.set("lon",p.lon);u.searchParams.set("ime",p.name);u.searchParams.set("drzava",p.country)}history.replaceState(null,"",u);window.dispatchEvent(new Event("adria:url"));load(false,true)}
+function selectLocation(id){
+ if(!Object.hasOwn(places,id))return;
+ if(document.startViewTransition&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+   document.startViewTransition(()=>{applyLocation(id)});return
+ }
+ applyLocation(id)
+}
+function applyLocation(id){place=id;const p=places[id],u=new URL(location.href);u.searchParams.set("lokacija",id);["lat","lon","ime","drzava"].forEach(k=>u.searchParams.delete(k));if(p.custom){u.searchParams.set("lat",p.lat);u.searchParams.set("lon",p.lon);u.searchParams.set("ime",p.name);u.searchParams.set("drzava",p.country)}history.replaceState(null,"",u);window.dispatchEvent(new Event("adria:url"));load(false,true)}
 function blank(){
  forecast=null;if($("wind-alert"))$("wind-alert").hidden=true;marine=null;modelResults=[];selectedDay=null;plotted=[];
  ["current-temp","current-feels","current-minmax","current-time","current-wind","current-gust","current-humidity","current-pressure","current-direction","wind-indicator","sunrise","sunset","today-rain","today-sun","sea-temp","sea-height","sea-period","sea-direction","wind-name","wind-degrees","wind-desc"].forEach(x=>setText(x,"—"));
- setText("current-condition",t("Pridobivam napoved"));setText("current-icon","☁");$("wind-needle").style.transform="rotate(0deg)";
+ setText("current-condition",t("Pridobivam napoved"));setText("current-icon","☁");
  $("forecast-body").innerHTML='<tr><td colspan="7">'+t("Nalagam vremenske podatke …")+'</td></tr>';
  $("model-body").innerHTML='<tr><td colspan="4">'+t("Nalagam modelne napovedi …")+'</td></tr>';
  $("sea-forecast").innerHTML='<p class="caption">'+t("Nalagam napoved morja …")+'</p>';
@@ -133,7 +140,7 @@ function renderForecast(){if(!forecast)return;const c=forecast.current||{},d=for
  const [dir,name]=direction(c.wind_direction_10m);setText("current-direction",dir+" · "+name);
  setText("wind-indicator",!isNum(c.wind_gusts_10m)?"—":c.wind_gusts_10m>=60?t("Močni sunki"):c.wind_gusts_10m>=35?t("Sunkovit veter"):t("Modelna ocena"));
  setText("sunrise",time(d.sunrise?.[0]));setText("sunset",time(d.sunset?.[0]));setText("today-rain",value(d.precipitation_sum?.[0]," mm",1));setText("today-sun",value(isNum(d.sunshine_duration?.[0])?d.sunshine_duration[0]/3600:null," h",1));
- setText("wind-name",name);setText("wind-degrees",dir+" · "+value(c.wind_direction_10m,"°"));setText("wind-desc",wind(c.wind_speed_10m)+" "+unitLabel());$("wind-needle").style.transform="rotate("+(isNum(c.wind_direction_10m)?c.wind_direction_10m:0)+"deg)";
+ setText("wind-name",name);setText("wind-degrees",dir+" · "+value(c.wind_direction_10m,"°"));setText("wind-desc",wind(c.wind_speed_10m)+" "+unitLabel());
  renderWindAlert();renderDays();renderHourly();renderModels();pagEvent("forecast");
 }
 function renderDays(){const d=forecast?.daily;if(!d?.time)return;
@@ -211,4 +218,10 @@ document.querySelectorAll("[data-metric]").forEach(b=>b.addEventListener("click"
 document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>{windowHours=Number(b.dataset.window);document.querySelectorAll("[data-window]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.window===String(windowHours))));renderHourly()}));
 const canvas=$("chart"),tip=$("chart-tip");canvas.addEventListener("pointermove",e=>{if(!chartLayout)return;const {rows,spec,left,pw,w}=chartLayout;const box=canvas.getBoundingClientRect();const i=Math.max(0,Math.min(rows.length-1,Math.round((e.clientX-box.left-left)/pw*(rows.length-1))));tip.textContent=dateFormat(rows[i].time)+" "+time(rows[i].time)+" · "+spec.series.map(s=>s.name+" "+value(s.vals[i]," "+spec.label,spec.label==="mm"?1:0)).join(" · ");tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,e.clientX-box.left+12))+"px"});canvas.addEventListener("pointerleave",()=>{tip.hidden=true});new ResizeObserver(drawChart).observe(canvas);
 document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unit===unit)));document.querySelectorAll(".wind-unit").forEach(x=>x.textContent=unitLabel());
-populateLocation();load(false,true);setInterval(()=>{if(!document.hidden)load(false)},15*60*1000);
+populateLocation();load(false,true);let refreshTimer;
+function scheduleForecast(){
+ clearTimeout(refreshTimer);
+ if(!document.hidden)refreshTimer=setTimeout(()=>{load(false);scheduleForecast()},900000);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false);scheduleForecast()});
+scheduleForecast();

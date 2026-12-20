@@ -1,7 +1,7 @@
 "use strict";
-const V="4.0";
+const V="5.0";
 const CACHE="adria-shell-v"+V;
-const SHELL=["./","./index.html","./i18n.js?v="+V,"./style.css?v="+V,"./upgrade.css?v="+V,"./adria.css?v="+V,"./places.js?v="+V,"./app.js?v="+V,"./upgrade.js?v="+V,"./adria.js?v="+V,"./vendor/leaflet/leaflet.css","./vendor/leaflet/leaflet.js","./favicon.ico","./icons/icon-192.png","./icons/icon-512.png","./manifest.webmanifest","./vendor/fonts/bricolage-grotesque-latin-600.woff2","./vendor/fonts/bricolage-grotesque-latin-700.woff2","./vendor/fonts/bricolage-grotesque-latin-ext-600.woff2","./vendor/fonts/bricolage-grotesque-latin-ext-700.woff2"];
+const SHELL=["./","./index.html","./i18n.js?v="+V,"./style.css?v="+V,"./upgrade.css?v="+V,"./adria.css?v="+V,"./places.js?v="+V,"./app.js?v="+V,"./weather-fx.js?v="+V,"./upgrade.js?v="+V,"./adria.js?v="+V,"./vendor/leaflet/leaflet.css","./vendor/leaflet/leaflet.js","./favicon.ico","./icons/icon-192.png","./icons/icon-512.png","./manifest.webmanifest","./vendor/fonts/bricolage-grotesque-latin-600.woff2","./vendor/fonts/bricolage-grotesque-latin-700.woff2","./vendor/fonts/bricolage-grotesque-latin-ext-600.woff2","./vendor/fonts/bricolage-grotesque-latin-ext-700.woff2"];
 const LANGS=["hr","de","it","sv","hu","en"];
 const scoped=p=>new URL(p,self.registration.scope).href;
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));

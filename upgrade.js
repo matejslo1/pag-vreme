@@ -60,7 +60,7 @@
     if(layer==="cloud")return "hsl(220 13% "+(95-(c?.cloud_cover||0)*.55)+"%)";
     return arrowColor(c?.wind_speed_10m);
   }
-  function fitScope(){if(map&&placesList.length)map.fitBounds(L.latLngBounds(placesList.map(k=>[places[k].lat,places[k].lon])),{padding:[35,35],maxZoom:scope==="pag"?11:9})}
+  function fitScope(){if(map&&placesList.length)map.fitBounds(L.latLngBounds(placesList.map(k=>[places[k].lat,places[k].lon])),{padding:[35,35],animate:false,maxZoom:scope==="pag"?11:9})}
   function activateScope(next,force=false){if(!scopeIds[next])return;scope=next;placesList=scopePoints();mapStamp=null;mapValues={};mapGeneration++;mapKey=placesList.join(",");document.querySelectorAll("[data-scope]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scope===scope)));setText("map-title",t("Vremenski zemljevid · {0}",scopeNames[scope]));renderMap();fitScope();loadMap(force)}
   function ensureScope(){
     const next=scopeFor(places[place]);if(next!==scope&&!placesList.includes(place)){activateScope(next);return}
@@ -93,21 +93,21 @@
       const c=mapAt(key), p=places[key],v=mapValue(c), w=wx(c?.weather_code,c?.is_day!==0);
       return '<button type="button" class="map-place'+(key===place?' active':'')+'" data-map-place="'+key+'" aria-pressed="'+(key===place)+'"><span class="map-place-name"><span class="map-wx" aria-hidden="true">'+(layer==="wind"?v.icon:w[0])+'</span>'+esc(p.name)+'</span><span class="map-place-value">'+v.v+'<small>'+v.sub+'</small></span></button>';
     }).join("");
-    drawMapMarkers();
+    drawMapMarkers();scale.hidden=layer!=="temp";redrawWind();
     setText("map-status",mapStamp?t(mapStale?"Shranjeni podatki · {0}":"Modelne razmere · {0}",nowLabel(mapStamp)):t("Podatki za posamezne kraje se nalagajo …"));
   }
   function initializeMap(){
     if(typeof L==="undefined"){ui("map-unavailable").hidden=false;return}
     try{
-      map=L.map("weather-map",{scrollWheelZoom:false,zoomControl:true,attributionControl:true,minZoom:6,maxZoom:16,preferCanvas:true});
+      map=L.map("weather-map",{zoomAnimation:!reduceMotion.matches,fadeAnimation:!reduceMotion.matches,markerZoomAnimation:!reduceMotion.matches,scrollWheelZoom:false,zoomControl:true,attributionControl:true,minZoom:6,maxZoom:16,preferCanvas:true});
       const tileConfig={url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",options:{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',className:"base-map-tiles",updateWhenIdle:true}};
       let loaded=false;
       baseLayer=L.tileLayer(tileConfig.url,tileConfig.options).on("tileload",()=>{loaded=true;ui("map-unavailable").hidden=true}).on("tileerror",()=>{if(!loaded)ui("map-unavailable").hidden=false}).addTo(map);
       const points=placesList.map(key=>[places[key].lat,places[key].lon]);
-      map.fitBounds(L.latLngBounds(points),{padding:[35,35],maxZoom:11});
+      map.fitBounds(L.latLngBounds(points),{padding:[35,35],animate:false,maxZoom:11});
       map.on("click",e=>{if(!pickPoint)return;const id=registerPoint({name:t("Točka")+" "+e.latlng.lat.toFixed(3)+", "+e.latlng.lng.toFixed(3),lat:e.latlng.lat,lon:e.latlng.lng});pickPoint=false;ui("pick-point").setAttribute("aria-pressed","false");if(id)selectLocation(id);else setText("map-status",t("Izberi točko na območju Slovenije ali Hrvaške."))});
       map.attributionControl.setPrefix("Leaflet");
-      const compact=()=>ui("weather-map").classList.toggle("compact-map",map.getZoom()<=8);map.on("zoomend",compact);compact();
+      const compact=()=>ui("weather-map").classList.toggle("compact-map",map.getZoom()<=8);map.on("zoomend",compact);map.on("moveend resize",redrawWind);compact();
       drawMapMarkers();
       new ResizeObserver(()=>map?.invalidateSize({pan:false})).observe(ui("weather-map"));
     }catch(e){ui("map-unavailable").hidden=false;map=null}
@@ -136,22 +136,42 @@
   function setMapStep(v){mapStep=Math.max(0,Math.min(48,Number(v)||0));ui("map-time").value=String(mapStep);renderMap()}
   ui("map-time").addEventListener("input",e=>{stopMapPlay();setMapStep(e.target.value)});
   ui("map-now").addEventListener("click",()=>{stopMapPlay();setMapStep(0)});
-  ui("map-play").addEventListener("click",()=>{if(mapPlay){stopMapPlay();return}ui("map-play").setAttribute("aria-pressed","true");setText("map-play",t("Ⅱ Premor"));mapPlay=setInterval(()=>setMapStep((mapStep+1)%49),850)});
-  // Wind particles: schematic nearest-point interpolation, limited to the sampled region.
-  const windCanvas=document.createElement("canvas");windCanvas.className="wind-overlay";windCanvas.setAttribute("aria-hidden","true");ui("weather-map").parentElement.appendChild(windCanvas);
-  const wc=windCanvas.getContext("2d");let particles=[],lastWind=0;
-  function paintWind(t){
-    requestAnimationFrame(paintWind);if(!map||layer!=="wind"||reduceMotion.matches||document.hidden){if(windCanvas.width)wc.clearRect(0,0,windCanvas.width,windCanvas.height);return}
-    if(t-lastWind<45)return;lastWind=t;const w=windCanvas.clientWidth,h=windCanvas.clientHeight;if(!w||!h)return;if(windCanvas.width!==w||windCanvas.height!==h){windCanvas.width=w;windCanvas.height=h;particles=[]}
-    const coords=placesList.map(k=>{const c=mapAt(k),pt=map.latLngToContainerPoint([places[k].lat,places[k].lon]);return{...pt,s:c?.wind_speed_10m,a:c?.wind_direction_10m}}).filter(p=>isNum(p.s)&&isNum(p.a));
-    if(!coords.length){wc.clearRect(0,0,w,h);return}
-    wc.clearRect(0,0,w,h);while(particles.length<Math.min(135,Math.round(w*h/3100)))particles.push({x:Math.random()*w,y:Math.random()*h,life:Math.random()*30});
-    for(const p of particles){let dx=0,dy=0,weight=0;for(const c of coords){const dist=Math.hypot(p.x-c.x,p.y-c.y);if(dist>Math.min(260,Math.max(110,w*.38)))continue;const q=1/(dist*dist+600),a=(c.a+180)*Math.PI/180;dx+=Math.sin(a)*c.s*q;dy-=Math.cos(a)*c.s*q;weight+=q}
-      if(!weight||p.life--<=0||p.x<0||p.x>w||p.y<0||p.y>h){p.x=Math.random()*w;p.y=Math.random()*h;p.life=15+Math.random()*35;continue}
-      dx=dx/weight*.17;dy=dy/weight*.17;const l=Math.hypot(dx,dy);if(l<.09)continue;wc.strokeStyle="rgba(19,111,149,.57)";wc.lineWidth=1.6;wc.beginPath();wc.moveTo(p.x-dx*2.9,p.y-dy*2.9);wc.lineTo(p.x+dx,p.y+dy);wc.stroke();p.x+=dx;p.y+=dy;
-    }
-  }
-  requestAnimationFrame(paintWind);
+  ui("map-play").addEventListener("click",()=>{if(reduceMotion.matches){setMapStep((mapStep+1)%49);return}if(mapPlay){stopMapPlay();return}ui("map-play").setAttribute("aria-pressed","true");setText("map-play",t("Ⅱ Premor"));mapPlay=setInterval(()=>setMapStep((mapStep+1)%49),850)});
+  // Sample the nearby model vectors once per view or forecast step.
+  const windCanvas=document.createElement("canvas");
+  windCanvas.className="wind-overlay";windCanvas.setAttribute("aria-hidden","true");
+  const region=ui("weather-map").parentElement;region.appendChild(windCanvas);
+  const redrawWind=AdriaFX.watch(region,windCanvas,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    if(!map||layer!=="wind")return ()=>false;
+    const reach=Math.min(260,Math.max(100,w*.38));
+    const pts=placesList.map(k=>{
+      const c=mapAt(k),pt=map.latLngToContainerPoint([places[k].lat,places[k].lon]);
+      const a=(c?.wind_direction_10m+180)*Math.PI/180,s=c?.wind_speed_10m;
+      return {x:pt.x,y:pt.y,u:Math.sin(a)*s,v:-Math.cos(a)*s};
+    }).filter(p=>isNum(p.u)&&isNum(p.v)&&p.x>-reach&&p.y>-reach&&p.x<w+reach&&p.y<h+reach);
+    if(!pts.some(p=>Math.hypot(p.u,p.v)>.4))return ()=>false;
+    const motes=Array.from({length:Math.min(160,Math.ceil(w*h/(AdriaFX.light?6000:2500)))},()=>({x:Math.random()*w,y:Math.random()*h,life:5+Math.random()*32}));
+    let last=0;
+    return time=>{
+      const dt=last?Math.min(2,(time-last)*25):1;last=time;
+      ctx.globalCompositeOperation="destination-out";ctx.fillStyle="rgba(0,0,0,.165)";ctx.fillRect(0,0,w,h);
+      ctx.globalCompositeOperation="source-over";ctx.strokeStyle="rgba(6,103,145,.7)";ctx.lineWidth=1.5;ctx.lineCap="round";ctx.beginPath();
+      for(const p of motes){
+        let u=0,v=0,sum=0;
+        for(const q of pts){const rr=(p.x-q.x)**2+(p.y-q.y)**2;if(rr>reach**2)continue;const a=1/(rr+450);sum+=a;u+=a*q.u;v+=a*q.v}
+        if(!sum||(p.life-=dt)<0||p.x<0||p.x>w||p.y<0||p.y>h){const q=pts[Math.floor(Math.random()*pts.length)];p.x=q.x+(Math.random()-.5)*reach*1.6;p.y=q.y+(Math.random()-.5)*reach*1.6;p.life=25+Math.random()*40;continue}
+        const step=(time===0?.37:dt*.104)/sum;
+        ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+=u*step,p.y+=v*step);
+      }
+      ctx.stroke();return true
+    };
+  },()=>{stopMapPlay();radarStop()});
+  const scale=document.createElement("div");scale.className="thermal-key";
+  scale.innerHTML=[-5,5,15,25,35].map(n=>"<span>"+value(n,"°")+"</span>").join("");
+  region.appendChild(scale);
+  reduceMotion.addEventListener("change",()=>{if(reduceMotion.matches){radarStop();stopMapPlay()}});
+
   ui("map-locations").addEventListener("click",e=>{const b=e.target.closest("[data-map-place]");if(b)choosePlace(b.dataset.mapPlace)});
 
   // RainViewer: only published past radar frames. Free API is max native zoom 7; overscale above it.
@@ -203,7 +223,7 @@
   ui("radar-time").addEventListener("input",e=>{radarStop();showRadarFrame(e.target.value)});
   ui("radar-latest").addEventListener("click",()=>{radarStop();showRadarFrame(radarFrames.length-1)});
   ui("radar-play").addEventListener("click",()=>{
-    if(!radarFrames.length)return;if(radarTimer){radarStop();return}
+    if(!radarFrames.length)return;if(reduceMotion.matches){showRadarFrame((radarIndex+1)%radarFrames.length);return}if(radarTimer){radarStop();return}
     if(radarIndex===radarFrames.length-1)showRadarFrame(0);
     ui("radar-play").setAttribute("aria-pressed","true");setText("radar-play",t("Ⅱ Premor"));
     radarTimer=setInterval(()=>showRadarFrame((radarIndex+1)%radarFrames.length),1800);

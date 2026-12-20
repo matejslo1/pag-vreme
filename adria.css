@@ -34,17 +34,6 @@ html[data-theme=dark] .region-tabs button[aria-pressed=true]{color:#102a36}
 .hero-main,.hero-grid{position:relative;z-index:2}
 .hero .hero-grid{background:#082c3e30;border:1px solid #ffffff24;border-radius:var(--r-lg)}
 .weather-scene{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.scene-orb{position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff6cfae 0%,#f6dda97a 35%,transparent 69%);top:-48px;left:36%;opacity:0}
-.hero[data-scene=clear] .scene-orb{opacity:1;animation:orb-drift 14s ease-in-out infinite alternate}
-.hero[data-night=true]{background:linear-gradient(115deg,#11233f,#15465e 60%,#17576c)!important}
-.hero[data-night=true] .scene-orb{background:radial-gradient(circle,#d5ecffba, #bce2ef50 38%,transparent 67%);opacity:.7}
-.scene-cloud{position:absolute;width:290px;height:80px;border-radius:50%;background:radial-gradient(ellipse,#d4e6ed5e,transparent 70%);filter:blur(8px);opacity:0}
-.scene-cloud.c1{left:10%;top:20px}.scene-cloud.c2{left:42%;top:110px;width:340px}
-.hero[data-scene=cloud] .scene-cloud,.hero[data-scene=rain] .scene-cloud,.hero[data-scene=snow] .scene-cloud{opacity:1;animation:cloud-drift 15s ease-in-out infinite alternate}
-.scene-rain{position:absolute;inset:0;opacity:0;overflow:hidden}
-.hero[data-scene=rain] .scene-rain{background:repeating-linear-gradient(115deg,transparent 0,transparent 30px,#a9d8e625 31px,transparent 33px,transparent 53px);opacity:.8;animation:rain-shift 4s linear infinite}
-.hero[data-scene=snow] .scene-rain{background:radial-gradient(circle,#d5e8ff85 1.5px,transparent 2.5px) 0 0/24px 24px,radial-gradient(circle,#ffffff69 2px,transparent 3px) 14px 14px/37px 37px;opacity:.5;animation:snow-shift 10s linear infinite}
-@keyframes orb-drift{to{transform:translate(24px,9px)}}@keyframes cloud-drift{to{transform:translateX(65px)}}@keyframes rain-shift{to{transform:translate(-28px,20px)}}@keyframes snow-shift{to{background-position:0 48px,14px 88px}}
 .conditions-grid{display:grid;grid-template-columns:1.45fr repeat(4,1fr);gap:10px;margin:12px 0 20px}
 .mini-panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);min-width:0;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}
 .mini-panel strong{font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.04em;color:var(--ink)}
@@ -193,3 +182,34 @@ html[data-theme=dark] .lang-menu ul{box-shadow:0 14px 36px #0008}
 .lang-menu--left ul{left:0;right:auto}
 /* Urne kartice: enako široke čez vso širino; ko jih je več, kot jih gre v vrsto, se pomikajo vodoravno */
 .hourly-scroll .hour-item{flex:1 1 0;min-width:fit-content}
+/* Weather artwork stays behind the reading layer. Even white under the scrim
+   blends to at most #606c77. Text on the scene is opaque white. */
+.hero::before,.hero::after{display:none}
+.weather-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,18,37,.79),rgba(0,18,37,.63) 45%,rgba(0,18,37,.66))}
+.hero :is(.eyebrow,.hero-detail,.hero-timestamp,.hm-detail,.hm-label,.hm-value>span:last-child:not(:first-child)){color:white;opacity:1}
+.hero .hero-grid{background:#03193142;backdrop-filter:none}
+.hero-temperature,.hm-value{font-variant-numeric:tabular-nums}
+.counting{color:transparent!important;position:relative}
+.fx-number{position:absolute;inset:0;color:#fff;text-align:right}
+.sea-current{position:relative;overflow:hidden;padding-bottom:35px}
+.sea-current canvas{position:absolute;inset:0;pointer-events:none}
+.sea-current>div{z-index:1}
+.thermal-key{position:absolute;inset:auto 12px 27px 12px;max-width:275px;display:flex;justify-content:space-between;background:var(--panel);color:var(--ink);border-radius:8px;box-shadow:0 2px 8px #08263836;padding:15px 9px 5px;font-weight:650;font-size:.73rem;pointer-events:none;z-index:4}
+.thermal-key:before{content:"";position:absolute;inset:6px 9px auto;height:6px;border-radius:4px;background:linear-gradient(90deg,hsl(230 80% 47%),hsl(175 80% 47%),hsl(120 80% 47%),hsl(65 80% 47%),hsl(10 80% 47%))}
+#vetrovi:not(.fx-live) .rose-pointer{transition:none}
+.skeleton{animation:none}
+@keyframes breeze{50%{box-shadow:0 0 0 8px #32cae329}}
+@media(prefers-reduced-motion:no-preference){
+ .fx-live.gusting .rose-center{animation:breeze 2.8s ease-in-out infinite}
+ .rose-pointer{transition:transform .75s cubic-bezier(.2,.8,.25,1)}
+ .day-card,.layer-tabs button,.lang-menu a,.map-action,.region-tabs button,.primary-btn{transition:transform .16s ease,background-color .16s ease,border-color .16s ease}
+ .day-card:hover,.layer-tabs button:hover,.map-action:hover,.primary-btn:hover{transform:translateY(-2px)}
+ .lang-menu a:hover{transform:translateX(3px)}
+ button:active{transform:scale(.97)}
+ ::view-transition-group(root){animation-duration:.21s}
+}
+.fx-paused *{animation-play-state:paused!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ #map-play,#radar-play{display:none}
+}
