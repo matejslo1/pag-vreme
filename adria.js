@@ -116,6 +116,11 @@
  document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>{if(ui("compare-results").children.length){txt("compare-status","Enota vetra je spremenjena. Osveži primerjavo.");ui("compare-results").innerHTML=""}}));
  let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;txt("install-info","Na voljo je namestitev v tem brskalniku.")});
  ui("install-btn").addEventListener("click",async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;txt("install-info","Namestitev upravlja tvoj brskalnik.")}else txt("install-info","Če namestitev ni ponujena: na iPhonu Safari → Deli → Na začetni zaslon; na Androidu ali računalniku meni brskalnika → Namesti ali Dodaj na začetni zaslon.")});
+// Označi trenutni razdelek v navigaciji (na telefonu vidno kot lepljiva vrstica).
+ (()=>{const nav=document.querySelector(".topbar nav");if(!nav||!("IntersectionObserver"in window))return;const links=[...nav.querySelectorAll('a[href^="#"]')];const vis=new Set();
+ const mark=()=>{let best=null;links.forEach(a=>{const t=vis.has(a.hash)&&document.querySelector(a.hash),r=t&&t.getBoundingClientRect().top;if(t&&(best===null||r<best.r))best={a,r}});links.forEach(a=>a.toggleAttribute("aria-current",false));if(best){best.a.setAttribute("aria-current","true");if(nav.scrollWidth>nav.clientWidth){const l=best.a.offsetLeft-nav.offsetLeft-12;if(l<nav.scrollLeft||l+best.a.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:l,behavior:"smooth"})}}};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{const h="#"+e.target.id;if(e.isIntersecting)vis.add(h);else vis.delete(h)});mark()},{rootMargin:"-120px 0px -55% 0px"});
+ links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)})})();
  if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker ni registriran:",e));
  showFavorites();populateComparisons(true);renderExtra();loadAQ();
 })();
