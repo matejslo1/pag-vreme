@@ -3,6 +3,12 @@
 // Po spremembi zaženi: node tools/build-i18n.mjs
 export const LANGS = ["hr", "de", "it", "sv", "hu", "en"];
 export const rows = [
+["Sunki v naslednjih 12 urah","Udari vjetra u sljedećih 12 sati","Böen in den nächsten 12 Stunden","Raffiche nelle prossime 12 ore","Vindbyar de närmaste 12 timmarna","Széllökések a következő 12 órában","Gusts over the next 12 hours"],
+["Razširi zemljevid","Proširi kartu","Karte vergrößern","Espandi la mappa","Förstora kartan","Térkép nagyítása","Expand map"],
+["Skrči zemljevid","Smanji kartu","Karte verkleinern","Riduci la mappa","Förminska kartan","Térkép kicsinyítése","Collapse map"],
+["Prejšnja ura","Prethodni sat","Vorherige Stunde","Ora precedente","Föregående timme","Előző óra","Previous hour"],
+["Naslednja ura","Sljedeći sat","Nächste Stunde","Ora successiva","Nästa timme","Következő óra","Next hour"],
+["Nočne ure","Noćni sati","Nachtstunden","Ore notturne","Nattimmar","Éjszakai órák","Night hours"],
 // --- Vreme in modeli ---
 ["IFS · Evropa","IFS · Europa","IFS · Europa","IFS · Europa","IFS · Europa","IFS · Európa","IFS · Europe"],
 ["NOAA · ZDA","NOAA · SAD","NOAA · USA","NOAA · USA","NOAA · USA","NOAA · USA","NOAA · USA"],

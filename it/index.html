@@ -33,22 +33,22 @@
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../style.css?v=5.5">
-  <link rel="stylesheet" href="../upgrade.css?v=5.5">
+  <link rel="stylesheet" href="../style.css?v=6.0">
+  <link rel="stylesheet" href="../upgrade.css?v=6.0">
   <script defer src="../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../adria.css?v=5.5">
-  <script defer src="../lang/it.js?v=5.5"></script>
-  <script defer src="../i18n.js?v=5.5"></script>
-  <script defer src="../places.js?v=5.5"></script>
-  <script defer src="../app.js?v=5.5"></script>
-  <script defer src="../weather-fx.js?v=5.5"></script>
-  <script defer src="../upgrade.js?v=5.5"></script>
-  <script defer src="../adria.js?v=5.5"></script>
+  <link rel="stylesheet" href="../adria.css?v=6.0">
+  <script defer src="../lang/it.js?v=6.0"></script>
+  <script defer src="../i18n.js?v=6.0"></script>
+  <script defer src="../places.js?v=6.0"></script>
+  <script defer src="../app.js?v=6.0"></script>
+  <script defer src="../weather-fx.js?v=6.0"></script>
+  <script defer src="../upgrade.js?v=6.0"></script>
+  <script defer src="../adria.js?v=6.0"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topinner">
-      <a class="brand" href="./" aria-label="Adria Vreme, home"><span class="brand-mark" aria-hidden="true">☀</span><span>adria<span class="brand-vreme">vreme</span><small>CROAZIA · SLOVENIA · ADRIATICO</small></span></a>
+      <a class="brand" href="./" aria-label="Adria Vreme, home"><span class="brand-mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="14" r="8" fill="#ffda87"/><path d="M3 19q6-4 14 0t16 0v12H3Z" fill="#097993"/><path d="M3 19q6-4 14 0t16 0M6 25q5-3 11 0t13 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>adria<span class="brand-vreme">vreme</span><small>CROAZIA · SLOVENIA · ADRIATICO</small></span></a>
       <nav aria-label="Sezioni del portale"><a href="#zemljevid">Mappa</a><a href="#napoved">Previsioni</a><a href="#vetrovi">Vento</a><a href="#navtika">Nautica</a><a href="#primerjava">Confronta</a><a href="#morje" class="nav-mobile">Mare</a><a href="#promet" class="nav-mobile">Traffico</a></nav>
       <div class="top-actions"><details class="lang-menu" id="lang-menu"><summary aria-label="Jezik · Language"><span aria-hidden="true">🌐</span> <span class="lang-code">IT</span></summary><ul><li><a href="../" hreflang="sl" lang="sl"><b>SL</b> Slovenščina</a></li><li><a href="../hr/" hreflang="hr" lang="hr"><b>HR</b> Hrvatski</a></li><li><a href="../de/" hreflang="de" lang="de"><b>DE</b> Deutsch</a></li><li><a href="../it/" hreflang="it" lang="it" aria-current="true"><b>IT</b> Italiano</a></li><li><a href="../sv/" hreflang="sv" lang="sv"><b>SV</b> Svenska</a></li><li><a href="../hu/" hreflang="hu" lang="hu"><b>HU</b> Magyar</a></li><li><a href="../en/" hreflang="en" lang="en"><b>EN</b> English</a></li></ul></details><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Passa alla modalità scura" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span></button><button id="refresh" class="refresh" type="button" aria-label="Aggiorna i dati"><span aria-hidden="true">↻</span> <span class="refresh-label">Aggiorna</span></button></div>
     </div>
@@ -74,10 +74,10 @@
         <div class="hero-timestamp" id="current-time">Stima del modello · ora locale</div>
       </div>
       <div class="hero-grid">
-        <div class="hero-metric"><span class="hm-label">Vento</span><div class="hm-value"><span id="current-wind">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="current-direction">—</span></div>
-        <div class="hero-metric"><span class="hm-label">Raffiche di vento</span><div class="hm-value"><span id="current-gust">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="wind-indicator">—</span></div>
-        <div class="hero-metric"><span class="hm-label">Umidità</span><div class="hm-value"><span id="current-humidity">—</span> <span>%</span></div><span class="hm-detail">Umidità relativa</span></div>
-        <div class="hero-metric"><span class="hm-label">Pressione</span><div class="hm-value"><span id="current-pressure">—</span> <span>hPa</span></div><span class="hm-detail">Al livello del mare</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M5 16h4a3 3 0 1 1-3 3"/></svg><span class="hm-label">Vento</span><div class="hm-value"><span id="current-wind">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="current-direction">—</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h16l-4-3m4 3-4 3M1 12h12l-4-3m4 3-4 3M4 19h17l-4-3m4 3-4 3"/></svg><span class="hm-label">Raffiche di vento</span><div class="hm-value"><span id="current-gust">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="wind-indicator">—</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 3"/></svg><span class="hm-label">Umidità</span><div class="hm-value"><span id="current-humidity">—</span> <span>%</span></div><span class="hm-detail">Umidità relativa</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0ZM12 14l4-6M6 11l1 1M12 6v1M18 11l-1 1"/></svg><span class="hm-label">Pressione</span><div class="hm-value"><span id="current-pressure">—</span> <span>hPa</span></div><span class="hm-detail">Al livello del mare</span></div>
       </div>
     </section>
     <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Vento forte</strong><span id="wind-alert-detail"></span><small>Stima del modello per le prossime 24 ore, non è un’allerta ufficiale. Controlla <span id="wind-alert-links"></span>.</small></div></aside>
@@ -88,18 +88,18 @@
     <section class="conditions-grid" aria-label="Altre condizioni attuali">
       <article class="mini-panel daylight-mini"><div><span class="mini-label">Ore di luce</span><strong id="daylight-hours">—</strong><small id="sun-progress-label">—</small></div><div class="sunpath" aria-hidden="true"><div class="sunarc"></div><span id="sun-dot">☀</span><div class="sun-horizon"></div></div></article>
       <article class="mini-panel"><span class="mini-label">Visibilità</span><strong id="visibility-now">—</strong><small>Distanza del modello</small></article>
-      <article class="mini-panel"><span class="mini-label">Indice UV · oggi</span><strong id="uv-now">—</strong><small id="uv-label">—</small></article>
-      <article class="mini-panel"><span class="mini-label">Qualità dell’aria · EU AQI</span><strong id="aqi-now">—</strong><small id="aqi-detail">Modello CAMS</small></article>
+      <article class="mini-panel"><span class="mini-label">Indice UV · oggi</span><strong id="uv-now">—</strong><div class="index-gauge uv-gauge" aria-hidden="true"><i></i></div><small id="uv-label">—</small></article>
+      <article class="mini-panel"><span class="mini-label">Qualità dell’aria · EU AQI</span><strong id="aqi-now">—</strong><div class="index-gauge air-gauge" aria-hidden="true"><i></i></div><small id="aqi-detail">Modello CAMS</small></article>
       <article class="mini-panel"><span class="mini-label">Manto nevoso</span><strong id="snow-now">—</strong><small id="snow-today">—</small></article>
     </section>
     <section class="panel map-panel" id="zemljevid">
       <div class="panel-head map-head"><div><h2 id="map-title">Mappa meteo</h2><p id="map-status" role="status">Caricamento condizioni delle località …</p></div><div class="layer-tabs metric-tabs" role="group" aria-label="Livello della mappa"><button type="button" data-layer="wind" aria-pressed="true">Vento</button><button type="button" data-layer="temp" aria-pressed="false">Temperatura</button><button type="button" data-layer="rain" aria-pressed="false">Precipitazioni</button><button type="button" data-layer="cloud" aria-pressed="false">Nuvole</button><button type="button" data-layer="radar" aria-pressed="false">Radar</button><button type="button" data-layer="sat" aria-pressed="false">Satellite</button></div></div>
       <div class="map-scope"><span class="map-scope-label" aria-hidden="true">Area</span><div class="region-tabs" role="group" aria-label="Area della mappa"><button data-scope="all" type="button">Adriatico + Slovenia</button><button data-scope="si" type="button">🇸🇮 Slovenia</button><button data-scope="hr" type="button">🇭🇷 Croazia</button><button data-scope="islands" type="button">Isole</button><button data-scope="pag" type="button">Pag</button></div></div>
       <div class="map-grid">
-        <div class="map-region"><div id="weather-map" class="weather-map" aria-label="Mappa meteo interattiva di Slovenia e Croazia"></div><div class="map-overlay-actions"><button type="button" id="pick-point" class="map-action" aria-pressed="false">⌖ Scegli un punto</button><button type="button" id="map-fit" class="map-action">Mostra area</button></div><div id="map-unavailable" class="map-unavailable" hidden>La mappa non è al momento disponibile. Scegli una località dall’elenco.</div></div>
+        <div class="map-region"><div id="weather-map" class="weather-map" aria-label="Mappa meteo interattiva di Slovenia e Croazia"></div><div class="map-overlay-actions"><button type="button" id="pick-point" class="map-action" aria-pressed="false">⌖ Scegli un punto</button><button type="button" id="map-fit" class="map-action">Mostra area</button><button type="button" class="map-action" id="map-expand" aria-label="Espandi la mappa" title="Espandi la mappa" aria-pressed="false">⛶</button></div><div id="map-unavailable" class="map-unavailable" hidden>La mappa non è al momento disponibile. Scegli una località dall’elenco.</div></div>
         <div class="map-side"><div class="map-side-title"><h3>Condizioni per località</h3><span id="map-current-label">Vento</span></div><div id="map-locations" class="map-locations" aria-label="Condizioni del modello nelle località scelte"></div><p id="map-legend" class="map-legend">La freccia indica dove soffia il vento; la provenienza è indicata dalla sigla.</p></div>
       </div>
-      <div id="forecast-map-controls" class="radar-controls"><div class="radar-row"><button type="button" id="map-play" class="map-action" aria-pressed="false">▶ Riproduci</button><label class="sr-only" for="map-time">Ora della previsione del modello</label><input id="map-time" type="range" min="0" max="48" step="1" value="0"><output id="map-time-label">Adesso</output><button type="button" id="map-now" class="map-action">Ora</button></div><p class="caption" id="map-scale">Punti del modello · condizioni attuali o previsione fino a 48 ore.</p></div>
+      <div id="forecast-map-controls" class="radar-controls"><div class="radar-row"><button type="button" id="map-play" class="map-action" aria-pressed="false">▶ Riproduci</button><label class="sr-only" for="map-time">Ora della previsione del modello</label><button id="step-back" type="button" class="map-action" aria-label="Ora precedente">−1 h</button><input id="map-time" type="range" min="0" max="48" step="1" value="0"><button id="step-next" type="button" class="map-action" aria-label="Ora successiva">+1 h</button><output id="map-time-label">Adesso</output><button type="button" id="map-now" class="map-action">Ora</button></div><p class="caption" id="map-scale">Punti del modello · condizioni attuali o previsione fino a 48 ore.</p></div>
       <div id="sat-controls" class="radar-controls" hidden><div class="radar-row"><label for="sat-date">Data dell’immagine satellitare</label><input type="date" id="sat-date"><output id="sat-status">NASA GIBS · dnevni posnetki</output></div><p class="caption">Immagine a colori reali VIIRS NOAA-20; scatto giornaliero nello spettro visibile, non un satellite in diretta continua.</p></div>
       <div id="radar-controls" class="radar-controls" hidden><div class="radar-row"><button type="button" id="radar-play" class="map-action" aria-pressed="false">▶ Riproduci</button><label class="sr-only" for="radar-time">Ora dell’immagine radar</label><input id="radar-time" type="range" min="0" max="0" value="0" disabled><output id="radar-stamp">—</output><button type="button" id="radar-latest" class="map-action">Più recente</button></div><p id="radar-status" class="caption">Il radar mostra immagini passate, non previsioni.</p></div>
       <div class="map-foot"><span>Punti del modello, non misure di stazioni.</span><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer">Radar ufficiale ARSO</a><a href="https://meteo.hr/naslovnica_radarska-slika.php?tab=radari" target="_blank" rel="noopener noreferrer">Radar ufficiale DHMZ</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Segnala un errore della mappa</a></div>
@@ -109,7 +109,7 @@
         <div class="panel-head"><div><h2>Meteo ora per ora</h2><p id="hourly-subtitle">Scegli un giorno nella previsione qui sotto.</p></div><div class="segmented" role="group" aria-label="Periodo del grafico"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
         <div class="metric-tabs" role="group" aria-label="Dato del grafico"><button data-metric="temp" aria-pressed="true">Temperatura</button><button data-metric="wind" aria-pressed="false">Vento e raffiche</button><button data-metric="rain" aria-pressed="false">Precipitazioni</button><button data-metric="cloud" aria-pressed="false">Nuvolosità</button></div>
         <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Grafico della previsione oraria"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
-        <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
+        <div class="night-key"><i></i>Ore notturne</div><div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
         <div class="hourly-scroll" id="hourly-cards" aria-label="Previsione oraria"><div class="skeleton"></div></div>
       </section>
       <section class="panel wind-panel" id="vetrovi">
@@ -127,11 +127,12 @@
           <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
         </div>
         <p class="caption">La direzione evidenziata indica da dove proviene il vento. Il nome tradizionale è un’approssimazione in base alla direzione, non un’identificazione meteorologica.</p>
+        <div class="gust-outlook"><h3>Raffiche nelle prossime 12 ore <small class="wind-unit">km/h</small></h3><div id="gust-strip"></div></div>
         <details class="wind-details"><summary>I venti dell’Adriatico</summary><dl><dt>Tramontana</dt><dd>Vento da nord.</dd><dt>Bora</dt><dd>Vento da nord-est, spesso a raffiche.</dd><dt>Levant</dt><dd>Vento da est (levante).</dd><dt>Jugo</dt><dd>Vento da sud-est, spesso umido.</dd><dt>Oštro</dt><dd>Vento da sud.</dd><dt>Libeccio (garbino)</dt><dd>Vento da sud-ovest.</dd><dt>Ponente</dt><dd>Vento da ovest.</dd><dt>Maestral</dt><dd>Vento da nord-ovest, spesso termico d’estate.</dd></dl></details>
       </section>
       <section class="panel forecast-panel">
         <div class="panel-head"><div><h2>Previsioni a 14 giorni</h2><p>Scegli un giorno per la previsione oraria. Le previsioni più lunghe sono meno affidabili.</p></div></div>
-        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Temperatura minima e massima giornaliera"></canvas></div>
+        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Temperatura minima e massima giornaliera"></canvas><output class="chart-tip plot-tip" hidden></output></div>
         <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Massima</span><span><i class="model-swatch daily-low"></i>Minima</span></div>
         <div id="day-cards" class="day-cards" aria-label="Schede meteo giornaliere"></div>
         <p class="caption card-legend"><span>☂ Precipitazioni</span><span>↝ Raffiche massime</span><span>☀ Ore di sole</span></p>
@@ -143,7 +144,7 @@
       <section class="panel" id="modeli">
         <div class="panel-head"><div><h2>Confronto dei modelli meteo</h2><p id="model-date">Scegli una data nelle previsioni</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
         <div class="metric-tabs model-controls" role="group" aria-label="Confronto dei modelli"><button type="button" data-model-metric="temp" aria-pressed="true">Temperatura max.</button><button type="button" data-model-metric="rain" aria-pressed="false">Precipitazioni</button><button type="button" data-model-metric="gust" aria-pressed="false">Raffiche di vento</button></div>
-        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Grafico del confronto dei modelli meteo"></canvas></div>
+        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Grafico del confronto dei modelli meteo"></canvas><output class="chart-tip plot-tip" hidden></output></div>
         <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
         </div>
         <div class="model-data"><div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Precipitazioni</th><th>Raffiche</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Caricamento previsioni di modelli indipendenti …</td></tr></tbody></table></div>

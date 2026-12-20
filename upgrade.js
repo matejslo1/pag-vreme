@@ -88,6 +88,8 @@
     setText("map-current-label",labels[layer]);
     setText("map-legend",layer==="wind"?t("Animirane črte: približek smeri in hitrosti vetra po najbližjih modelnih točkah. Kratice kažejo, od kod veter prihaja."):layer==="temp"?t("Obarvane točke: hladno (modro) → toplo (rdeče)."):layer==="rain"?t("Obarvane točke: modelne padavine; 15-min trenutna vrednost ali urna vsota napovedi."):layer==="cloud"?t("Obarvane točke: delež oblačnosti 0–100 %."):layer==="sat"?t("Satelitski dnevni posnetek; izberi datum."):t("Radar je pretekla padavinska slika. Krajevne vrednosti so ločene modelne ocene."));
     setText("map-scale",layer==="wind"?t("Animacija je shematska med modelnimi točkami, ne natančen vetrovni raster."):layer==="rain"?t("Svetlo: brez modelnih padavin · modro: padavine."):layer==="temp"?t("Modra: hladno · zelena/rumena: milejše · rdeča: toplo."):layer==="cloud"?t("Svetlo: malo oblakov · temno: več oblakov."):t("Modelne točke."));
+    ui("step-back").disabled=mapStep===0;ui("step-next").disabled=mapStep===48;
+    ui("map-time").style.setProperty("--progress",mapStep/48*100+"%");
     const sample=mapAt(placesList.find(k=>mapAt(k))||placesList[0]);setText("map-time-label",mapStep?(sample?.time?dateFormat(sample.time)+" "+time(sample.time):"+"+mapStep+" h"):t("Trenutno"));
     ui("map-locations").innerHTML=placesList.map(key=>{
       const c=mapAt(key), p=places[key],v=mapValue(c), w=wx(c?.weather_code,c?.is_day!==0);
@@ -131,6 +133,18 @@
   }
   document.querySelectorAll("[data-scope]").forEach(b=>b.addEventListener("click",()=>activateScope(b.dataset.scope)));
   ui("map-fit").addEventListener("click",fitScope);
+  const expand=ui("map-expand");
+  function expandMap(on){
+    ui("zemljevid").classList.toggle("wide-map",on);
+    expand.setAttribute("aria-pressed",String(on));
+    expand.title=on?t("Skrči zemljevid"):t("Razširi zemljevid");
+    expand.setAttribute("aria-label",expand.title);
+    expand.textContent=on?"×":"⛶";
+    map?.invalidateSize({pan:false});
+  }
+  expand.addEventListener("click",()=>expandMap(expand.getAttribute("aria-pressed")!=="true"));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&expand.getAttribute("aria-pressed")==="true")expandMap(false)});
+  for(const [id,n] of [["step-back",-1],["step-next",1]])ui(id).addEventListener("click",()=>{stopMapPlay();setMapStep(mapStep+n)});
   ui("pick-point").addEventListener("click",()=>{pickPoint=!pickPoint;ui("pick-point").setAttribute("aria-pressed",String(pickPoint));setText("map-status",pickPoint?t("Klikni na zemljevid za vremensko napoved izbrane točke."):t("Izberi območje ali kraj."))});
   function stopMapPlay(){if(mapPlay)clearInterval(mapPlay);mapPlay=null;ui("map-play").setAttribute("aria-pressed","false");setText("map-play",t("▶ Predvajaj"))}
   function setMapStep(v){mapStep=Math.max(0,Math.min(48,Number(v)||0));ui("map-time").value=String(mapStep);renderMap()}
@@ -234,12 +248,25 @@
   function plot(canvas,dates,series,opts={}){
     const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<40||h<70)return;
     const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+    canvas.nextElementSibling.hidden=true;
     const ink=css("--chart-ink","#617986"),grid=css("--chart-grid","#dce8ee");
     ctx.font="11px -apple-system,BlinkMacSystemFont,Arial,sans-serif";ctx.textBaseline="middle";
     const vals=series.flatMap(x=>x.values).filter(isNum);
     if(!dates.length||!vals.length){ctx.fillStyle=ink;ctx.textAlign="center";ctx.fillText(t("Podatki trenutno niso na voljo"),w/2,h/2);layoutByCanvas.delete(canvas);return}
     let min=opts.zero?0:Math.floor(Math.min(...vals)-1),max=Math.ceil(Math.max(...vals)+1);if(max<=min)max=min+1;
     const left=41,right=12,top=13,bottom=28,pw=w-left-right,ph=h-top-bottom,x=i=>left+(dates.length>1?i/(dates.length-1):.5)*pw,y=v=>top+ph-(v-min)/(max-min)*ph;
+    // Fill only continuous high/low pairs, avoiding any gap in observations.
+    if(canvas.id==="daily-chart"){
+      const [high,low]=series.map(s=>s.values);
+      const band=ctx.createLinearGradient(0,top,0,top+ph);
+      band.addColorStop(0,css("--chart-high","#df9640"));band.addColorStop(1,css("--chart-low","#5c8ca7"));
+      ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=band;
+      for(let i=1;i<dates.length;i++){
+        if(![high[i-1],low[i-1],high[i],low[i]].every(isNum))continue;
+        ctx.beginPath();ctx.moveTo(x(i-1),y(high[i-1]));ctx.lineTo(x(i),y(high[i]));ctx.lineTo(x(i),y(low[i]));ctx.lineTo(x(i-1),y(low[i-1]));ctx.closePath();ctx.fill()
+      }
+      ctx.restore()
+    }
     const chosen=dates.indexOf(selectedDay);
     if(chosen>=0){ctx.fillStyle=css("--surface-accent","#e8f4f6");const bw=Math.min(34,pw/Math.max(1,dates.length-1)*.8);ctx.fillRect(Math.max(left,x(chosen)-bw/2),top,Math.min(bw,w-right-Math.max(left,x(chosen)-bw/2)),ph)}
     ctx.lineWidth=1;ctx.strokeStyle=grid;ctx.fillStyle=ink;ctx.textAlign="right";
@@ -252,7 +279,7 @@
       s.values.forEach((v,i)=>{if(isNum(v)){ctx.beginPath();ctx.arc(x(i),y(v),i===chosen?4:2.6,0,Math.PI*2);ctx.fill()}});
     });
     canvas.setAttribute("aria-label",t("{0}, od {1} do {2} ({3})",series.map(s=>s.name).join(", "),dateFormat(dates[0]),dateFormat(dates[dates.length-1]),opts.label));
-    layoutByCanvas.set(canvas,{dates,left,pw});
+    layoutByCanvas.set(canvas,{dates,left,pw,series,label:opts.label});
   }
   function drawDaily(){
     const d=forecast?.daily,dates=d?.time||[];
@@ -261,9 +288,12 @@
   function renderDaily(){
     const d=forecast?.daily;if(!d?.time){ui("day-cards").innerHTML="";drawDaily();return}
     const el=ui("day-cards"),scroll=el.scrollLeft,focused=document.activeElement?.dataset?.cardDate;
+    const lows=d.temperature_2m_min?.filter(isNum)||[],highs=d.temperature_2m_max?.filter(isNum)||[];
+    const floor=Math.min(...lows),span=Math.max(1,Math.max(...highs)-floor);
     el.innerHTML=d.time.map((date,i)=>{
       const w=wx(d.weather_code?.[i]);const hi=d.temperature_2m_max?.[i],lo=d.temperature_2m_min?.[i],rain=d.precipitation_sum?.[i],gust=d.wind_gusts_10m_max?.[i],sun=d.sunshine_duration?.[i],dir=direction(d.wind_direction_10m_dominant?.[i])[0];
-      return '<button type="button" class="day-card" data-card-date="'+date+'" aria-pressed="'+(date===selectedDay)+'"><span class="dc-date">'+(i===0?t("Danes"):i===1?t("Jutri"):dayName(date))+'<br>'+dateFormat(date)+'</span><span class="dc-main"><span class="dc-weather" aria-hidden="true">'+w[0]+'</span><span class="dc-temp">'+value(hi,"°")+'<small>'+value(lo,"°")+'</small></span></span><span class="dc-condition">'+w[1]+'</span><span class="dc-info"><span class="dc-icon-rain">☂</span>'+value(rain," mm",1)+'</span><span class="dc-info"><span class="dc-icon-wind">↝</span>'+wind(gust)+' '+unitLabel()+' <small>'+dir+'</small></span><span class="dc-info"><span class="dc-icon-sun">☀</span>'+value(isNum(sun)?sun/3600:null," h",1)+'</span></button>';
+      const range=isNum(hi)&&isNum(lo)?'<span aria-hidden="true" class="day-band"><i style="left:'+100*(lo-floor)/span+'%;width:'+100*(hi-lo)/span+'%"></i></span>':"";
+      return '<button type="button" class="day-card" data-card-date="'+date+'" aria-pressed="'+(date===selectedDay)+'"><span class="dc-date">'+(i===0?t("Danes"):i===1?t("Jutri"):dayName(date))+'<br>'+dateFormat(date)+'</span><span class="dc-main"><span class="dc-weather" aria-hidden="true">'+w[0]+'</span><span class="dc-temp">'+value(hi,"°")+'<small>'+value(lo,"°")+'</small></span></span>'+range+'<span class="dc-condition">'+w[1]+'</span><span class="dc-info"><span class="dc-icon-rain">☂</span>'+value(rain," mm",1)+'</span><span class="dc-info"><span class="dc-icon-wind">↝</span>'+wind(gust)+' '+unitLabel()+' <small>'+dir+'</small></span><span class="dc-info"><span class="dc-icon-sun">☀</span>'+value(isNum(sun)?sun/3600:null," h",1)+'</span></button>';
     }).join("");
     el.scrollLeft=scroll;if(focused){const b=[...el.querySelectorAll("[data-card-date]")].find(x=>x.dataset.cardDate===focused);b?.focus({preventScroll:true})}
     drawDaily();
@@ -277,7 +307,19 @@
     plot(ui("model-chart"),dates,series,{label,zero:modelMetric!=="temp"});
   }
   document.querySelectorAll("[data-model-metric]").forEach(b=>b.addEventListener("click",()=>{modelMetric=b.dataset.modelMetric;document.querySelectorAll("[data-model-metric]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.modelMetric===modelMetric)));drawModels()}));
-  [ui("daily-chart"),ui("model-chart")].forEach(canvas=>{new ResizeObserver(()=>canvas===ui("daily-chart")?drawDaily():drawModels()).observe(canvas);canvas.addEventListener("click",e=>{const l=layoutByCanvas.get(canvas);if(!l)return;const x=e.clientX-canvas.getBoundingClientRect().left;const i=Math.max(0,Math.min(l.dates.length-1,Math.round((x-l.left)/l.pw*(l.dates.length-1))));chooseDay(l.dates[i],false)})});
+  [ui("daily-chart"),ui("model-chart")].forEach(canvas=>{
+    const tip=canvas.nextElementSibling;
+    function inspect(e){
+      const l=layoutByCanvas.get(canvas);if(!l)return;
+      const box=canvas.getBoundingClientRect(),at=e.clientX-box.left;
+      const i=Math.max(0,Math.min(l.dates.length-1,Math.round((at-l.left)/l.pw*(l.dates.length-1))));
+      tip.textContent=[dateFormat(l.dates[i],true),...l.series.map(s=>s.name+" "+value(s.values[i]," "+l.label,l.label==="mm"?1:0))].join(" · ");
+      tip.hidden=false;tip.style.left=Math.max(0,Math.min(at+8,box.width-tip.offsetWidth))+"px";
+    }
+    canvas.addEventListener("pointermove",inspect);
+    canvas.addEventListener("pointerleave",()=>{tip.hidden=true});
+    canvas.addEventListener("pointercancel",()=>{tip.hidden=true});
+    new ResizeObserver(()=>canvas===ui("daily-chart")?drawDaily():drawModels()).observe(canvas);canvas.addEventListener("click",e=>{const l=layoutByCanvas.get(canvas);if(!l)return;const x=e.clientX-canvas.getBoundingClientRect().left;const i=Math.max(0,Math.min(l.dates.length-1,Math.round((x-l.left)/l.pw*(l.dates.length-1))));chooseDay(l.dates[i],false)})});
 
   function updateWindRose(){
     const c=forecast?.current;setText("rose-speed",wind(c?.wind_speed_10m));setText("rose-unit",unitLabel());const deg=c?.wind_direction_10m;

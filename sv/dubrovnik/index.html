@@ -33,22 +33,22 @@
   <link rel="apple-touch-icon" href="../../icons/icon-192.png">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="../../style.css?v=5.5">
-  <link rel="stylesheet" href="../../upgrade.css?v=5.5">
+  <link rel="stylesheet" href="../../style.css?v=6.0">
+  <link rel="stylesheet" href="../../upgrade.css?v=6.0">
   <script defer src="../../vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../../adria.css?v=5.5">
-  <script defer src="../../lang/sv.js?v=5.5"></script>
-  <script defer src="../../i18n.js?v=5.5"></script>
-  <script defer src="../../places.js?v=5.5"></script>
-  <script defer src="../../app.js?v=5.5"></script>
-  <script defer src="../../weather-fx.js?v=5.5"></script>
-  <script defer src="../../upgrade.js?v=5.5"></script>
-  <script defer src="../../adria.js?v=5.5"></script>
+  <link rel="stylesheet" href="../../adria.css?v=6.0">
+  <script defer src="../../lang/sv.js?v=6.0"></script>
+  <script defer src="../../i18n.js?v=6.0"></script>
+  <script defer src="../../places.js?v=6.0"></script>
+  <script defer src="../../app.js?v=6.0"></script>
+  <script defer src="../../weather-fx.js?v=6.0"></script>
+  <script defer src="../../upgrade.js?v=6.0"></script>
+  <script defer src="../../adria.js?v=6.0"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topinner">
-      <a class="brand" href="../" aria-label="Adria Vreme, startsida"><span class="brand-mark" aria-hidden="true">☀</span><span>adria<span class="brand-vreme">vreme</span><small>KROATIEN · SLOVENIEN · ADRIATISKA HAVET</small></span></a>
+      <a class="brand" href="../" aria-label="Adria Vreme, startsida"><span class="brand-mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="14" r="8" fill="#ffda87"/><path d="M3 19q6-4 14 0t16 0v12H3Z" fill="#097993"/><path d="M3 19q6-4 14 0t16 0M6 25q5-3 11 0t13 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>adria<span class="brand-vreme">vreme</span><small>KROATIEN · SLOVENIEN · ADRIATISKA HAVET</small></span></a>
       <nav aria-label="Portalens avsnitt"><a href="#zemljevid">Karta</a><a href="#napoved">Prognos</a><a href="#vetrovi">Vind</a><a href="#navtika">Segling</a><a href="#primerjava">Jämför</a><a href="#morje" class="nav-mobile">Hav</a><a href="#promet" class="nav-mobile">Trafik</a></nav>
       <div class="top-actions"><details class="lang-menu" id="lang-menu"><summary aria-label="Jezik · Language"><span aria-hidden="true">🌐</span> <span class="lang-code">SV</span></summary><ul><li><a href="../../dubrovnik/" hreflang="sl" lang="sl"><b>SL</b> Slovenščina</a></li><li><a href="../../hr/dubrovnik/" hreflang="hr" lang="hr"><b>HR</b> Hrvatski</a></li><li><a href="../../de/dubrovnik/" hreflang="de" lang="de"><b>DE</b> Deutsch</a></li><li><a href="../../it/dubrovnik/" hreflang="it" lang="it"><b>IT</b> Italiano</a></li><li><a href="../../sv/dubrovnik/" hreflang="sv" lang="sv" aria-current="true"><b>SV</b> Svenska</a></li><li><a href="../../hu/dubrovnik/" hreflang="hu" lang="hu"><b>HU</b> Magyar</a></li><li><a href="../../en/dubrovnik/" hreflang="en" lang="en"><b>EN</b> English</a></li></ul></details><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Byt till mörkt läge" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span></button><button id="refresh" class="refresh" type="button" aria-label="Uppdatera data"><span aria-hidden="true">↻</span> <span class="refresh-label">Uppdatera</span></button></div>
     </div>
@@ -74,10 +74,10 @@
         <div class="hero-timestamp" id="current-time">Modelluppskattning · lokal tid</div>
       </div>
       <div class="hero-grid">
-        <div class="hero-metric"><span class="hm-label">Vind</span><div class="hm-value"><span id="current-wind">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="current-direction">—</span></div>
-        <div class="hero-metric"><span class="hm-label">Vindbyar</span><div class="hm-value"><span id="current-gust">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="wind-indicator">—</span></div>
-        <div class="hero-metric"><span class="hm-label">Luftfuktighet</span><div class="hm-value"><span id="current-humidity">—</span> <span>%</span></div><span class="hm-detail">Relativ fuktighet</span></div>
-        <div class="hero-metric"><span class="hm-label">Lufttryck</span><div class="hm-value"><span id="current-pressure">—</span> <span>hPa</span></div><span class="hm-detail">Vid havsytan</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M5 16h4a3 3 0 1 1-3 3"/></svg><span class="hm-label">Vind</span><div class="hm-value"><span id="current-wind">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="current-direction">—</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h16l-4-3m4 3-4 3M1 12h12l-4-3m4 3-4 3M4 19h17l-4-3m4 3-4 3"/></svg><span class="hm-label">Vindbyar</span><div class="hm-value"><span id="current-gust">—</span> <span class="wind-unit">km/h</span></div><span class="hm-detail" id="wind-indicator">—</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 3"/></svg><span class="hm-label">Luftfuktighet</span><div class="hm-value"><span id="current-humidity">—</span> <span>%</span></div><span class="hm-detail">Relativ fuktighet</span></div>
+        <div class="hero-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0ZM12 14l4-6M6 11l1 1M12 6v1M18 11l-1 1"/></svg><span class="hm-label">Lufttryck</span><div class="hm-value"><span id="current-pressure">—</span> <span>hPa</span></div><span class="hm-detail">Vid havsytan</span></div>
       </div>
     </section>
     <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Hård vind</strong><span id="wind-alert-detail"></span><small>Modelluppskattning för de kommande 24 timmarna, ingen officiell varning. Kontrollera <span id="wind-alert-links"></span>.</small></div></aside>
@@ -88,18 +88,18 @@
     <section class="conditions-grid" aria-label="Fler aktuella förhållanden">
       <article class="mini-panel daylight-mini"><div><span class="mini-label">Dagsljus</span><strong id="daylight-hours">—</strong><small id="sun-progress-label">—</small></div><div class="sunpath" aria-hidden="true"><div class="sunarc"></div><span id="sun-dot">☀</span><div class="sun-horizon"></div></div></article>
       <article class="mini-panel"><span class="mini-label">Sikt</span><strong id="visibility-now">—</strong><small>Modellavstånd</small></article>
-      <article class="mini-panel"><span class="mini-label">UV-index · i dag</span><strong id="uv-now">—</strong><small id="uv-label">—</small></article>
-      <article class="mini-panel"><span class="mini-label">Luftkvalitet · EU AQI</span><strong id="aqi-now">—</strong><small id="aqi-detail">CAMS-modell</small></article>
+      <article class="mini-panel"><span class="mini-label">UV-index · i dag</span><strong id="uv-now">—</strong><div class="index-gauge uv-gauge" aria-hidden="true"><i></i></div><small id="uv-label">—</small></article>
+      <article class="mini-panel"><span class="mini-label">Luftkvalitet · EU AQI</span><strong id="aqi-now">—</strong><div class="index-gauge air-gauge" aria-hidden="true"><i></i></div><small id="aqi-detail">CAMS-modell</small></article>
       <article class="mini-panel"><span class="mini-label">Snötäcke</span><strong id="snow-now">—</strong><small id="snow-today">—</small></article>
     </section>
     <section class="panel map-panel" id="zemljevid">
       <div class="panel-head map-head"><div><h2 id="map-title">Väderkarta</h2><p id="map-status" role="status">Hämtar förhållanden per plats …</p></div><div class="layer-tabs metric-tabs" role="group" aria-label="Kartlager"><button type="button" data-layer="wind" aria-pressed="true">Vind</button><button type="button" data-layer="temp" aria-pressed="false">Temperatur</button><button type="button" data-layer="rain" aria-pressed="false">Nederbörd</button><button type="button" data-layer="cloud" aria-pressed="false">Moln</button><button type="button" data-layer="radar" aria-pressed="false">Radar</button><button type="button" data-layer="sat" aria-pressed="false">Satellit</button></div></div>
       <div class="map-scope"><span class="map-scope-label" aria-hidden="true">Område</span><div class="region-tabs" role="group" aria-label="Kartområde"><button data-scope="all" type="button">Adriatiska havet + Slovenien</button><button data-scope="si" type="button">🇸🇮 Slovenien</button><button data-scope="hr" type="button">🇭🇷 Kroatien</button><button data-scope="islands" type="button">Öar</button><button data-scope="pag" type="button">Pag</button></div></div>
       <div class="map-grid">
-        <div class="map-region"><div id="weather-map" class="weather-map" aria-label="Interaktiv väderkarta över Slovenien och Kroatien"></div><div class="map-overlay-actions"><button type="button" id="pick-point" class="map-action" aria-pressed="false">⌖ Välj punkt</button><button type="button" id="map-fit" class="map-action">Visa område</button></div><div id="map-unavailable" class="map-unavailable" hidden>Kartan är inte tillgänglig just nu. Välj en plats i listan.</div></div>
+        <div class="map-region"><div id="weather-map" class="weather-map" aria-label="Interaktiv väderkarta över Slovenien och Kroatien"></div><div class="map-overlay-actions"><button type="button" id="pick-point" class="map-action" aria-pressed="false">⌖ Välj punkt</button><button type="button" id="map-fit" class="map-action">Visa område</button><button type="button" class="map-action" id="map-expand" aria-label="Förstora kartan" title="Förstora kartan" aria-pressed="false">⛶</button></div><div id="map-unavailable" class="map-unavailable" hidden>Kartan är inte tillgänglig just nu. Välj en plats i listan.</div></div>
         <div class="map-side"><div class="map-side-title"><h3>Förhållanden per plats</h3><span id="map-current-label">Vind</span></div><div id="map-locations" class="map-locations" aria-label="Modellförhållanden på valda platser"></div><p id="map-legend" class="map-legend">Pilen visar vart vinden blåser; varifrån den kommer anges med förkortningen.</p></div>
       </div>
-      <div id="forecast-map-controls" class="radar-controls"><div class="radar-row"><button type="button" id="map-play" class="map-action" aria-pressed="false">▶ Spela upp</button><label class="sr-only" for="map-time">Tid för modellprognos</label><input id="map-time" type="range" min="0" max="48" step="1" value="0"><output id="map-time-label">Just nu</output><button type="button" id="map-now" class="map-action">Nu</button></div><p class="caption" id="map-scale">Modellpunkter · aktuella förhållanden eller prognos upp till 48 timmar.</p></div>
+      <div id="forecast-map-controls" class="radar-controls"><div class="radar-row"><button type="button" id="map-play" class="map-action" aria-pressed="false">▶ Spela upp</button><label class="sr-only" for="map-time">Tid för modellprognos</label><button id="step-back" type="button" class="map-action" aria-label="Föregående timme">−1 h</button><input id="map-time" type="range" min="0" max="48" step="1" value="0"><button id="step-next" type="button" class="map-action" aria-label="Nästa timme">+1 h</button><output id="map-time-label">Just nu</output><button type="button" id="map-now" class="map-action">Nu</button></div><p class="caption" id="map-scale">Modellpunkter · aktuella förhållanden eller prognos upp till 48 timmar.</p></div>
       <div id="sat-controls" class="radar-controls" hidden><div class="radar-row"><label for="sat-date">Datum för satellitbild</label><input type="date" id="sat-date"><output id="sat-status">NASA GIBS · dnevni posnetki</output></div><p class="caption">Bild i naturliga färger från VIIRS NOAA-20; en daglig bild i synligt ljus, inte en kontinuerlig livesatellit.</p></div>
       <div id="radar-controls" class="radar-controls" hidden><div class="radar-row"><button type="button" id="radar-play" class="map-action" aria-pressed="false">▶ Spela upp</button><label class="sr-only" for="radar-time">Tid för radarbild</label><input id="radar-time" type="range" min="0" max="0" value="0" disabled><output id="radar-stamp">—</output><button type="button" id="radar-latest" class="map-action">Senaste</button></div><p id="radar-status" class="caption">Radarn visar tidigare bilder, inte prognoser.</p></div>
       <div class="map-foot"><span>Modellpunkter, inte stationsmätningar.</span><a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener noreferrer">Officiell radar ARSO</a><a href="https://meteo.hr/naslovnica_radarska-slika.php?tab=radari" target="_blank" rel="noopener noreferrer">Officiell radar DHMZ</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel</a></div>
@@ -109,7 +109,7 @@
         <div class="panel-head"><div><h2>Väder timme för timme</h2><p id="hourly-subtitle">Välj en dag i prognosen nedan.</p></div><div class="segmented" role="group" aria-label="Diagrammets period"><button data-window="24" aria-pressed="true">24 h</button><button data-window="48" aria-pressed="false">48 h</button><button data-window="72" aria-pressed="false">72 h</button></div></div>
         <div class="metric-tabs" role="group" aria-label="Diagrammets värde"><button data-metric="temp" aria-pressed="true">Temperatur</button><button data-metric="wind" aria-pressed="false">Vind och byar</button><button data-metric="rain" aria-pressed="false">Nederbörd</button><button data-metric="cloud" aria-pressed="false">Molnighet</button></div>
         <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Diagram över timprognos"></canvas><div id="chart-tip" class="chart-tip" hidden></div></div>
-        <div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
+        <div class="night-key"><i></i>Nattimmar</div><div id="chart-summary" class="chart-summary" aria-live="polite">—</div>
         <div class="hourly-scroll" id="hourly-cards" aria-label="Timprognos"><div class="skeleton"></div></div>
       </section>
       <section class="panel wind-panel" id="vetrovi">
@@ -127,11 +127,12 @@
           <div class="rose-circle" aria-hidden="true"><div class="rose-ticks"></div><div class="rose-inner"></div><div id="wind-needle" class="rose-pointer"><i></i></div><div class="rose-center"><b id="rose-speed">—</b><small id="rose-unit">km/h</small></div></div>
         </div>
         <p class="caption">Markerad riktning visar varifrån vinden kommer. Det traditionella namnet är en ungefärlig benämning efter riktning, ingen meteorologisk bestämning.</p>
+        <div class="gust-outlook"><h3>Vindbyar de närmaste 12 timmarna <small class="wind-unit">km/h</small></h3><div id="gust-strip"></div></div>
         <details class="wind-details"><summary>Om vindarna i Adriatiska havet</summary><dl><dt>Tramontana</dt><dd>Nordlig vind.</dd><dt>Bora</dt><dd>Nordostlig, ofta byig vind.</dd><dt>Levant</dt><dd>Ostlig vind (levante).</dd><dt>Jugo</dt><dd>Sydostlig, ofta fuktig vind.</dd><dt>Oštro</dt><dd>Sydlig vind.</dd><dt>Lebić (garbin)</dt><dd>Sydvästlig vind.</dd><dt>Pulenat (ponente)</dt><dd>Västlig vind.</dd><dt>Maestral</dt><dd>Nordvästlig, ofta termisk sommarvind.</dd></dl></details>
       </section>
       <section class="panel forecast-panel">
         <div class="panel-head"><div><h2>14-dygnsprognos</h2><p>Välj en dag för timprognos. Längre prognoser är mindre säkra.</p></div></div>
-        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Lägsta och högsta dagstemperatur"></canvas></div>
+        <div class="daily-chart-wrap"><canvas id="daily-chart" role="img" aria-label="Lägsta och högsta dagstemperatur"></canvas><output class="chart-tip plot-tip" hidden></output></div>
         <div class="model-legend daily-legend"><span><i class="model-swatch daily-high"></i>Högsta</span><span><i class="model-swatch daily-low"></i>Lägsta</span></div>
         <div id="day-cards" class="day-cards" aria-label="Dagliga väderkort"></div>
         <p class="caption card-legend"><span>☂ Nederbörd</span><span>↝ Starkaste byar</span><span>☀ Soltimmar</span></p>
@@ -143,7 +144,7 @@
       <section class="panel" id="modeli">
         <div class="panel-head"><div><h2>Jämförelse av vädermodeller</h2><p id="model-date">Välj datum i prognosen</p></div><span class="tag">ECMWF · GFS · ICON</span></div>
         <div class="metric-tabs model-controls" role="group" aria-label="Modelljämförelse"><button type="button" data-model-metric="temp" aria-pressed="true">Max. temperatur</button><button type="button" data-model-metric="rain" aria-pressed="false">Nederbörd</button><button type="button" data-model-metric="gust" aria-pressed="false">Vindbyar</button></div>
-        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Diagram över jämförelse av vädermodeller"></canvas></div>
+        <div class="model-plot"><div class="model-chart-wrap"><canvas id="model-chart" role="img" aria-label="Diagram över jämförelse av vädermodeller"></canvas><output class="chart-tip plot-tip" hidden></output></div>
         <div class="model-legend"><span><i class="model-swatch ecmwf"></i>ECMWF</span><span><i class="model-swatch gfs"></i>GFS</span><span><i class="model-swatch icon"></i>ICON</span></div>
         </div>
         <div class="model-data"><div class="model-table-wrap"><table class="model-table"><thead><tr><th>Model</th><th>Min. / max.</th><th>Nederbörd</th><th>Byar</th></tr></thead><tbody id="model-body"><tr><td colspan="4">Läser in oberoende modellprognoser …</td></tr></tbody></table></div>
