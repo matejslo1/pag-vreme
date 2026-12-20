@@ -191,3 +191,5 @@ html[data-theme=dark] .lang-menu a:hover,html[data-theme=dark] .lang-menu a:focu
 html[data-theme=dark] .lang-menu ul{box-shadow:0 14px 36px #0008}
 @media(max-width:400px){.lang-menu summary{padding:0 8px;gap:4px}.lang-menu summary>span[aria-hidden]{display:none}}
 .lang-menu--left ul{left:0;right:auto}
+/* Urne kartice: enako široke čez vso širino; ko jih je več, kot jih gre v vrsto, se pomikajo vodoravno */
+.hourly-scroll .hour-item{flex:1 1 0;min-width:fit-content}
