@@ -22,14 +22,14 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=3.4">
-  <link rel="stylesheet" href="upgrade.css?v=3.4">
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="upgrade.css?v=3.5">
   <script defer src="vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="adria.css?v=3.4">
-  <script defer src="places.js?v=3.4"></script>
-  <script defer src="app.js?v=3.4"></script>
-  <script defer src="upgrade.js?v=3.4"></script>
-  <script defer src="adria.js?v=3.4"></script>
+  <link rel="stylesheet" href="adria.css?v=3.5">
+  <script defer src="places.js?v=3.5"></script>
+  <script defer src="app.js?v=3.5"></script>
+  <script defer src="upgrade.js?v=3.5"></script>
+  <script defer src="adria.js?v=3.5"></script>
 </head>
 <body>
   <header class="topbar">
@@ -47,7 +47,7 @@
       </div>
       <div class="locationcontrols adria-location"><div class="search-wrap"><label class="sr-only" for="place-search">Poišči kraj</label><input id="place-search" autocomplete="off" placeholder="Poišči kraj ali otok …" aria-controls="search-results" aria-expanded="false"><button type="button" id="geo-btn" title="Moja lokacija" aria-label="Uporabi mojo lokacijo">⌖</button><button type="button" id="fav-btn" aria-pressed="false" title="Priljubljeni" aria-label="Dodaj med priljubljene">☆</button><div id="search-results" class="search-results" hidden></div></div><label class="sr-only" for="location">Vsi izbrani kraji</label><select id="location"></select></div>
     </div>
-    <div class="region-strip"><div class="region-tabs" role="group" aria-label="Območje zemljevida"><button data-scope="all" type="button">Jadran + Slovenija</button><button data-scope="si" type="button">🇸🇮 Slovenija</button><button data-scope="hr" type="button">🇭🇷 Hrvaška</button><button data-scope="islands" type="button">Otoki</button><button data-scope="pag" type="button">Pag</button></div><div id="favorites" class="favorites" aria-label="Priljubljeni kraji"></div></div>
+    <div class="region-strip"><div id="favorites" class="favorites" aria-label="Priljubljeni kraji"></div></div>
     <p id="place-feedback" class="caption" role="status"></p>
     <div id="status" role="status" class="data-status">Pridobivam aktualne podatke<span class="loading-dots">…</span></div>
     <aside id="wind-alert" class="wind-alert" role="alert" hidden><span class="wind-alert-icon" aria-hidden="true">⚠</span><div class="wind-alert-body"><strong id="wind-alert-title">Močan veter</strong><span id="wind-alert-detail"></span><small>Modelna ocena za naslednjih 24 ur, ni uradno opozorilo. Preveri <span id="wind-alert-links"></span>.</small></div></aside>
@@ -80,6 +80,7 @@
     </section>
     <section class="panel map-panel" id="zemljevid">
       <div class="panel-head map-head"><div><h2 id="map-title">Vremenski zemljevid</h2><p id="map-status" role="status">Pridobivam razmere po krajih …</p></div><div class="layer-tabs metric-tabs" role="group" aria-label="Plast zemljevida"><button type="button" data-layer="wind" aria-pressed="true">Veter</button><button type="button" data-layer="temp" aria-pressed="false">Temperatura</button><button type="button" data-layer="rain" aria-pressed="false">Padavine</button><button type="button" data-layer="cloud" aria-pressed="false">Oblaki</button><button type="button" data-layer="radar" aria-pressed="false">Radar</button><button type="button" data-layer="sat" aria-pressed="false">Satelit</button></div></div>
+      <div class="map-scope"><span class="map-scope-label" aria-hidden="true">Območje</span><div class="region-tabs" role="group" aria-label="Območje zemljevida"><button data-scope="all" type="button">Jadran + Slovenija</button><button data-scope="si" type="button">🇸🇮 Slovenija</button><button data-scope="hr" type="button">🇭🇷 Hrvaška</button><button data-scope="islands" type="button">Otoki</button><button data-scope="pag" type="button">Pag</button></div></div>
       <div class="map-grid">
         <div class="map-region"><div id="weather-map" class="weather-map" aria-label="Interaktivni vremenski zemljevid Slovenije in Hrvaške"></div><div class="map-overlay-actions"><button type="button" id="pick-point" class="map-action" aria-pressed="false">⌖ Izberi točko</button><button type="button" id="map-fit" class="map-action">Prikaži območje</button></div><div id="map-unavailable" class="map-unavailable" hidden>Zemljevid trenutno ni dosegljiv. Izberi kraj s seznama.</div></div>
         <div class="map-side"><div class="map-side-title"><h3>Razmere po krajih</h3><span id="map-current-label">Veter</span></div><div id="map-locations" class="map-locations" aria-label="Modelne razmere v izbranih krajih"></div><p id="map-legend" class="map-legend">Puščica kaže smer, kam veter piha; izvor vetra je naveden s kratico smeri.</p></div>
