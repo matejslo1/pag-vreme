@@ -37,14 +37,14 @@ const scopeIds={
  islands:["krk","cres","losinj","rab","novalja","mandre","vir","ugljan","ddugi","murter","brac","hvar","vis","korcula","lastovo","mljet"],
  all:["koper","nova-gorica","ljubljana","maribor","murska-sobota","zagreb","osijek","pula","rijeka","losinj","novalja","zadar","split","vis","korcula","dubrovnik"]
 };
-function countryName(p){return p.country==="SI"?"Slovenija":p.country==="HR"?"Hrvaška":"Izbrana točka"}
+function countryName(p){return p.country==="SI"?t("Slovenija"):p.country==="HR"?t("Hrvaška"):t("Izbrana točka")}
 function scopeFor(p){return p?.region==="Pag"?"pag":p?.country==="SI"?"si":p?.region==="Otoki"?"islands":p?.country==="HR"?"hr":"all"}
 function readCustom(){try{const arr=JSON.parse(localStorage.getItem("adria-custom")||"[]");return Array.isArray(arr)?arr:[]}catch{return []}}
 function registerPoint({name,lat,lon,country="",id=null},persist=true){
  lat=Number(lat);lon=Number(lon);
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<41.8||lat>47.2||lon<12.5||lon>19.9)return null;
  const key=id&&/^geo-[a-z0-9-]+$/.test(id)?id:"geo-"+(Math.round(lat*10000))+"-"+(Math.round(lon*10000));
- const clean=String(name||"Izbrana točka").replace(/[<>]/g,"").slice(0,90);
+ const clean=String(name||t("Izbrana točka")).replace(/[<>]/g,"").slice(0,90);
  const nearest=Object.values(catalog).filter(p=>Array.isArray(p.sea)&&!p.custom).map(p=>({p,d:Math.hypot((p.lat-lat)*111,(p.lon-lon)*78)})).sort((a,b)=>a.d-b.d)[0];
  catalog[key]={name:clean,locative:clean,lat,lon,country:["SI","HR"].includes(country)?country:"",region:"Iskanje",sea:nearest?.d<12?nearest.p.sea:null,seaReference:nearest?.d<12?nearest.p.name:null,custom:true};
  if(persist)try{const a=readCustom().filter(x=>x.id!==key);a.unshift({id:key,name:clean,lat,lon,country});localStorage.setItem("adria-custom",JSON.stringify(a.slice(0,40)))}catch{}

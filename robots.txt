@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matejslo1.github.io/pag-vreme/sitemap.xml

@@ -10,6 +10,8 @@ Nekomercialni vremenski in navtični portal za Slovenijo, Hrvaško in Jadran. Ob
 
 Napovedi: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, brezplačni dostop za nekomercialno uporabo), CAMS preko Open-Meteo; [RainViewer](https://www.rainviewer.com/api.html), [NASA GIBS](https://worldview.earthdata.nasa.gov/), [OpenStreetMap](https://www.openstreetmap.org/copyright), [ARSO](https://meteo.arso.gov.si/), [DHMZ](https://meteo.hr/). Viri niso jamstvo razpoložljivosti. Podatki lokacij so okvirne referenčne točke, morski podatki ne prikazujejo natančnih razmer v pristaniščih. Kamere se odprejo na uradnih straneh, ne prekopirajo se njihove vsebine.
 
+Jeziki: slovenščina (koren), hrvaščina `hr/`, nemščina `de/`, italijanščina `it/`, švedščina `sv/` in madžarščina `hu/`. Vsak jezik ima svojo statično stran s prevedenim HTML, oznakami hreflang, kanoničnim naslovom in vnosom v `sitemap.xml`; ob prvem obisku korena brskalnik preusmeri glede na jezik brskalnika, izbira v meniju se zapomni. Imena krajev ostanejo lokalna. Prevodi so v `tools/translations.mjs`; po spremembi `index.html` ali besedil zaženi `node tools/build-i18n.mjs` (preverjanje brez zapisa: `--check`).
+
 GitHub Pages: veja main, korenski direktorij. Lokalno: `python3 -m http.server 8080`.
 
 Referenčne lokacije marin: [ACI Šimuni](https://aci-marinas.com/marina/aci-simuni/), [Marina Punat](https://www.marina-punat.hr/en), [Dalmacija](https://www.d-marin.com/en/marinas/dalmacija/), [Mandalina](https://www.d-marin.com/en/marinas/mandalina/), [Borik](https://www.d-marin.com/hr/marine/borik/).
